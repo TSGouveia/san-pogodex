@@ -1,0 +1,7 @@
+services:
+  san-pogodex:
+    build: .
+    container_name: san-pogodex
+    ports:
+      - "8085:80"
+    restart: unless-stopped
