@@ -1882,25 +1882,6 @@
     ],
     "calendar": [
         {
-            "pokemonId": "CLEFABLE_MEGA",
-            "name": "Mega Clefable",
-            "tier": "RAID_LEVEL_4_MEGA_ENHANCED",
-            "start": "2026-11-28T14:00:00.000",
-            "end": "2026-11-28T17:00:00.000",
-            "shiny": true,
-            "estimator": 2.87,
-            "estimators": {
-                "000": 2.87,
-                "001": 2.07,
-                "010": 2.41,
-                "011": 2.07,
-                "100": 2.65,
-                "101": 2.07,
-                "110": 2.41,
-                "111": 2.07
-            }
-        },
-        {
             "pokemonId": "ESPEON_GOFEST_2024_SSCARF_FORM",
             "name": "Espeon Gofest 2024 Sscarf",
             "tier": "RAID_LEVEL_3",

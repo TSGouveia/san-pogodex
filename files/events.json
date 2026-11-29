@@ -1,34 +1,13 @@
 [
     {
-        "eventID": "raidhour20261125",
-        "title": "Deoxys (Normal, Defense, Attack, and Speed Formes) Raid Hour",
-        "type": "",
-        "category": "current",
-        "image": "https://cdn.leekduck.com/assets/img/events/raidhour.jpg",
-        "link": "https://leekduck.com/events/raidhour20261125/",
-        "start": "2026-11-25T18:00:00",
-        "end": "2026-11-25T19:00:00"
-    },
-    {
-        "eventID": "pokemonspotlighthour2026-11-26",
-        "title": "Noibat Spotlight Hour",
-        "type": "",
-        "category": "current",
-        "image": "https://cdn.leekduck.com/assets/img/events/pokemonspotlighthour.jpg",
-        "link": "https://leekduck.com/events/pokemonspotlighthour2026-11-26/",
-        "start": "2026-11-26T18:00:00.000",
-        "end": "2026-11-26T19:00:00.000",
-        "bonus": "2× Catch Candy"
-    },
-    {
         "eventID": "clefable-super-mega-raid-day-2026",
         "title": "Clefable Super Mega Raid Day",
         "type": "",
         "category": "current",
         "image": "https://cdn.leekduck.com/assets/img/events/clefable-super-mega-raid-day-2026.jpg",
         "link": "https://leekduck.com/events/clefable-super-mega-raid-day-2026/",
-        "start": "2026-11-28T14:00:00.000",
-        "end": "2026-11-28T17:00:00.000"
+        "start": "2026-11-28T14:00:00",
+        "end": "2026-11-28T17:00:00"
     },
     {
         "eventID": "twilight-wishes-2026",
