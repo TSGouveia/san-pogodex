@@ -359,32 +359,6 @@
         "eggType": "2 km Eggs",
         "pokemon": [
             {
-                "name": "Pichu",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm172.icon.png",
-                "shiny": true,
-                "rarityTier": 1,
-                "cp": "270",
-                "combatPower": {
-                    "normal": {
-                        "min": 240,
-                        "max": 270
-                    }
-                }
-            },
-            {
-                "name": "Togepi",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm175.icon.png",
-                "shiny": true,
-                "rarityTier": 1,
-                "cp": "375",
-                "combatPower": {
-                    "normal": {
-                        "min": 339,
-                        "max": 375
-                    }
-                }
-            },
-            {
                 "name": "Elekid",
                 "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm239.icon.png",
                 "shiny": true,
@@ -424,15 +398,41 @@
                 }
             },
             {
-                "name": "Tadbulb",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm938.icon.png",
-                "shiny": true,
+                "name": "Yamper",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm835.icon.png",
+                "shiny": false,
                 "rarityTier": 1,
-                "cp": "520",
+                "cp": "450",
                 "combatPower": {
                     "normal": {
-                        "min": 477,
-                        "max": 520
+                        "min": 410,
+                        "max": 450
+                    }
+                }
+            },
+            {
+                "name": "Swablu",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm333.icon.png",
+                "shiny": true,
+                "rarityTier": 1,
+                "cp": "470",
+                "combatPower": {
+                    "normal": {
+                        "min": 429,
+                        "max": 470
+                    }
+                }
+            },
+            {
+                "name": "Vulpix",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm37.icon.png",
+                "shiny": true,
+                "rarityTier": 1,
+                "cp": "504",
+                "combatPower": {
+                    "normal": {
+                        "min": 463,
+                        "max": 504
                     }
                 }
             },
@@ -455,6 +455,22 @@
         "eggType": "5 km Eggs",
         "pokemon": [
             {
+                "name": "Indeedee (Male)",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm876.fMALE.icon.png",
+                "shiny": true,
+                "rarityTier": 1,
+                "cp": "1396",
+                "combatPower": null
+            },
+            {
+                "name": "Indeedee (Female)",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm876.fFEMALE.icon.png",
+                "shiny": true,
+                "rarityTier": 1,
+                "cp": "1370",
+                "combatPower": null
+            },
+            {
                 "name": "Snom",
                 "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm872.icon.png",
                 "shiny": true,
@@ -464,19 +480,6 @@
                     "normal": {
                         "min": 269,
                         "max": 302
-                    }
-                }
-            },
-            {
-                "name": "Fidough",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm926.icon.png",
-                "shiny": true,
-                "rarityTier": 1,
-                "cp": "563",
-                "combatPower": {
-                    "normal": {
-                        "min": 519,
-                        "max": 563
                     }
                 }
             },
@@ -494,54 +497,30 @@
                 }
             },
             {
-                "name": "Sizzlipede",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm850.icon.png",
-                "shiny": true,
-                "rarityTier": 1,
-                "cp": "599",
-                "combatPower": {
-                    "normal": {
-                        "min": 553,
-                        "max": 599
-                    }
-                }
-            },
-            {
-                "name": "Maschiff",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm942.icon.png",
+                "name": "Flittle",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm955.icon.png",
                 "shiny": false,
                 "rarityTier": 1,
-                "cp": "799",
+                "cp": "401",
                 "combatPower": {
                     "normal": {
-                        "min": 746,
-                        "max": 799
+                        "min": 363,
+                        "max": 401
                     }
                 }
             },
             {
-                "name": "Mime Jr",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm439.icon.png",
+                "name": "Lickitung",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm108.icon.png",
                 "shiny": true,
                 "rarityTier": 1,
-                "cp": "626",
-                "combatPower": null
-            },
-            {
-                "name": "Indeedee (Male)",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm876.fMALE.icon.png",
-                "shiny": true,
-                "rarityTier": 2,
-                "cp": "1396",
-                "combatPower": null
-            },
-            {
-                "name": "Indeedee (Female)",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm876.fFEMALE.icon.png",
-                "shiny": true,
-                "rarityTier": 2,
-                "cp": "1370",
-                "combatPower": null
+                "cp": "806",
+                "combatPower": {
+                    "normal": {
+                        "min": 752,
+                        "max": 806
+                    }
+                }
             },
             {
                 "name": "Larvesta",
@@ -562,15 +541,15 @@
         "eggType": "5 km Eggs (Adventure Sync Rewards)",
         "pokemon": [
             {
-                "name": "Chingling",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm433.icon.png",
+                "name": "Tyrogue",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm236.icon.png",
                 "shiny": true,
                 "rarityTier": 1,
-                "cp": "574",
+                "cp": "281",
                 "combatPower": {
                     "normal": {
-                        "min": 530,
-                        "max": 574
+                        "min": 249,
+                        "max": 281
                     }
                 }
             },
@@ -588,41 +567,15 @@
                 }
             },
             {
-                "name": "Budew",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm406.icon.png",
-                "shiny": true,
+                "name": "Maschiff",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm942.icon.png",
+                "shiny": false,
                 "rarityTier": 1,
-                "cp": "489",
+                "cp": "799",
                 "combatPower": {
                     "normal": {
-                        "min": 448,
-                        "max": 489
-                    }
-                }
-            },
-            {
-                "name": "Sableye",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm302.icon.png",
-                "shiny": true,
-                "rarityTier": 1,
-                "cp": "843",
-                "combatPower": {
-                    "normal": {
-                        "min": 789,
-                        "max": 843
-                    }
-                }
-            },
-            {
-                "name": "Tyrogue",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm236.icon.png",
-                "shiny": true,
-                "rarityTier": 1,
-                "cp": "281",
-                "combatPower": {
-                    "normal": {
-                        "min": 249,
-                        "max": 281
+                        "min": 746,
+                        "max": 799
                     }
                 }
             }
@@ -645,32 +598,6 @@
                 }
             },
             {
-                "name": "Galarian Darumaka",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm554.fGALARIAN.icon.png",
-                "shiny": true,
-                "rarityTier": 1,
-                "cp": "823",
-                "combatPower": {
-                    "normal": {
-                        "min": 768,
-                        "max": 823
-                    }
-                }
-            },
-            {
-                "name": "Galarian Corsola",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm222.fGALARIAN.icon.png",
-                "shiny": true,
-                "rarityTier": 1,
-                "cp": "855",
-                "combatPower": {
-                    "normal": {
-                        "min": 735,
-                        "max": 787
-                    }
-                }
-            },
-            {
                 "name": "Galarian Zigzagoon",
                 "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm263.fGALARIAN.icon.png",
                 "shiny": true,
@@ -684,6 +611,19 @@
                 }
             },
             {
+                "name": "Galarian Darumaka",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm554.fGALARIAN.icon.png",
+                "shiny": true,
+                "rarityTier": 1,
+                "cp": "823",
+                "combatPower": {
+                    "normal": {
+                        "min": 768,
+                        "max": 823
+                    }
+                }
+            },
+            {
                 "name": "Galarian Stunfisk",
                 "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm618.fGALARIAN.icon.png",
                 "shiny": true,
@@ -693,6 +633,19 @@
                     "normal": {
                         "min": 1169,
                         "max": 1235
+                    }
+                }
+            },
+            {
+                "name": "Galarian Corsola",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm222.fGALARIAN.icon.png",
+                "shiny": true,
+                "rarityTier": 1,
+                "cp": "855",
+                "combatPower": {
+                    "normal": {
+                        "min": 735,
+                        "max": 787
                     }
                 }
             },
@@ -728,19 +681,6 @@
         "eggType": "7 km Eggs (From Route Gift)",
         "pokemon": [
             {
-                "name": "Hisuian Sneasel",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm215.fHISUIAN.icon.png",
-                "shiny": true,
-                "rarityTier": 1,
-                "cp": "1172",
-                "combatPower": {
-                    "normal": {
-                        "min": 1107,
-                        "max": 1172
-                    }
-                }
-            },
-            {
                 "name": "Galarian Corsola",
                 "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm222.fGALARIAN.icon.png",
                 "shiny": true,
@@ -750,27 +690,6 @@
                     "normal": {
                         "min": 735,
                         "max": 787
-                    }
-                }
-            },
-            {
-                "name": "Basculin (White Striped)",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm550.fWHITE_STRIPED.icon.png",
-                "shiny": true,
-                "rarityTier": 1,
-                "cp": "1194",
-                "combatPower": null
-            },
-            {
-                "name": "Hisuian Growlithe",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm58.fHISUIAN.icon.png",
-                "shiny": true,
-                "rarityTier": 1,
-                "cp": "755",
-                "combatPower": {
-                    "normal": {
-                        "min": 660,
-                        "max": 710
                     }
                 }
             },
@@ -786,6 +705,40 @@
                         "max": 700
                     }
                 }
+            },
+            {
+                "name": "Hisuian Sneasel",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm215.fHISUIAN.icon.png",
+                "shiny": true,
+                "rarityTier": 1,
+                "cp": "1172",
+                "combatPower": {
+                    "normal": {
+                        "min": 1107,
+                        "max": 1172
+                    }
+                }
+            },
+            {
+                "name": "Hisuian Growlithe",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm58.fHISUIAN.icon.png",
+                "shiny": true,
+                "rarityTier": 1,
+                "cp": "755",
+                "combatPower": {
+                    "normal": {
+                        "min": 660,
+                        "max": 710
+                    }
+                }
+            },
+            {
+                "name": "Basculin (White Striped)",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm550.fWHITE_STRIPED.icon.png",
+                "shiny": true,
+                "rarityTier": 1,
+                "cp": "1194",
+                "combatPower": null
             }
         ]
     },
@@ -832,32 +785,6 @@
                 }
             },
             {
-                "name": "Frigibax",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm996.icon.png",
-                "shiny": true,
-                "rarityTier": 1,
-                "cp": "712",
-                "combatPower": {
-                    "normal": {
-                        "min": 662,
-                        "max": 712
-                    }
-                }
-            },
-            {
-                "name": "Impidimp",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm859.icon.png",
-                "shiny": true,
-                "rarityTier": 1,
-                "cp": "461",
-                "combatPower": {
-                    "normal": {
-                        "min": 421,
-                        "max": 461
-                    }
-                }
-            },
-            {
                 "name": "Dratini",
                 "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm147.icon.png",
                 "shiny": true,
@@ -867,6 +794,19 @@
                     "normal": {
                         "min": 529,
                         "max": 574
+                    }
+                }
+            },
+            {
+                "name": "Goomy",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm704.icon.png",
+                "shiny": true,
+                "rarityTier": 1,
+                "cp": "557",
+                "combatPower": {
+                    "normal": {
+                        "min": 514,
+                        "max": 557
                     }
                 }
             },
@@ -902,45 +842,6 @@
                 }
             },
             {
-                "name": "Toxel",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm848.icon.png",
-                "shiny": true,
-                "rarityTier": 1,
-                "cp": "415",
-                "combatPower": {
-                    "normal": {
-                        "min": 377,
-                        "max": 415
-                    }
-                }
-            },
-            {
-                "name": "Druddigon",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm621.icon.png",
-                "shiny": true,
-                "rarityTier": 1,
-                "cp": "1561",
-                "combatPower": {
-                    "normal": {
-                        "min": 1487,
-                        "max": 1561
-                    }
-                }
-            },
-            {
-                "name": "Bagon",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm371.icon.png",
-                "shiny": true,
-                "rarityTier": 1,
-                "cp": "660",
-                "combatPower": {
-                    "normal": {
-                        "min": 612,
-                        "max": 660
-                    }
-                }
-            },
-            {
                 "name": "Drampa",
                 "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm780.icon.png",
                 "shiny": true,
@@ -950,6 +851,19 @@
                     "normal": {
                         "min": 1588,
                         "max": 1665
+                    }
+                }
+            },
+            {
+                "name": "Frigibax",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm996.icon.png",
+                "shiny": true,
+                "rarityTier": 1,
+                "cp": "712",
+                "combatPower": {
+                    "normal": {
+                        "min": 662,
+                        "max": 712
                     }
                 }
             }

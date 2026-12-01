@@ -315745,7 +315745,7 @@
         "megaEvolutions": [],
         "hasGigantamaxEvolution": false,
         "assetForms": [],
-        "unreleased": true,
+        "unreleased": false,
         "releaseDate": "Dec 1, 2026",
         "combatPower": {
             "maxL50": 1551,

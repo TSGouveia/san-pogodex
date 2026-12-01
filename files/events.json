@@ -263,14 +263,14 @@
         "bonus": "2× Evolution XP"
     },
     {
-        "eventID": "raid-day-december-2026",
-        "title": "Raid Day",
+        "eventID": "clone-special-raid-day-2026",
+        "title": "Clone Special Raid Day",
         "type": "",
         "category": "current",
-        "image": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
-        "link": "https://leekduck.com/events/raid-day-december-2026/",
-        "start": "2026-12-19T14:00:00.000",
-        "end": "2026-12-19T17:00:00.000"
+        "image": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-19-clone-special-raid-day-2026/clone-special-raid-day-2026.jpg",
+        "link": "https://leekduck.com/events/clone-special-raid-day-2026/",
+        "start": "2026-12-19T00:00:00.000",
+        "end": "2026-12-19T23:59:00.000"
     },
     {
         "eventID": "choose-your-path-daydream-destinations-2026-12-15",
