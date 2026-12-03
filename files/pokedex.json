@@ -2517,6 +2517,39 @@
                     "turns": 1,
                     "buffs": null
                 }
+            },
+            "WATERFALL_FAST": {
+                "id": "WATERFALL_FAST",
+                "power": 13,
+                "energy": 7,
+                "durationMs": 1000,
+                "type": {
+                    "type": "POKEMON_TYPE_WATER",
+                    "names": {
+                        "English": "Water",
+                        "German": "Wasser",
+                        "French": "Eau",
+                        "Italian": "Acqua",
+                        "Japanese": "みず",
+                        "Korean": "물",
+                        "Spanish": "Agua"
+                    }
+                },
+                "names": {
+                    "English": "Waterfall",
+                    "German": "Kaskade",
+                    "French": "Cascade",
+                    "Italian": "Cascata",
+                    "Japanese": "たきのぼり",
+                    "Korean": "폭포오르기",
+                    "Spanish": "Cascada"
+                },
+                "combat": {
+                    "energy": 10,
+                    "power": 11,
+                    "turns": 3,
+                    "buffs": null
+                }
             }
         },
         "cinematicMoves": {
@@ -5478,7 +5511,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -5849,7 +5882,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -6355,7 +6388,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -8053,7 +8086,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -11040,7 +11073,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -11073,8 +11106,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -12622,7 +12655,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -13565,7 +13598,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -14842,6 +14875,45 @@
                         "targetDefenseStatsChange": null
                     }
                 }
+            },
+            "MYSTICAL_FIRE": {
+                "id": "MYSTICAL_FIRE",
+                "power": 60,
+                "energy": -33,
+                "durationMs": 2000,
+                "type": {
+                    "type": "POKEMON_TYPE_FIRE",
+                    "names": {
+                        "English": "Fire",
+                        "German": "Feuer",
+                        "French": "Feu",
+                        "Italian": "Fuoco",
+                        "Japanese": "ほのお",
+                        "Korean": "불꽃",
+                        "Spanish": "Fuego"
+                    }
+                },
+                "names": {
+                    "English": "Mystical Fire",
+                    "German": "Magieflamme",
+                    "French": "Feu Ensorcelé",
+                    "Italian": "Magifiamma",
+                    "Japanese": "マジカルフレイム",
+                    "Korean": "매지컬플레임",
+                    "Spanish": "Llama Embrujada"
+                },
+                "combat": {
+                    "energy": -45,
+                    "power": 60,
+                    "turns": 1,
+                    "buffs": {
+                        "activationChance": 100,
+                        "attackerAttackStatsChange": null,
+                        "attackerDefenseStatsChange": null,
+                        "targetAttackStatsChange": -1,
+                        "targetDefenseStatsChange": null
+                    }
+                }
             }
         },
         "eliteQuickMoves": {
@@ -15658,7 +15730,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -20087,7 +20159,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -20120,8 +20192,8 @@
                     "Spanish": "Bomba Fango"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 65,
+                    "energy": -50,
+                    "power": 75,
                     "turns": 1,
                     "buffs": null
                 }
@@ -20346,7 +20418,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -20379,8 +20451,8 @@
                             "Spanish": "Bomba Fango"
                         },
                         "combat": {
-                            "energy": -45,
-                            "power": 65,
+                            "energy": -50,
+                            "power": 75,
                             "turns": 1,
                             "buffs": null
                         }
@@ -20698,8 +20770,8 @@
                     "Spanish": "Bomba Fango"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 65,
+                    "energy": -50,
+                    "power": 75,
                     "turns": 1,
                     "buffs": null
                 }
@@ -20951,8 +21023,8 @@
                             "Spanish": "Bomba Fango"
                         },
                         "combat": {
-                            "energy": -45,
-                            "power": 65,
+                            "energy": -50,
+                            "power": 75,
                             "turns": 1,
                             "buffs": null
                         }
@@ -21803,7 +21875,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -22741,7 +22813,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -23084,8 +23156,8 @@
                     "Spanish": "Sincrorruido"
                 },
                 "combat": {
-                    "energy": -50,
-                    "power": 80,
+                    "energy": -35,
+                    "power": 65,
                     "turns": 1,
                     "buffs": null
                 }
@@ -23118,7 +23190,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -23342,7 +23414,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -23781,7 +23853,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -24237,8 +24309,8 @@
                             "Spanish": "Avalancha"
                         },
                         "combat": {
-                            "energy": -45,
-                            "power": 75,
+                            "energy": -40,
+                            "power": 70,
                             "turns": 1,
                             "buffs": null
                         }
@@ -24999,8 +25071,8 @@
                             "Spanish": "Avalancha"
                         },
                         "combat": {
-                            "energy": -45,
-                            "power": 75,
+                            "energy": -40,
+                            "power": 70,
                             "turns": 1,
                             "buffs": null
                         }
@@ -25340,8 +25412,8 @@
                     "Spanish": "Bomba Fango"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 65,
+                    "energy": -50,
+                    "power": 75,
                     "turns": 1,
                     "buffs": null
                 }
@@ -25592,8 +25664,8 @@
                     "Spanish": "Bomba Fango"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 65,
+                    "energy": -50,
+                    "power": 75,
                     "turns": 1,
                     "buffs": null
                 }
@@ -27372,7 +27444,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -27700,7 +27772,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -27988,8 +28060,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -28022,7 +28094,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -29977,7 +30049,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -30045,8 +30117,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -30117,7 +30189,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -30203,7 +30275,7 @@
                             "Spanish": "Lanzarrocas"
                         },
                         "combat": {
-                            "energy": 5,
+                            "energy": 4,
                             "power": 8,
                             "turns": 2,
                             "buffs": null
@@ -30271,8 +30343,8 @@
                             "Spanish": "Avalancha"
                         },
                         "combat": {
-                            "energy": -45,
-                            "power": 75,
+                            "energy": -40,
+                            "power": 70,
                             "turns": 1,
                             "buffs": null
                         }
@@ -30493,7 +30565,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -30594,7 +30666,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -30696,8 +30768,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -30780,7 +30852,7 @@
                             "Spanish": "Lanzarrocas"
                         },
                         "combat": {
-                            "energy": 5,
+                            "energy": 4,
                             "power": 8,
                             "turns": 2,
                             "buffs": null
@@ -30918,6 +30990,78 @@
                             "power": 50,
                             "turns": 1,
                             "buffs": null
+                        }
+                    },
+                    "ROCK_SLIDE": {
+                        "id": "ROCK_SLIDE",
+                        "power": 75,
+                        "energy": -50,
+                        "durationMs": 2500,
+                        "type": {
+                            "type": "POKEMON_TYPE_ROCK",
+                            "names": {
+                                "English": "Rock",
+                                "German": "Gestein",
+                                "French": "Roche",
+                                "Italian": "Roccia",
+                                "Japanese": "いわ",
+                                "Korean": "바위",
+                                "Spanish": "Roca"
+                            }
+                        },
+                        "names": {
+                            "English": "Rock Slide",
+                            "German": "Steinhagel",
+                            "French": "Éboulement",
+                            "Italian": "Frana",
+                            "Japanese": "いわなだれ",
+                            "Korean": "스톤샤워",
+                            "Spanish": "Avalancha"
+                        },
+                        "combat": {
+                            "energy": -40,
+                            "power": 70,
+                            "turns": 1,
+                            "buffs": null
+                        }
+                    },
+                    "EARTH_POWER": {
+                        "id": "EARTH_POWER",
+                        "power": 100,
+                        "energy": -50,
+                        "durationMs": 3500,
+                        "type": {
+                            "type": "POKEMON_TYPE_GROUND",
+                            "names": {
+                                "English": "Ground",
+                                "German": "Boden",
+                                "French": "Sol",
+                                "Italian": "Terra",
+                                "Japanese": "じめん",
+                                "Korean": "땅",
+                                "Spanish": "Tierra"
+                            }
+                        },
+                        "names": {
+                            "English": "Earth Power",
+                            "German": "Erdkräfte",
+                            "French": "Telluriforce",
+                            "Italian": "Geoforza",
+                            "Japanese": "だいちのちから",
+                            "Korean": "대지의힘",
+                            "Spanish": "Tierra Viva"
+                        },
+                        "combat": {
+                            "energy": -50,
+                            "power": 90,
+                            "turns": 1,
+                            "buffs": {
+                                "activationChance": 10,
+                                "attackerAttackStatsChange": null,
+                                "attackerDefenseStatsChange": null,
+                                "targetAttackStatsChange": null,
+                                "targetDefenseStatsChange": -1
+                            }
                         }
                     }
                 },
@@ -31064,7 +31208,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -31356,7 +31500,7 @@
                             "Spanish": "Lanzarrocas"
                         },
                         "combat": {
-                            "energy": 5,
+                            "energy": 4,
                             "power": 8,
                             "turns": 2,
                             "buffs": null
@@ -31499,6 +31643,78 @@
                                 "attackerDefenseStatsChange": -2,
                                 "targetAttackStatsChange": null,
                                 "targetDefenseStatsChange": null
+                            }
+                        }
+                    },
+                    "ROCK_SLIDE": {
+                        "id": "ROCK_SLIDE",
+                        "power": 75,
+                        "energy": -50,
+                        "durationMs": 2500,
+                        "type": {
+                            "type": "POKEMON_TYPE_ROCK",
+                            "names": {
+                                "English": "Rock",
+                                "German": "Gestein",
+                                "French": "Roche",
+                                "Italian": "Roccia",
+                                "Japanese": "いわ",
+                                "Korean": "바위",
+                                "Spanish": "Roca"
+                            }
+                        },
+                        "names": {
+                            "English": "Rock Slide",
+                            "German": "Steinhagel",
+                            "French": "Éboulement",
+                            "Italian": "Frana",
+                            "Japanese": "いわなだれ",
+                            "Korean": "스톤샤워",
+                            "Spanish": "Avalancha"
+                        },
+                        "combat": {
+                            "energy": -40,
+                            "power": 70,
+                            "turns": 1,
+                            "buffs": null
+                        }
+                    },
+                    "BRICK_BREAK": {
+                        "id": "BRICK_BREAK",
+                        "power": 40,
+                        "energy": -33,
+                        "durationMs": 1500,
+                        "type": {
+                            "type": "POKEMON_TYPE_FIGHTING",
+                            "names": {
+                                "English": "Fighting",
+                                "German": "Kampf",
+                                "French": "Combat",
+                                "Italian": "Lotta",
+                                "Japanese": "かくとう",
+                                "Korean": "격투",
+                                "Spanish": "Lucha"
+                            }
+                        },
+                        "names": {
+                            "English": "Brick Break",
+                            "German": "Durchbruch",
+                            "French": "Casse-Brique",
+                            "Italian": "Breccia",
+                            "Japanese": "かわらわり",
+                            "Korean": "깨트리기",
+                            "Spanish": "Demolición"
+                        },
+                        "combat": {
+                            "energy": -40,
+                            "power": 50,
+                            "turns": 1,
+                            "buffs": {
+                                "activationChance": 100,
+                                "attackerAttackStatsChange": null,
+                                "attackerDefenseStatsChange": null,
+                                "targetAttackStatsChange": null,
+                                "targetDefenseStatsChange": -1
                             }
                         }
                     }
@@ -32357,7 +32573,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -34137,7 +34353,7 @@
                         },
                         "combat": {
                             "energy": -35,
-                            "power": 55,
+                            "power": 60,
                             "turns": 1,
                             "buffs": null
                         }
@@ -37225,8 +37441,8 @@
                     "Spanish": "Bomba Fango"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 65,
+                    "energy": -50,
+                    "power": 75,
                     "turns": 1,
                     "buffs": null
                 }
@@ -38229,7 +38445,7 @@
                         },
                         "combat": {
                             "energy": -35,
-                            "power": 55,
+                            "power": 60,
                             "turns": 1,
                             "buffs": null
                         }
@@ -40367,7 +40583,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -40615,8 +40831,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -44155,7 +44371,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -44420,7 +44636,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -44486,8 +44702,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -46808,7 +47024,7 @@
                         },
                         "combat": {
                             "energy": -35,
-                            "power": 55,
+                            "power": 60,
                             "turns": 1,
                             "buffs": null
                         }
@@ -50311,6 +50527,45 @@
                     "turns": 1,
                     "buffs": null
                 }
+            },
+            "TRIPLE_AXEL": {
+                "id": "TRIPLE_AXEL",
+                "power": 60,
+                "energy": -33,
+                "durationMs": 2000,
+                "type": {
+                    "type": "POKEMON_TYPE_ICE",
+                    "names": {
+                        "English": "Ice",
+                        "German": "Eis",
+                        "French": "Glace",
+                        "Italian": "Ghiaccio",
+                        "Japanese": "こおり",
+                        "Korean": "얼음",
+                        "Spanish": "Hielo"
+                    }
+                },
+                "names": {
+                    "English": "Triple Axel",
+                    "German": "Dreifach-Axel",
+                    "French": "Triple Axel",
+                    "Italian": "Triplo Axel",
+                    "Japanese": "トリプルアクセル",
+                    "Korean": "트리플악셀",
+                    "Spanish": "Triple Axel"
+                },
+                "combat": {
+                    "energy": -40,
+                    "power": 60,
+                    "turns": 1,
+                    "buffs": {
+                        "activationChance": 100,
+                        "attackerAttackStatsChange": 1,
+                        "attackerDefenseStatsChange": null,
+                        "targetAttackStatsChange": null,
+                        "targetDefenseStatsChange": null
+                    }
+                }
             }
         },
         "eliteQuickMoves": {
@@ -50973,7 +51228,7 @@
                             "Spanish": "Triple Axel"
                         },
                         "combat": {
-                            "energy": -45,
+                            "energy": -40,
                             "power": 60,
                             "turns": 1,
                             "buffs": {
@@ -51910,6 +52165,39 @@
                     "turns": 2,
                     "buffs": null
                 }
+            },
+            "KARATE_CHOP_FAST": {
+                "id": "KARATE_CHOP_FAST",
+                "power": 10,
+                "energy": 13,
+                "durationMs": 1000,
+                "type": {
+                    "type": "POKEMON_TYPE_FIGHTING",
+                    "names": {
+                        "English": "Fighting",
+                        "German": "Kampf",
+                        "French": "Combat",
+                        "Italian": "Lotta",
+                        "Japanese": "かくとう",
+                        "Korean": "격투",
+                        "Spanish": "Lucha"
+                    }
+                },
+                "names": {
+                    "English": "Karate Chop",
+                    "German": "Karateschlag",
+                    "French": "Poing Karaté",
+                    "Italian": "Colpokarate",
+                    "Japanese": "からてチョップ",
+                    "Korean": "태권당수",
+                    "Spanish": "Golpe Kárate"
+                },
+                "combat": {
+                    "energy": 9,
+                    "power": 5,
+                    "turns": 2,
+                    "buffs": null
+                }
             }
         },
         "cinematicMoves": {
@@ -52010,6 +52298,78 @@
                     "power": 100,
                     "turns": 1,
                     "buffs": null
+                }
+            },
+            "CROSS_CHOP": {
+                "id": "CROSS_CHOP",
+                "power": 50,
+                "energy": -50,
+                "durationMs": 1500,
+                "type": {
+                    "type": "POKEMON_TYPE_FIGHTING",
+                    "names": {
+                        "English": "Fighting",
+                        "German": "Kampf",
+                        "French": "Combat",
+                        "Italian": "Lotta",
+                        "Japanese": "かくとう",
+                        "Korean": "격투",
+                        "Spanish": "Lucha"
+                    }
+                },
+                "names": {
+                    "English": "Cross Chop",
+                    "German": "Kreuzhieb",
+                    "French": "Coup Croix",
+                    "Italian": "Incrocolpo",
+                    "Japanese": "クロスチョップ",
+                    "Korean": "크로스촙",
+                    "Spanish": "Tajo Cruzado"
+                },
+                "combat": {
+                    "energy": -35,
+                    "power": 60,
+                    "turns": 1,
+                    "buffs": null
+                }
+            },
+            "WILD_CHARGE": {
+                "id": "WILD_CHARGE",
+                "power": 90,
+                "energy": -50,
+                "durationMs": 2500,
+                "type": {
+                    "type": "POKEMON_TYPE_ELECTRIC",
+                    "names": {
+                        "English": "Electric",
+                        "German": "Elektro",
+                        "French": "Électrik",
+                        "Italian": "Elettro",
+                        "Japanese": "でんき",
+                        "Korean": "전기",
+                        "Spanish": "Eléctrico"
+                    }
+                },
+                "names": {
+                    "English": "Wild Charge",
+                    "German": "Stromstoß",
+                    "French": "Éclair Fou",
+                    "Italian": "Sprizzalampo",
+                    "Japanese": "ワイルドボルト",
+                    "Korean": "와일드볼트",
+                    "Spanish": "Voltio Cruel"
+                },
+                "combat": {
+                    "energy": -45,
+                    "power": 100,
+                    "turns": 1,
+                    "buffs": {
+                        "activationChance": 100,
+                        "attackerAttackStatsChange": null,
+                        "attackerDefenseStatsChange": -2,
+                        "targetAttackStatsChange": null,
+                        "targetDefenseStatsChange": null
+                    }
                 }
             }
         },
@@ -55395,7 +55755,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -56715,7 +57075,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -57835,6 +58195,45 @@
                     "turns": 1,
                     "buffs": null
                 }
+            },
+            "SCALD": {
+                "id": "SCALD",
+                "power": 75,
+                "energy": -50,
+                "durationMs": 3500,
+                "type": {
+                    "type": "POKEMON_TYPE_WATER",
+                    "names": {
+                        "English": "Water",
+                        "German": "Wasser",
+                        "French": "Eau",
+                        "Italian": "Acqua",
+                        "Japanese": "みず",
+                        "Korean": "물",
+                        "Spanish": "Agua"
+                    }
+                },
+                "names": {
+                    "English": "Scald",
+                    "German": "Siedewasser",
+                    "French": "Ébullition",
+                    "Italian": "Idrovampata",
+                    "Japanese": "ねっとう",
+                    "Korean": "열탕",
+                    "Spanish": "Escaldar"
+                },
+                "combat": {
+                    "energy": -50,
+                    "power": 85,
+                    "turns": 1,
+                    "buffs": {
+                        "activationChance": 30,
+                        "attackerAttackStatsChange": null,
+                        "attackerDefenseStatsChange": null,
+                        "targetAttackStatsChange": -1,
+                        "targetDefenseStatsChange": null
+                    }
+                }
             }
         },
         "eliteQuickMoves": {
@@ -57865,7 +58264,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -57900,8 +58299,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -58721,7 +59120,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -58894,8 +59293,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -58967,7 +59366,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -59876,7 +60275,7 @@
                     "Spanish": "Triple Axel"
                 },
                 "combat": {
-                    "energy": -45,
+                    "energy": -40,
                     "power": 60,
                     "turns": 1,
                     "buffs": {
@@ -60528,7 +60927,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -61068,7 +61467,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -62952,7 +63351,7 @@
                     "Spanish": "Onda Mental"
                 },
                 "combat": {
-                    "energy": -45,
+                    "energy": -50,
                     "power": 90,
                     "turns": 1,
                     "buffs": null
@@ -64330,8 +64729,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -65915,7 +66314,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -67695,7 +68094,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -67953,7 +68352,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -72659,7 +73058,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -73820,6 +74219,39 @@
                     "turns": 3,
                     "buffs": null
                 }
+            },
+            "THUNDER_SHOCK_FAST": {
+                "id": "THUNDER_SHOCK_FAST",
+                "power": 4,
+                "energy": 7,
+                "durationMs": 500,
+                "type": {
+                    "type": "POKEMON_TYPE_ELECTRIC",
+                    "names": {
+                        "English": "Electric",
+                        "German": "Elektro",
+                        "French": "Électrik",
+                        "Italian": "Elettro",
+                        "Japanese": "でんき",
+                        "Korean": "전기",
+                        "Spanish": "Eléctrico"
+                    }
+                },
+                "names": {
+                    "English": "Thunder Shock",
+                    "German": "Donnerschock",
+                    "French": "Éclair",
+                    "Italian": "Tuonoshock",
+                    "Japanese": "でんきショック",
+                    "Korean": "전기쇼크",
+                    "Spanish": "Impactrueno"
+                },
+                "combat": {
+                    "energy": 9,
+                    "power": 4,
+                    "turns": 2,
+                    "buffs": null
+                }
             }
         },
         "cinematicMoves": {
@@ -74313,7 +74745,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -75383,7 +75815,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -75418,6 +75850,39 @@
                 "combat": {
                     "energy": 6,
                     "power": 8,
+                    "turns": 2,
+                    "buffs": null
+                }
+            },
+            "LOW_KICK_FAST": {
+                "id": "LOW_KICK_FAST",
+                "power": 5,
+                "energy": 5,
+                "durationMs": 500,
+                "type": {
+                    "type": "POKEMON_TYPE_FIGHTING",
+                    "names": {
+                        "English": "Fighting",
+                        "German": "Kampf",
+                        "French": "Combat",
+                        "Italian": "Lotta",
+                        "Japanese": "かくとう",
+                        "Korean": "격투",
+                        "Spanish": "Lucha"
+                    }
+                },
+                "names": {
+                    "English": "Low Kick",
+                    "German": "Fußkick",
+                    "French": "Balayage",
+                    "Italian": "Colpo Basso",
+                    "Japanese": "けたぐり",
+                    "Korean": "안다리걸기",
+                    "Spanish": "Patada Baja"
+                },
+                "combat": {
+                    "energy": 8,
+                    "power": 6,
                     "turns": 2,
                     "buffs": null
                 }
@@ -75517,8 +75982,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -78235,8 +78700,8 @@
                     "Spanish": "Bomba Fango"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 65,
+                    "energy": -50,
+                    "power": 75,
                     "turns": 1,
                     "buffs": null
                 }
@@ -78268,7 +78733,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -78488,7 +78953,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -78898,8 +79363,8 @@
                     "Spanish": "Bomba Fango"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 65,
+                    "energy": -50,
+                    "power": 75,
                     "turns": 1,
                     "buffs": null
                 }
@@ -85924,7 +86389,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -85957,8 +86422,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -86194,7 +86659,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -88519,7 +88984,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -89374,7 +89839,7 @@
                     "Spanish": "Triple Axel"
                 },
                 "combat": {
-                    "energy": -45,
+                    "energy": -40,
                     "power": 60,
                     "turns": 1,
                     "buffs": {
@@ -89867,7 +90332,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -90552,7 +91017,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -90659,8 +91124,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -90821,7 +91286,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -90890,7 +91355,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -91261,8 +91726,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -93021,7 +93486,7 @@
                     "Spanish": "Triple Axel"
                 },
                 "combat": {
-                    "energy": -45,
+                    "energy": -40,
                     "power": 60,
                     "turns": 1,
                     "buffs": {
@@ -95042,8 +95507,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -96403,8 +96868,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -96741,7 +97206,7 @@
                     "Spanish": "Triple Axel"
                 },
                 "combat": {
-                    "energy": -45,
+                    "energy": -40,
                     "power": 60,
                     "turns": 1,
                     "buffs": {
@@ -100890,7 +101355,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -101304,7 +101769,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -104734,8 +105199,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -105421,7 +105886,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -105684,8 +106149,8 @@
                     "Spanish": "Bomba Fango"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 65,
+                    "energy": -50,
+                    "power": 75,
                     "turns": 1,
                     "buffs": null
                 }
@@ -106390,7 +106855,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -107003,7 +107468,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -107223,7 +107688,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -107536,7 +108001,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -107789,7 +108254,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -112570,7 +113035,7 @@
                     "Spanish": "Triple Axel"
                 },
                 "combat": {
-                    "energy": -45,
+                    "energy": -40,
                     "power": 60,
                     "turns": 1,
                     "buffs": {
@@ -113008,7 +113473,7 @@
                     "Spanish": "Triple Axel"
                 },
                 "combat": {
-                    "energy": -45,
+                    "energy": -40,
                     "power": 60,
                     "turns": 1,
                     "buffs": {
@@ -113050,8 +113515,8 @@
                     "Spanish": "Sincrorruido"
                 },
                 "combat": {
-                    "energy": -50,
-                    "power": 80,
+                    "energy": -35,
+                    "power": 65,
                     "turns": 1,
                     "buffs": null
                 }
@@ -114842,8 +115307,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -115900,7 +116365,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -116966,7 +117431,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -117378,6 +117843,45 @@
                         "targetDefenseStatsChange": -1
                     }
                 }
+            },
+            "CHILLING_WATER": {
+                "id": "CHILLING_WATER",
+                "power": 65,
+                "energy": -33,
+                "durationMs": 3500,
+                "type": {
+                    "type": "POKEMON_TYPE_WATER",
+                    "names": {
+                        "English": "Water",
+                        "German": "Wasser",
+                        "French": "Eau",
+                        "Italian": "Acqua",
+                        "Japanese": "みず",
+                        "Korean": "물",
+                        "Spanish": "Agua"
+                    }
+                },
+                "names": {
+                    "English": "Chilling Water",
+                    "German": "Kalte Dusche",
+                    "French": "Douche Froide",
+                    "Italian": "Doccia Fredda",
+                    "Japanese": "ひやみず",
+                    "Korean": "찬물끼얹기",
+                    "Spanish": "Agua Fría"
+                },
+                "combat": {
+                    "energy": -45,
+                    "power": 60,
+                    "turns": 1,
+                    "buffs": {
+                        "activationChance": 100,
+                        "attackerAttackStatsChange": null,
+                        "attackerDefenseStatsChange": null,
+                        "targetAttackStatsChange": -1,
+                        "targetDefenseStatsChange": null
+                    }
+                }
             }
         },
         "eliteQuickMoves": [],
@@ -117752,7 +118256,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -117853,8 +118357,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -118072,7 +118576,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -119827,8 +120331,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -125273,7 +125777,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -126821,7 +127325,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -127042,7 +127546,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -127268,7 +127772,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -127494,7 +127998,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -127720,7 +128224,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -127946,7 +128450,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -128172,7 +128676,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -128398,7 +128902,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -128624,7 +129128,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -128850,7 +129354,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -129076,7 +129580,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -129299,7 +129803,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -129522,7 +130026,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -129745,7 +130249,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -129968,7 +130472,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -130191,7 +130695,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -130414,7 +130918,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -130637,7 +131141,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -130860,7 +131364,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -131083,7 +131587,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -131306,7 +131810,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -131693,7 +132197,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -134242,7 +134746,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -134625,7 +135129,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -134765,8 +135269,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -134958,7 +135462,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -135098,8 +135602,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -135419,8 +135923,8 @@
                     "Spanish": "Bomba Fango"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 65,
+                    "energy": -50,
+                    "power": 75,
                     "turns": 1,
                     "buffs": null
                 }
@@ -135721,8 +136225,8 @@
                     "Spanish": "Bomba Fango"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 65,
+                    "energy": -50,
+                    "power": 75,
                     "turns": 1,
                     "buffs": null
                 }
@@ -136735,7 +137239,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -137849,8 +138353,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -138467,6 +138971,39 @@
                         "targetAttackStatsChange": null,
                         "targetDefenseStatsChange": -1
                     }
+                }
+            },
+            "ROCK_SLIDE": {
+                "id": "ROCK_SLIDE",
+                "power": 75,
+                "energy": -50,
+                "durationMs": 2500,
+                "type": {
+                    "type": "POKEMON_TYPE_ROCK",
+                    "names": {
+                        "English": "Rock",
+                        "German": "Gestein",
+                        "French": "Roche",
+                        "Italian": "Roccia",
+                        "Japanese": "いわ",
+                        "Korean": "바위",
+                        "Spanish": "Roca"
+                    }
+                },
+                "names": {
+                    "English": "Rock Slide",
+                    "German": "Steinhagel",
+                    "French": "Éboulement",
+                    "Italian": "Frana",
+                    "Japanese": "いわなだれ",
+                    "Korean": "스톤샤워",
+                    "Spanish": "Avalancha"
+                },
+                "combat": {
+                    "energy": -40,
+                    "power": 70,
+                    "turns": 1,
+                    "buffs": null
                 }
             }
         },
@@ -141678,7 +142215,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -142241,7 +142778,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -146152,7 +146689,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -147270,7 +147807,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -147447,6 +147984,45 @@
                     "power": 150,
                     "turns": 1,
                     "buffs": null
+                }
+            },
+            "METEOR_BEAM": {
+                "id": "METEOR_BEAM",
+                "power": 140,
+                "energy": -100,
+                "durationMs": 2000,
+                "type": {
+                    "type": "POKEMON_TYPE_ROCK",
+                    "names": {
+                        "English": "Rock",
+                        "German": "Gestein",
+                        "French": "Roche",
+                        "Italian": "Roccia",
+                        "Japanese": "いわ",
+                        "Korean": "바위",
+                        "Spanish": "Roca"
+                    }
+                },
+                "names": {
+                    "English": "Meteor Beam",
+                    "German": "Meteorstrahl",
+                    "French": "Laser Météore",
+                    "Italian": "Raggiometeora",
+                    "Japanese": "メテオビーム",
+                    "Korean": "메테오빔",
+                    "Spanish": "Rayo Meteórico"
+                },
+                "combat": {
+                    "energy": -60,
+                    "power": 120,
+                    "turns": 1,
+                    "buffs": {
+                        "activationChance": 100,
+                        "attackerAttackStatsChange": 1,
+                        "attackerDefenseStatsChange": null,
+                        "targetAttackStatsChange": null,
+                        "targetDefenseStatsChange": null
+                    }
                 }
             }
         },
@@ -147756,6 +148332,39 @@
                 "combat": {
                     "energy": -75,
                     "power": 150,
+                    "turns": 1,
+                    "buffs": null
+                }
+            },
+            "ICE_BEAM": {
+                "id": "ICE_BEAM",
+                "power": 95,
+                "energy": -50,
+                "durationMs": 3500,
+                "type": {
+                    "type": "POKEMON_TYPE_ICE",
+                    "names": {
+                        "English": "Ice",
+                        "German": "Eis",
+                        "French": "Glace",
+                        "Italian": "Ghiaccio",
+                        "Japanese": "こおり",
+                        "Korean": "얼음",
+                        "Spanish": "Hielo"
+                    }
+                },
+                "names": {
+                    "English": "Ice Beam",
+                    "German": "Eisstrahl",
+                    "French": "Laser Glace",
+                    "Italian": "Geloraggio",
+                    "Japanese": "れいとうビーム",
+                    "Korean": "냉동빔",
+                    "Spanish": "Rayo Hielo"
+                },
+                "combat": {
+                    "energy": -55,
+                    "power": 90,
                     "turns": 1,
                     "buffs": null
                 }
@@ -151796,8 +152405,8 @@
                             "Spanish": "Avalancha"
                         },
                         "combat": {
-                            "energy": -45,
-                            "power": 75,
+                            "energy": -40,
+                            "power": 70,
                             "turns": 1,
                             "buffs": null
                         }
@@ -155305,7 +155914,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -155614,7 +156223,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -155687,6 +156296,39 @@
                 "combat": {
                     "energy": -45,
                     "power": 80,
+                    "turns": 1,
+                    "buffs": null
+                }
+            },
+            "BLAZE_KICK": {
+                "id": "BLAZE_KICK",
+                "power": 40,
+                "energy": -33,
+                "durationMs": 1000,
+                "type": {
+                    "type": "POKEMON_TYPE_FIRE",
+                    "names": {
+                        "English": "Fire",
+                        "German": "Feuer",
+                        "French": "Feu",
+                        "Italian": "Fuoco",
+                        "Japanese": "ほのお",
+                        "Korean": "불꽃",
+                        "Spanish": "Fuego"
+                    }
+                },
+                "names": {
+                    "English": "Blaze Kick",
+                    "German": "Feuerfeger",
+                    "French": "Pied Brûleur",
+                    "Italian": "Calciardente",
+                    "Japanese": "ブレイズキック",
+                    "Korean": "블레이즈킥",
+                    "Spanish": "Patada Ígnea"
+                },
+                "combat": {
+                    "energy": -35,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -158954,8 +159596,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -164156,8 +164798,8 @@
                     "Spanish": "Bomba Fango"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 65,
+                    "energy": -50,
+                    "power": 75,
                     "turns": 1,
                     "buffs": null
                 }
@@ -164365,8 +165007,8 @@
                             "Spanish": "Bomba Fango"
                         },
                         "combat": {
-                            "energy": -45,
-                            "power": 65,
+                            "energy": -50,
+                            "power": 75,
                             "turns": 1,
                             "buffs": null
                         }
@@ -164587,8 +165229,8 @@
                             "Spanish": "Bomba Fango"
                         },
                         "combat": {
-                            "energy": -45,
-                            "power": 65,
+                            "energy": -50,
+                            "power": 75,
                             "turns": 1,
                             "buffs": null
                         }
@@ -166854,7 +167496,7 @@
                     "Spanish": "Triple Axel"
                 },
                 "combat": {
-                    "energy": -45,
+                    "energy": -40,
                     "power": 60,
                     "turns": 1,
                     "buffs": {
@@ -169836,7 +170478,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -169976,8 +170618,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -170750,7 +171392,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -171238,7 +171880,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -171508,7 +172150,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -172565,7 +173207,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -173369,7 +174011,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -175163,8 +175805,8 @@
                     "Spanish": "Bomba Fango"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 65,
+                    "energy": -50,
+                    "power": 75,
                     "turns": 1,
                     "buffs": null
                 }
@@ -177076,6 +177718,45 @@
                         "targetDefenseStatsChange": null
                     }
                 }
+            },
+            "CHILLING_WATER": {
+                "id": "CHILLING_WATER",
+                "power": 65,
+                "energy": -33,
+                "durationMs": 3500,
+                "type": {
+                    "type": "POKEMON_TYPE_WATER",
+                    "names": {
+                        "English": "Water",
+                        "German": "Wasser",
+                        "French": "Eau",
+                        "Italian": "Acqua",
+                        "Japanese": "みず",
+                        "Korean": "물",
+                        "Spanish": "Agua"
+                    }
+                },
+                "names": {
+                    "English": "Chilling Water",
+                    "German": "Kalte Dusche",
+                    "French": "Douche Froide",
+                    "Italian": "Doccia Fredda",
+                    "Japanese": "ひやみず",
+                    "Korean": "찬물끼얹기",
+                    "Spanish": "Agua Fría"
+                },
+                "combat": {
+                    "energy": -45,
+                    "power": 60,
+                    "turns": 1,
+                    "buffs": {
+                        "activationChance": 100,
+                        "attackerAttackStatsChange": null,
+                        "attackerDefenseStatsChange": null,
+                        "targetAttackStatsChange": -1,
+                        "targetDefenseStatsChange": null
+                    }
+                }
             }
         },
         "eliteQuickMoves": [],
@@ -177453,7 +178134,7 @@
                     "Spanish": "Triple Axel"
                 },
                 "combat": {
-                    "energy": -45,
+                    "energy": -40,
                     "power": 60,
                     "turns": 1,
                     "buffs": {
@@ -178978,8 +179659,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -182568,8 +183249,8 @@
                     "Spanish": "Sincrorruido"
                 },
                 "combat": {
-                    "energy": -50,
-                    "power": 80,
+                    "energy": -35,
+                    "power": 65,
                     "turns": 1,
                     "buffs": null
                 }
@@ -182741,7 +183422,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -182842,8 +183523,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -183604,7 +184285,7 @@
                     "Spanish": "Triple Axel"
                 },
                 "combat": {
-                    "energy": -45,
+                    "energy": -40,
                     "power": 60,
                     "turns": 1,
                     "buffs": {
@@ -196305,7 +196986,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -196337,8 +197018,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -197831,7 +198512,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -198438,7 +199119,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -198723,7 +199404,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -201854,7 +202535,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -202123,7 +202804,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -202386,7 +203067,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -203415,8 +204096,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -203706,8 +204387,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -204684,7 +205365,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -204947,8 +205628,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -206285,7 +206966,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -206493,8 +207174,8 @@
                     "Spanish": "Bomba Fango"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 65,
+                    "energy": -50,
+                    "power": 75,
                     "turns": 1,
                     "buffs": null
                 }
@@ -211983,7 +212664,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -213427,8 +214108,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -214243,8 +214924,8 @@
                             "Spanish": "Avalancha"
                         },
                         "combat": {
-                            "energy": -45,
-                            "power": 75,
+                            "energy": -40,
+                            "power": 70,
                             "turns": 1,
                             "buffs": null
                         }
@@ -214546,8 +215227,8 @@
                             "Spanish": "Avalancha"
                         },
                         "combat": {
-                            "energy": -45,
-                            "power": 75,
+                            "energy": -40,
+                            "power": 70,
                             "turns": 1,
                             "buffs": null
                         }
@@ -215341,8 +216022,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -217564,8 +218245,41 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
+                    "turns": 2,
+                    "buffs": null
+                }
+            },
+            "LOW_KICK_FAST": {
+                "id": "LOW_KICK_FAST",
+                "power": 5,
+                "energy": 5,
+                "durationMs": 500,
+                "type": {
+                    "type": "POKEMON_TYPE_FIGHTING",
+                    "names": {
+                        "English": "Fighting",
+                        "German": "Kampf",
+                        "French": "Combat",
+                        "Italian": "Lotta",
+                        "Japanese": "かくとう",
+                        "Korean": "격투",
+                        "Spanish": "Lucha"
+                    }
+                },
+                "names": {
+                    "English": "Low Kick",
+                    "German": "Fußkick",
+                    "French": "Balayage",
+                    "Italian": "Colpo Basso",
+                    "Japanese": "けたぐり",
+                    "Korean": "안다리걸기",
+                    "Spanish": "Patada Baja"
+                },
+                "combat": {
+                    "energy": 8,
+                    "power": 6,
                     "turns": 2,
                     "buffs": null
                 }
@@ -217714,6 +218428,39 @@
                         "targetAttackStatsChange": null,
                         "targetDefenseStatsChange": -1
                     }
+                }
+            },
+            "ROCK_SLIDE": {
+                "id": "ROCK_SLIDE",
+                "power": 75,
+                "energy": -50,
+                "durationMs": 2500,
+                "type": {
+                    "type": "POKEMON_TYPE_ROCK",
+                    "names": {
+                        "English": "Rock",
+                        "German": "Gestein",
+                        "French": "Roche",
+                        "Italian": "Roccia",
+                        "Japanese": "いわ",
+                        "Korean": "바위",
+                        "Spanish": "Roca"
+                    }
+                },
+                "names": {
+                    "English": "Rock Slide",
+                    "German": "Steinhagel",
+                    "French": "Éboulement",
+                    "Italian": "Frana",
+                    "Japanese": "いわなだれ",
+                    "Korean": "스톤샤워",
+                    "Spanish": "Avalancha"
+                },
+                "combat": {
+                    "energy": -40,
+                    "power": 70,
+                    "turns": 1,
+                    "buffs": null
                 }
             }
         },
@@ -221145,8 +221892,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -231733,6 +232480,39 @@
                     "turns": 2,
                     "buffs": null
                 }
+            },
+            "VOLT_SWITCH_FAST": {
+                "id": "VOLT_SWITCH_FAST",
+                "power": 13,
+                "energy": 20,
+                "durationMs": 1500,
+                "type": {
+                    "type": "POKEMON_TYPE_ELECTRIC",
+                    "names": {
+                        "English": "Electric",
+                        "German": "Elektro",
+                        "French": "Électrik",
+                        "Italian": "Elettro",
+                        "Japanese": "でんき",
+                        "Korean": "전기",
+                        "Spanish": "Eléctrico"
+                    }
+                },
+                "names": {
+                    "English": "Volt Switch",
+                    "German": "Voltwechsel",
+                    "French": "Change Éclair",
+                    "Italian": "Invertivolt",
+                    "Japanese": "ボルトチェンジ",
+                    "Korean": "볼트체인지",
+                    "Spanish": "Voltiocambio"
+                },
+                "combat": {
+                    "energy": 16,
+                    "power": 14,
+                    "turns": 4,
+                    "buffs": null
+                }
             }
         },
         "cinematicMoves": {
@@ -231839,6 +232619,78 @@
                     "power": 55,
                     "turns": 1,
                     "buffs": null
+                }
+            },
+            "AQUA_TAIL": {
+                "id": "AQUA_TAIL",
+                "power": 50,
+                "energy": -33,
+                "durationMs": 2000,
+                "type": {
+                    "type": "POKEMON_TYPE_WATER",
+                    "names": {
+                        "English": "Water",
+                        "German": "Wasser",
+                        "French": "Eau",
+                        "Italian": "Acqua",
+                        "Japanese": "みず",
+                        "Korean": "물",
+                        "Spanish": "Agua"
+                    }
+                },
+                "names": {
+                    "English": "Aqua Tail",
+                    "German": "Nassschweif",
+                    "French": "Hydro-Queue",
+                    "Italian": "Idrondata",
+                    "Japanese": "アクアテール",
+                    "Korean": "아쿠아테일",
+                    "Spanish": "Acua Cola"
+                },
+                "combat": {
+                    "energy": -35,
+                    "power": 55,
+                    "turns": 1,
+                    "buffs": null
+                }
+            },
+            "LUNGE": {
+                "id": "LUNGE",
+                "power": 55,
+                "energy": -33,
+                "durationMs": 3000,
+                "type": {
+                    "type": "POKEMON_TYPE_BUG",
+                    "names": {
+                        "English": "Bug",
+                        "German": "Käfer",
+                        "French": "Insecte",
+                        "Italian": "Coleottero",
+                        "Japanese": "むし",
+                        "Korean": "벌레",
+                        "Spanish": "Bicho"
+                    }
+                },
+                "names": {
+                    "English": "Lunge",
+                    "German": "Anfallen",
+                    "French": "Furie-Bond",
+                    "Italian": "Assalto",
+                    "Japanese": "とびかかる",
+                    "Korean": "덤벼들기",
+                    "Spanish": "Plancha"
+                },
+                "combat": {
+                    "energy": -45,
+                    "power": 70,
+                    "turns": 1,
+                    "buffs": {
+                        "activationChance": 100,
+                        "attackerAttackStatsChange": null,
+                        "attackerDefenseStatsChange": null,
+                        "targetAttackStatsChange": -1,
+                        "targetDefenseStatsChange": null
+                    }
                 }
             }
         },
@@ -232181,6 +233033,84 @@
                     "turns": 1,
                     "buffs": {
                         "activationChance": 30,
+                        "attackerAttackStatsChange": null,
+                        "attackerDefenseStatsChange": null,
+                        "targetAttackStatsChange": null,
+                        "targetDefenseStatsChange": -1
+                    }
+                }
+            },
+            "LUNGE": {
+                "id": "LUNGE",
+                "power": 55,
+                "energy": -33,
+                "durationMs": 3000,
+                "type": {
+                    "type": "POKEMON_TYPE_BUG",
+                    "names": {
+                        "English": "Bug",
+                        "German": "Käfer",
+                        "French": "Insecte",
+                        "Italian": "Coleottero",
+                        "Japanese": "むし",
+                        "Korean": "벌레",
+                        "Spanish": "Bicho"
+                    }
+                },
+                "names": {
+                    "English": "Lunge",
+                    "German": "Anfallen",
+                    "French": "Furie-Bond",
+                    "Italian": "Assalto",
+                    "Japanese": "とびかかる",
+                    "Korean": "덤벼들기",
+                    "Spanish": "Plancha"
+                },
+                "combat": {
+                    "energy": -45,
+                    "power": 70,
+                    "turns": 1,
+                    "buffs": {
+                        "activationChance": 100,
+                        "attackerAttackStatsChange": null,
+                        "attackerDefenseStatsChange": null,
+                        "targetAttackStatsChange": -1,
+                        "targetDefenseStatsChange": null
+                    }
+                }
+            },
+            "PSYCHIC_FANGS": {
+                "id": "PSYCHIC_FANGS",
+                "power": 25,
+                "energy": -33,
+                "durationMs": 1000,
+                "type": {
+                    "type": "POKEMON_TYPE_PSYCHIC",
+                    "names": {
+                        "English": "Psychic",
+                        "German": "Psycho",
+                        "French": "Psy",
+                        "Italian": "Psico",
+                        "Japanese": "エスパー",
+                        "Korean": "에스퍼",
+                        "Spanish": "Psíquico"
+                    }
+                },
+                "names": {
+                    "English": "Psychic Fangs",
+                    "German": "Psychobeißer",
+                    "French": "Psycho-Croc",
+                    "Italian": "Psicozanna",
+                    "Japanese": "サイコファング",
+                    "Korean": "사이코팽",
+                    "Spanish": "Psicocolmillo"
+                },
+                "combat": {
+                    "energy": -35,
+                    "power": 40,
+                    "turns": 1,
+                    "buffs": {
+                        "activationChance": 100,
                         "attackerAttackStatsChange": null,
                         "attackerDefenseStatsChange": null,
                         "targetAttackStatsChange": null,
@@ -232652,8 +233582,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -232986,7 +233916,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -233294,7 +234224,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -235151,6 +236081,45 @@
                         "targetDefenseStatsChange": -1
                     }
                 }
+            },
+            "BRICK_BREAK": {
+                "id": "BRICK_BREAK",
+                "power": 40,
+                "energy": -33,
+                "durationMs": 1500,
+                "type": {
+                    "type": "POKEMON_TYPE_FIGHTING",
+                    "names": {
+                        "English": "Fighting",
+                        "German": "Kampf",
+                        "French": "Combat",
+                        "Italian": "Lotta",
+                        "Japanese": "かくとう",
+                        "Korean": "격투",
+                        "Spanish": "Lucha"
+                    }
+                },
+                "names": {
+                    "English": "Brick Break",
+                    "German": "Durchbruch",
+                    "French": "Casse-Brique",
+                    "Italian": "Breccia",
+                    "Japanese": "かわらわり",
+                    "Korean": "깨트리기",
+                    "Spanish": "Demolición"
+                },
+                "combat": {
+                    "energy": -40,
+                    "power": 50,
+                    "turns": 1,
+                    "buffs": {
+                        "activationChance": 100,
+                        "attackerAttackStatsChange": null,
+                        "attackerDefenseStatsChange": null,
+                        "targetAttackStatsChange": null,
+                        "targetDefenseStatsChange": -1
+                    }
+                }
             }
         },
         "eliteQuickMoves": [],
@@ -235469,7 +236438,7 @@
                     "Spanish": "Triple Axel"
                 },
                 "combat": {
-                    "energy": -45,
+                    "energy": -40,
                     "power": 60,
                     "turns": 1,
                     "buffs": {
@@ -236296,8 +237265,8 @@
                     "Spanish": "Bomba Fango"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 65,
+                    "energy": -50,
+                    "power": 75,
                     "turns": 1,
                     "buffs": null
                 }
@@ -236627,8 +237596,8 @@
                             "Spanish": "Avalancha"
                         },
                         "combat": {
-                            "energy": -45,
-                            "power": 75,
+                            "energy": -40,
+                            "power": 70,
                             "turns": 1,
                             "buffs": null
                         }
@@ -237327,7 +238296,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -239577,7 +240546,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -239648,8 +240617,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -241956,7 +242925,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -243150,8 +244119,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -244180,7 +245149,7 @@
                         },
                         "combat": {
                             "energy": -45,
-                            "power": 75,
+                            "power": 85,
                             "turns": 1,
                             "buffs": null
                         }
@@ -244321,7 +245290,7 @@
                         },
                         "combat": {
                             "energy": -45,
-                            "power": 60,
+                            "power": 70,
                             "turns": 1,
                             "buffs": {
                                 "activationChance": 100,
@@ -245197,7 +246166,7 @@
                         },
                         "combat": {
                             "energy": -45,
-                            "power": 60,
+                            "power": 70,
                             "turns": 1,
                             "buffs": {
                                 "activationChance": 100,
@@ -246041,7 +247010,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -246148,8 +247117,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -246300,7 +247269,7 @@
                             "Spanish": "Lanzarrocas"
                         },
                         "combat": {
-                            "energy": 5,
+                            "energy": 4,
                             "power": 8,
                             "turns": 2,
                             "buffs": null
@@ -246407,8 +247376,8 @@
                             "Spanish": "Avalancha"
                         },
                         "combat": {
-                            "energy": -45,
-                            "power": 75,
+                            "energy": -40,
+                            "power": 70,
                             "turns": 1,
                             "buffs": null
                         }
@@ -246747,7 +247716,7 @@
                         },
                         "combat": {
                             "energy": -45,
-                            "power": 60,
+                            "power": 70,
                             "turns": 1,
                             "buffs": {
                                 "activationChance": 100,
@@ -253624,7 +254593,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -253889,7 +254858,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -254158,7 +255127,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -254519,7 +255488,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -254848,7 +255817,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -267420,6 +268389,39 @@
                         "targetDefenseStatsChange": -1
                     }
                 }
+            },
+            "SWIFT": {
+                "id": "SWIFT",
+                "power": 65,
+                "energy": -50,
+                "durationMs": 3000,
+                "type": {
+                    "type": "POKEMON_TYPE_NORMAL",
+                    "names": {
+                        "English": "Normal",
+                        "German": "Normal",
+                        "French": "Normal",
+                        "Italian": "Normale",
+                        "Japanese": "ノーマル",
+                        "Korean": "노말",
+                        "Spanish": "Normal"
+                    }
+                },
+                "names": {
+                    "English": "Swift",
+                    "German": "Sternschauer",
+                    "French": "Météores",
+                    "Italian": "Comete",
+                    "Japanese": "スピードスター",
+                    "Korean": "스피드스타",
+                    "Spanish": "Rapidez"
+                },
+                "combat": {
+                    "energy": -35,
+                    "power": 55,
+                    "turns": 1,
+                    "buffs": null
+                }
             }
         },
         "eliteQuickMoves": [],
@@ -267801,6 +268803,39 @@
                         "targetDefenseStatsChange": null
                     }
                 }
+            },
+            "SWIFT": {
+                "id": "SWIFT",
+                "power": 65,
+                "energy": -50,
+                "durationMs": 3000,
+                "type": {
+                    "type": "POKEMON_TYPE_NORMAL",
+                    "names": {
+                        "English": "Normal",
+                        "German": "Normal",
+                        "French": "Normal",
+                        "Italian": "Normale",
+                        "Japanese": "ノーマル",
+                        "Korean": "노말",
+                        "Spanish": "Normal"
+                    }
+                },
+                "names": {
+                    "English": "Swift",
+                    "German": "Sternschauer",
+                    "French": "Météores",
+                    "Italian": "Comete",
+                    "Japanese": "スピードスター",
+                    "Korean": "스피드스타",
+                    "Spanish": "Rapidez"
+                },
+                "combat": {
+                    "energy": -35,
+                    "power": 55,
+                    "turns": 1,
+                    "buffs": null
+                }
             }
         },
         "eliteQuickMoves": [],
@@ -268131,6 +269166,39 @@
                                 "targetAttackStatsChange": null,
                                 "targetDefenseStatsChange": null
                             }
+                        }
+                    },
+                    "SWIFT": {
+                        "id": "SWIFT",
+                        "power": 65,
+                        "energy": -50,
+                        "durationMs": 3000,
+                        "type": {
+                            "type": "POKEMON_TYPE_NORMAL",
+                            "names": {
+                                "English": "Normal",
+                                "German": "Normal",
+                                "French": "Normal",
+                                "Italian": "Normale",
+                                "Japanese": "ノーマル",
+                                "Korean": "노말",
+                                "Spanish": "Normal"
+                            }
+                        },
+                        "names": {
+                            "English": "Swift",
+                            "German": "Sternschauer",
+                            "French": "Météores",
+                            "Italian": "Comete",
+                            "Japanese": "スピードスター",
+                            "Korean": "스피드스타",
+                            "Spanish": "Rapidez"
+                        },
+                        "combat": {
+                            "energy": -35,
+                            "power": 55,
+                            "turns": 1,
+                            "buffs": null
                         }
                     }
                 },
@@ -274109,8 +275177,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -274747,8 +275815,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -281967,7 +283035,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -281999,7 +283067,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -282269,7 +283337,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -284560,6 +285628,45 @@
                         "targetDefenseStatsChange": null
                     }
                 }
+            },
+            "PSYCHIC_FANGS": {
+                "id": "PSYCHIC_FANGS",
+                "power": 25,
+                "energy": -33,
+                "durationMs": 1000,
+                "type": {
+                    "type": "POKEMON_TYPE_PSYCHIC",
+                    "names": {
+                        "English": "Psychic",
+                        "German": "Psycho",
+                        "French": "Psy",
+                        "Italian": "Psico",
+                        "Japanese": "エスパー",
+                        "Korean": "에스퍼",
+                        "Spanish": "Psíquico"
+                    }
+                },
+                "names": {
+                    "English": "Psychic Fangs",
+                    "German": "Psychobeißer",
+                    "French": "Psycho-Croc",
+                    "Italian": "Psicozanna",
+                    "Japanese": "サイコファング",
+                    "Korean": "사이코팽",
+                    "Spanish": "Psicocolmillo"
+                },
+                "combat": {
+                    "energy": -35,
+                    "power": 40,
+                    "turns": 1,
+                    "buffs": {
+                        "activationChance": 100,
+                        "attackerAttackStatsChange": null,
+                        "attackerDefenseStatsChange": null,
+                        "targetAttackStatsChange": null,
+                        "targetDefenseStatsChange": -1
+                    }
+                }
             }
         },
         "eliteQuickMoves": [],
@@ -284750,7 +285857,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -285457,7 +286564,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -286802,7 +287909,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -286837,8 +287944,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -292847,6 +293954,45 @@
                         "targetDefenseStatsChange": null
                     }
                 }
+            },
+            "CHILLING_WATER": {
+                "id": "CHILLING_WATER",
+                "power": 65,
+                "energy": -33,
+                "durationMs": 3500,
+                "type": {
+                    "type": "POKEMON_TYPE_WATER",
+                    "names": {
+                        "English": "Water",
+                        "German": "Wasser",
+                        "French": "Eau",
+                        "Italian": "Acqua",
+                        "Japanese": "みず",
+                        "Korean": "물",
+                        "Spanish": "Agua"
+                    }
+                },
+                "names": {
+                    "English": "Chilling Water",
+                    "German": "Kalte Dusche",
+                    "French": "Douche Froide",
+                    "Italian": "Doccia Fredda",
+                    "Japanese": "ひやみず",
+                    "Korean": "찬물끼얹기",
+                    "Spanish": "Agua Fría"
+                },
+                "combat": {
+                    "energy": -45,
+                    "power": 60,
+                    "turns": 1,
+                    "buffs": {
+                        "activationChance": 100,
+                        "attackerAttackStatsChange": null,
+                        "attackerDefenseStatsChange": null,
+                        "targetAttackStatsChange": -1,
+                        "targetDefenseStatsChange": null
+                    }
+                }
             }
         },
         "eliteQuickMoves": [],
@@ -293068,8 +294214,8 @@
                             "Spanish": "Avalancha"
                         },
                         "combat": {
-                            "energy": -45,
-                            "power": 75,
+                            "energy": -40,
+                            "power": 70,
                             "turns": 1,
                             "buffs": null
                         }
@@ -293415,7 +294561,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -293691,7 +294837,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -296819,7 +297965,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -296854,8 +298000,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -300386,7 +301532,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -306166,7 +307312,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -306426,7 +307572,7 @@
                             "Spanish": "Lanzarrocas"
                         },
                         "combat": {
-                            "energy": 5,
+                            "energy": 4,
                             "power": 8,
                             "turns": 2,
                             "buffs": null
@@ -306757,7 +307903,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -307044,7 +308190,7 @@
                             "Spanish": "Lanzarrocas"
                         },
                         "combat": {
-                            "energy": 5,
+                            "energy": 4,
                             "power": 8,
                             "turns": 2,
                             "buffs": null
@@ -307303,7 +308449,7 @@
                             "Spanish": "Lanzarrocas"
                         },
                         "combat": {
-                            "energy": 5,
+                            "energy": 4,
                             "power": 8,
                             "turns": 2,
                             "buffs": null
@@ -307562,7 +308708,7 @@
                             "Spanish": "Lanzarrocas"
                         },
                         "combat": {
-                            "energy": 5,
+                            "energy": 4,
                             "power": 8,
                             "turns": 2,
                             "buffs": null
@@ -312931,7 +314077,7 @@
                     "Spanish": "Triple Axel"
                 },
                 "combat": {
-                    "energy": -45,
+                    "energy": -40,
                     "power": 60,
                     "turns": 1,
                     "buffs": {
@@ -313300,7 +314446,7 @@
                     "Spanish": "Triple Axel"
                 },
                 "combat": {
-                    "energy": -45,
+                    "energy": -40,
                     "power": 60,
                     "turns": 1,
                     "buffs": {
@@ -313963,7 +315109,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -314291,7 +315437,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -315589,6 +316735,45 @@
                         "targetDefenseStatsChange": null
                     }
                 }
+            },
+            "CHILLING_WATER": {
+                "id": "CHILLING_WATER",
+                "power": 65,
+                "energy": -33,
+                "durationMs": 3500,
+                "type": {
+                    "type": "POKEMON_TYPE_WATER",
+                    "names": {
+                        "English": "Water",
+                        "German": "Wasser",
+                        "French": "Eau",
+                        "Italian": "Acqua",
+                        "Japanese": "みず",
+                        "Korean": "물",
+                        "Spanish": "Agua"
+                    }
+                },
+                "names": {
+                    "English": "Chilling Water",
+                    "German": "Kalte Dusche",
+                    "French": "Douche Froide",
+                    "Italian": "Doccia Fredda",
+                    "Japanese": "ひやみず",
+                    "Korean": "찬물끼얹기",
+                    "Spanish": "Agua Fría"
+                },
+                "combat": {
+                    "energy": -45,
+                    "power": 60,
+                    "turns": 1,
+                    "buffs": {
+                        "activationChance": 100,
+                        "attackerAttackStatsChange": null,
+                        "attackerDefenseStatsChange": null,
+                        "targetAttackStatsChange": -1,
+                        "targetDefenseStatsChange": null
+                    }
+                }
             }
         },
         "eliteQuickMoves": [],
@@ -315696,6 +316881,39 @@
                 "combat": {
                     "energy": 6,
                     "power": 8,
+                    "turns": 2,
+                    "buffs": null
+                }
+            },
+            "SOAK_FAST": {
+                "id": "SOAK_FAST",
+                "power": 6,
+                "energy": 18,
+                "durationMs": 1000,
+                "type": {
+                    "type": "POKEMON_TYPE_WATER",
+                    "names": {
+                        "English": "Water",
+                        "German": "Wasser",
+                        "French": "Eau",
+                        "Italian": "Acqua",
+                        "Japanese": "みず",
+                        "Korean": "물",
+                        "Spanish": "Agua"
+                    }
+                },
+                "names": {
+                    "English": "Soak",
+                    "German": "Überflutung",
+                    "French": "Détrempage",
+                    "Italian": "Inondazione",
+                    "Japanese": "みずびたし",
+                    "Korean": "물붓기",
+                    "Spanish": "Empapar"
+                },
+                "combat": {
+                    "energy": 8,
+                    "power": 6,
                     "turns": 2,
                     "buffs": null
                 }
@@ -315992,7 +317210,7 @@
         "megaEvolutions": [],
         "hasGigantamaxEvolution": false,
         "assetForms": [],
-        "unreleased": true,
+        "unreleased": false,
         "combatPower": {
             "maxL50": 3012,
             "researchL15": {
@@ -321108,7 +322326,7 @@
         "megaEvolutions": [],
         "hasGigantamaxEvolution": false,
         "assetForms": [],
-        "unreleased": true,
+        "unreleased": false,
         "combatPower": {
             "maxL50": 3336,
             "researchL15": {
@@ -325362,7 +326580,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -327000,6 +328218,39 @@
                     "turns": 1,
                     "buffs": null
                 }
+            },
+            "HEAT_WAVE": {
+                "id": "HEAT_WAVE",
+                "power": 95,
+                "energy": -100,
+                "durationMs": 3000,
+                "type": {
+                    "type": "POKEMON_TYPE_FIRE",
+                    "names": {
+                        "English": "Fire",
+                        "German": "Feuer",
+                        "French": "Feu",
+                        "Italian": "Fuoco",
+                        "Japanese": "ほのお",
+                        "Korean": "불꽃",
+                        "Spanish": "Fuego"
+                    }
+                },
+                "names": {
+                    "English": "Heat Wave",
+                    "German": "Hitzewelle",
+                    "French": "Canicule",
+                    "Italian": "Ondacalda",
+                    "Japanese": "ねっぷう",
+                    "Korean": "열풍",
+                    "Spanish": "Onda Ígnea"
+                },
+                "combat": {
+                    "energy": -45,
+                    "power": 85,
+                    "turns": 1,
+                    "buffs": null
+                }
             }
         },
         "eliteQuickMoves": [],
@@ -327356,7 +328607,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -330996,8 +332247,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -332735,7 +333986,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -334533,8 +335784,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -335253,7 +336504,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -336446,8 +337697,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -343394,6 +344645,39 @@
                     "turns": 1,
                     "buffs": null
                 }
+            },
+            "VOLT_SWITCH_FAST": {
+                "id": "VOLT_SWITCH_FAST",
+                "power": 13,
+                "energy": 20,
+                "durationMs": 1500,
+                "type": {
+                    "type": "POKEMON_TYPE_ELECTRIC",
+                    "names": {
+                        "English": "Electric",
+                        "German": "Elektro",
+                        "French": "Électrik",
+                        "Italian": "Elettro",
+                        "Japanese": "でんき",
+                        "Korean": "전기",
+                        "Spanish": "Eléctrico"
+                    }
+                },
+                "names": {
+                    "English": "Volt Switch",
+                    "German": "Voltwechsel",
+                    "French": "Change Éclair",
+                    "Italian": "Invertivolt",
+                    "Japanese": "ボルトチェンジ",
+                    "Korean": "볼트체인지",
+                    "Spanish": "Voltiocambio"
+                },
+                "combat": {
+                    "energy": 16,
+                    "power": 14,
+                    "turns": 4,
+                    "buffs": null
+                }
             }
         },
         "cinematicMoves": {
@@ -343467,6 +344751,78 @@
                     "power": 100,
                     "turns": 1,
                     "buffs": null
+                }
+            },
+            "DIG": {
+                "id": "DIG",
+                "power": 100,
+                "energy": -50,
+                "durationMs": 4500,
+                "type": {
+                    "type": "POKEMON_TYPE_GROUND",
+                    "names": {
+                        "English": "Ground",
+                        "German": "Boden",
+                        "French": "Sol",
+                        "Italian": "Terra",
+                        "Japanese": "じめん",
+                        "Korean": "땅",
+                        "Spanish": "Tierra"
+                    }
+                },
+                "names": {
+                    "English": "Dig",
+                    "German": "Schaufler",
+                    "French": "Tunnel",
+                    "Italian": "Fossa",
+                    "Japanese": "あなをほる",
+                    "Korean": "구멍파기",
+                    "Spanish": "Excavar"
+                },
+                "combat": {
+                    "energy": -45,
+                    "power": 70,
+                    "turns": 1,
+                    "buffs": null
+                }
+            },
+            "PSYCHIC_FANGS": {
+                "id": "PSYCHIC_FANGS",
+                "power": 25,
+                "energy": -33,
+                "durationMs": 1000,
+                "type": {
+                    "type": "POKEMON_TYPE_PSYCHIC",
+                    "names": {
+                        "English": "Psychic",
+                        "German": "Psycho",
+                        "French": "Psy",
+                        "Italian": "Psico",
+                        "Japanese": "エスパー",
+                        "Korean": "에스퍼",
+                        "Spanish": "Psíquico"
+                    }
+                },
+                "names": {
+                    "English": "Psychic Fangs",
+                    "German": "Psychobeißer",
+                    "French": "Psycho-Croc",
+                    "Italian": "Psicozanna",
+                    "Japanese": "サイコファング",
+                    "Korean": "사이코팽",
+                    "Spanish": "Psicocolmillo"
+                },
+                "combat": {
+                    "energy": -35,
+                    "power": 40,
+                    "turns": 1,
+                    "buffs": {
+                        "activationChance": 100,
+                        "attackerAttackStatsChange": null,
+                        "attackerDefenseStatsChange": null,
+                        "targetAttackStatsChange": null,
+                        "targetDefenseStatsChange": -1
+                    }
                 }
             }
         },
@@ -343674,8 +345030,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -343904,8 +345260,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -344173,8 +345529,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -345183,7 +346539,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -345475,7 +346831,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -348338,7 +349694,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -348613,7 +349969,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -352714,7 +354070,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -354118,7 +355474,7 @@
                     "Spanish": "Triple Axel"
                 },
                 "combat": {
-                    "energy": -45,
+                    "energy": -40,
                     "power": 60,
                     "turns": 1,
                     "buffs": {
@@ -354425,7 +355781,7 @@
                 },
                 "combat": {
                     "energy": -35,
-                    "power": 55,
+                    "power": 60,
                     "turns": 1,
                     "buffs": null
                 }
@@ -356072,7 +357428,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -356140,8 +357496,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -358550,7 +359906,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -358790,7 +360146,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -366994,8 +368350,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -371956,7 +373312,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -372221,7 +373577,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -372470,7 +373826,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -378754,7 +380110,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -379433,6 +380789,39 @@
                         "targetDefenseStatsChange": null
                     }
                 }
+            },
+            "DYNAMIC_PUNCH": {
+                "id": "DYNAMIC_PUNCH",
+                "power": 85,
+                "energy": -50,
+                "durationMs": 2500,
+                "type": {
+                    "type": "POKEMON_TYPE_FIGHTING",
+                    "names": {
+                        "English": "Fighting",
+                        "German": "Kampf",
+                        "French": "Combat",
+                        "Italian": "Lotta",
+                        "Japanese": "かくとう",
+                        "Korean": "격투",
+                        "Spanish": "Lucha"
+                    }
+                },
+                "names": {
+                    "English": "Dynamic Punch",
+                    "German": "Wuchtschlag",
+                    "French": "Dynamo-Poing",
+                    "Italian": "Dinamipugno",
+                    "Japanese": "ばくれつパンチ",
+                    "Korean": "폭발펀치",
+                    "Spanish": "Puño Dinámico"
+                },
+                "combat": {
+                    "energy": -45,
+                    "power": 90,
+                    "turns": 1,
+                    "buffs": null
+                }
             }
         },
         "eliteQuickMoves": [],
@@ -379646,7 +381035,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -379950,7 +381339,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -380244,7 +381633,7 @@
                 },
                 "combat": {
                     "energy": -45,
-                    "power": 75,
+                    "power": 85,
                     "turns": 1,
                     "buffs": null
                 }
@@ -381636,7 +383025,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -381889,7 +383278,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -383687,7 +385076,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -383755,8 +385144,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -384545,7 +385934,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -384808,7 +386197,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -386431,7 +387820,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -386689,7 +388078,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -386876,7 +388265,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -389560,7 +390949,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -389823,7 +391212,7 @@
                     "Spanish": "Lanzarrocas"
                 },
                 "combat": {
-                    "energy": 5,
+                    "energy": 4,
                     "power": 8,
                     "turns": 2,
                     "buffs": null
@@ -390207,7 +391596,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -390465,7 +391854,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -390840,6 +392229,45 @@
                         "attackerDefenseStatsChange": null,
                         "targetAttackStatsChange": null,
                         "targetDefenseStatsChange": -1
+                    }
+                }
+            },
+            "TRIPLE_AXEL": {
+                "id": "TRIPLE_AXEL",
+                "power": 60,
+                "energy": -33,
+                "durationMs": 2000,
+                "type": {
+                    "type": "POKEMON_TYPE_ICE",
+                    "names": {
+                        "English": "Ice",
+                        "German": "Eis",
+                        "French": "Glace",
+                        "Italian": "Ghiaccio",
+                        "Japanese": "こおり",
+                        "Korean": "얼음",
+                        "Spanish": "Hielo"
+                    }
+                },
+                "names": {
+                    "English": "Triple Axel",
+                    "German": "Dreifach-Axel",
+                    "French": "Triple Axel",
+                    "Italian": "Triplo Axel",
+                    "Japanese": "トリプルアクセル",
+                    "Korean": "트리플악셀",
+                    "Spanish": "Triple Axel"
+                },
+                "combat": {
+                    "energy": -40,
+                    "power": 60,
+                    "turns": 1,
+                    "buffs": {
+                        "activationChance": 100,
+                        "attackerAttackStatsChange": 1,
+                        "attackerDefenseStatsChange": null,
+                        "targetAttackStatsChange": null,
+                        "targetDefenseStatsChange": null
                     }
                 }
             }
@@ -394442,7 +395870,7 @@
                     "Spanish": "Excavar"
                 },
                 "combat": {
-                    "energy": -50,
+                    "energy": -45,
                     "power": 70,
                     "turns": 1,
                     "buffs": null
@@ -394475,8 +395903,8 @@
                     "Spanish": "Avalancha"
                 },
                 "combat": {
-                    "energy": -45,
-                    "power": 75,
+                    "energy": -40,
+                    "power": 70,
                     "turns": 1,
                     "buffs": null
                 }
@@ -394750,7 +396178,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -394783,8 +396211,8 @@
                             "Spanish": "Avalancha"
                         },
                         "combat": {
-                            "energy": -45,
-                            "power": 75,
+                            "energy": -40,
+                            "power": 70,
                             "turns": 1,
                             "buffs": null
                         }
@@ -395063,7 +396491,7 @@
                             "Spanish": "Excavar"
                         },
                         "combat": {
-                            "energy": -50,
+                            "energy": -45,
                             "power": 70,
                             "turns": 1,
                             "buffs": null
@@ -395096,8 +396524,8 @@
                             "Spanish": "Avalancha"
                         },
                         "combat": {
-                            "energy": -45,
-                            "power": 75,
+                            "energy": -40,
+                            "power": 70,
                             "turns": 1,
                             "buffs": null
                         }
