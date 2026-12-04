@@ -1,6 +1,51 @@
 [
     {
         "category": "Tropical Paradise Tasks",
+        "task": "Catch 10 Grass-type Pokémon",
+        "rewards": [
+            {
+                "name": "Tangela",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm114.icon.png",
+                "shiny": true,
+                "min_cp": "909",
+                "max_cp": "959",
+                "combatPower": {
+                    "normal": {
+                        "min": 909,
+                        "max": 959
+                    }
+                }
+            },
+            {
+                "name": "Shroomish",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm285.icon.png",
+                "shiny": true,
+                "min_cp": "316",
+                "max_cp": "347",
+                "combatPower": {
+                    "normal": {
+                        "min": 316,
+                        "max": 347
+                    }
+                }
+            },
+            {
+                "name": "Bounsweet",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm761.icon.png",
+                "shiny": true,
+                "min_cp": "178",
+                "max_cp": "201",
+                "combatPower": {
+                    "normal": {
+                        "min": 178,
+                        "max": 201
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "category": "Tropical Paradise Tasks",
         "task": "Catch 10 Water-type Pokémon",
         "rewards": [
             {
