@@ -4886,16 +4886,14 @@ function renderRecommendedMegas() {
 
     if (!scored.length) return '';
 
-    const top = scored.slice(0, 6);
-    const bestOwned = scored.find(m => m.owned);
-    if (bestOwned && !top.includes(bestOwned)) top.push(bestOwned);
+    const top = scored.slice(0, 5);
 
     const cards = top.map((m, i) => {
         const typeBadges = m.types.map(t => `<span class="type-badge type-${t}" style="font-size:0.6rem; padding:1px 6px;">${t}</span>`).join(' ');
-        const boostedNames = m.matched.slice().sort((a, b) => b.spawnRate - a.spawnRate).map(s => s.name);
+        const boosted = m.matched.slice().sort((a, b) => b.spawnRate - a.spawnRate);
+        const boostedNames = boosted.map(s => `${s.name} (${(s.spawnRate / totalRate * 100).toFixed(1)}%)`);
         const preview = boostedNames.slice(0, 4).join(', ') + (boostedNames.length > 4 ? ` +${boostedNames.length - 4}` : '');
         const isBest = i === 0;
-        const isBestOwned = m === bestOwned;
         return `
             <div class="recommended-mega-card" data-dex="${m.basePoke.id}" title="Boosts: ${boostedNames.join(', ')}"
                  style="display:flex; align-items:center; gap:0.6rem; padding:0.6rem 0.75rem; border-radius:12px; cursor:pointer;
@@ -4906,11 +4904,11 @@ function renderRecommendedMegas() {
                     <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
                         <strong style="font-size:0.85rem;">${m.name}</strong>
                         ${isBest ? '<span style="font-size:0.6rem; font-weight:700; color:#ec4899;"><i class="fa-solid fa-crown"></i> BEST</span>' : ''}
-                        ${m.owned ? `<span style="font-size:0.6rem; font-weight:700; color:#10b981;"><i class="fa-solid fa-check"></i> ${isBestOwned && !isBest ? 'BEST YOU OWN' : 'OWNED'}</span>` : ''}
+                        ${m.owned ? `<span style="font-size:0.6rem; font-weight:700; color:#10b981;"><i class="fa-solid fa-check"></i> OWNED</span>` : ''}
                     </div>
                     <div style="margin:3px 0;">${typeBadges}</div>
                     <div style="font-size:0.72rem; color:var(--text-secondary);">
-                        Boosts <strong style="color:var(--accent-color);">${m.share.toFixed(0)}%</strong> of spawns (${m.matched.length} species)
+                        Boosts <strong style="color:var(--accent-color);">${m.share.toFixed(1)}%</strong> of spawns (weighted by rate, ${m.matched.length} species)
                     </div>
                     <div style="font-size:0.68rem; color:#64748b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${preview}</div>
                 </div>
