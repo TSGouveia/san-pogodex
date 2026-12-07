@@ -2353,14 +2353,6 @@
     ],
     "calendar": [
         {
-            "pokemonId": "INTELEON_GIGANTAMAX",
-            "name": "Inteleon Gigantamax",
-            "tier": "RAID_LEVEL_6_MAX",
-            "start": "2026-12-05T14:00:00.000",
-            "end": "2026-12-05T17:00:00.000",
-            "shiny": true
-        },
-        {
             "pokemonId": "DIGLETT_ALOLA_FORM",
             "name": "Diglett Alola",
             "tier": "RAID_LEVEL_1",
