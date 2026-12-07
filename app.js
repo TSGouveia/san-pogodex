@@ -4890,12 +4890,10 @@ function renderRecommendedMegas() {
 
     const cards = top.map((m, i) => {
         const typeBadges = m.types.map(t => `<span class="type-badge type-${t}" style="font-size:0.6rem; padding:1px 6px;">${t}</span>`).join(' ');
-        const boosted = m.matched.slice().sort((a, b) => b.spawnRate - a.spawnRate);
-        const boostedNames = boosted.map(s => `${s.name} (${(s.spawnRate / totalRate * 100).toFixed(1)}%)`);
-        const preview = boostedNames.slice(0, 4).join(', ') + (boostedNames.length > 4 ? ` +${boostedNames.length - 4}` : '');
+        const boostedDex = [...new Set(m.matched.map(s => String(s.dexNr)))].join(',');
         const isBest = i === 0;
         return `
-            <div class="recommended-mega-card" data-dex="${m.basePoke.id}" title="Boosts: ${boostedNames.join(', ')}"
+            <div class="recommended-mega-card" data-dex="${m.basePoke.id}" data-boosted="${boostedDex}"
                  style="display:flex; align-items:center; gap:0.6rem; padding:0.6rem 0.75rem; border-radius:12px; cursor:pointer;
                         background:${isBest ? 'rgba(236,72,153,0.12)' : 'rgba(255,255,255,0.04)'};
                         border:1px solid ${isBest ? 'rgba(236,72,153,0.55)' : 'rgba(255,255,255,0.08)'};">
@@ -4910,7 +4908,6 @@ function renderRecommendedMegas() {
                     <div style="font-size:0.72rem; color:var(--text-secondary);">
                         Boosts <strong style="color:var(--accent-color);">${m.share.toFixed(1)}%</strong> of spawns (weighted by rate, ${m.matched.length} species)
                     </div>
-                    <div style="font-size:0.68rem; color:#64748b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${preview}</div>
                 </div>
             </div>`;
     }).join('');
@@ -4983,8 +4980,20 @@ function renderWildSpawns() {
     html += `</div>`;
     grid.innerHTML = html;
 
-    grid.querySelectorAll('.recommended-mega-card').forEach(card => {
-        card.addEventListener('click', () => openModal(card.dataset.dex));
+    // Selecting a Mega highlights the spawns it boosts and dims the rest; click again to clear
+    const megaCards = grid.querySelectorAll('.recommended-mega-card');
+    megaCards.forEach(card => {
+        card.addEventListener('click', () => {
+            const wasSelected = card.classList.contains('selected');
+            megaCards.forEach(c => { c.classList.remove('selected'); c.style.outline = ''; });
+            const boosted = new Set(wasSelected ? [] : card.dataset.boosted.split(','));
+            if (!wasSelected) { card.classList.add('selected'); card.style.outline = '2px solid #ec4899'; }
+            grid.querySelectorAll('.spawn-card').forEach(sc => {
+                const hit = boosted.has(sc.dataset.dex);
+                sc.style.opacity = wasSelected || hit ? '' : '0.3';
+                sc.style.boxShadow = !wasSelected && hit ? '0 0 0 2px #ec4899' : '';
+            });
+        });
     });
 
     grid.querySelectorAll('.spawn-card').forEach(card => {
