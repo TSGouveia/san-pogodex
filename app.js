@@ -4834,6 +4834,101 @@ function loadTypeMatchupsTab(poke) {
     addIndicatorColor('.double-resistance', '#60a5fa');
 }
 
+// ==========================================================================
+// RECOMMENDED MEGAS FOR CURRENT WILD SPAWNS
+// An active Mega gives bonus candy (and XL chance) for catches sharing a type,
+// so score each Mega by the total spawn rate of the wild spawns it boosts.
+// ==========================================================================
+function collectReleasedMegaForms() {
+    const forms = [];
+    if (!Array.isArray(rawPokedexData)) return forms;
+    const seen = new Set();
+    const typeName = t => t ? ((t.names && t.names.English) ? t.names.English.toLowerCase() : (t.type ? t.type.replace('POKEMON_TYPE_', '').toLowerCase() : null)) : null;
+    rawPokedexData.forEach(rawP => {
+        if (!rawP.megaEvolutions || typeof rawP.megaEvolutions !== 'object' || Array.isArray(rawP.megaEvolutions)) return;
+        const basePoke = pokemonDatabase.find(p => Number(p.id) === Number(rawP.dexNr));
+        if (!basePoke || basePoke.unreleased || basePoke.releasingSoon) return;
+        Object.keys(rawP.megaEvolutions).forEach(megaKey => {
+            if (seen.has(megaKey)) return;
+            seen.add(megaKey);
+            const mData = rawP.megaEvolutions[megaKey] || {};
+            const isPrimal = megaKey.includes('PRIMAL');
+            const sufMatch = megaKey.match(/_MEGA_([A-Z])$/i);
+            const suffix = sufMatch ? sufMatch[1].toUpperCase() : '';
+            const name = (mData.names && mData.names.English) || (isPrimal ? `Primal ${basePoke.name}` : `Mega ${basePoke.name}${suffix ? ' ' + suffix : ''}`);
+            const types = [typeName(mData.primaryType), typeName(mData.secondaryType)].filter(Boolean);
+            const lookupKey = isPrimal ? `${safeLower(basePoke.name)}-primal` : `${safeLower(basePoke.name)}-mega${suffix ? '-' + suffix.toLowerCase() : ''}`;
+            const apiId = getMegaPokeApiIdFallback(lookupKey) || getMegaPokeApiIdFallback(`${safeLower(basePoke.name)}-mega`);
+            const img = apiId ? `${POKE_SPRITE_BASE_URL}/${apiId}.png` : ((mData.assets && mData.assets.image) || `${POKE_SPRITE_BASE_URL}/${basePoke.id}.png`);
+            const formStateId = suffix ? `${basePoke.id}_MEGA_${suffix}` : String(basePoke.id);
+            const megaSet = caughtCategoryPokemon.mega || new Set();
+            const owned = megaSet.has(formStateId) || megaSet.has(Number(basePoke.id)) && !suffix || megaSet.has(String(basePoke.id)) && !suffix;
+            forms.push({ name, types: types.length ? types : (basePoke.types || []), img, basePoke, owned });
+        });
+    });
+    return forms;
+}
+
+function renderRecommendedMegas() {
+    const spawns = liveSpawns.filter(s => s.pokemon && Array.isArray(s.pokemon.types));
+    const totalRate = spawns.reduce((sum, s) => sum + (s.spawnRate || 0), 0);
+    if (!spawns.length || totalRate <= 0) return '';
+
+    const scored = collectReleasedMegaForms().map(m => {
+        const matched = spawns.filter(s => s.pokemon.types.some(t => m.types.includes(safeLower(t))));
+        const rate = matched.reduce((sum, s) => sum + (s.spawnRate || 0), 0);
+        // Tie-breaker: boosted spawns you still need candy / catches for
+        const needRate = matched.filter(s => isPokemonMissing(s.pokemon) || familyNeedsCandies(s.pokemon) || needsCandies(s.pokemon))
+            .reduce((sum, s) => sum + (s.spawnRate || 0), 0);
+        return { ...m, matched, rate, needRate, share: rate / totalRate * 100 };
+    }).filter(m => m.rate > 0)
+      .sort((a, b) => b.rate - a.rate || b.needRate - a.needRate || Number(b.owned) - Number(a.owned));
+
+    if (!scored.length) return '';
+
+    const top = scored.slice(0, 6);
+    const bestOwned = scored.find(m => m.owned);
+    if (bestOwned && !top.includes(bestOwned)) top.push(bestOwned);
+
+    const cards = top.map((m, i) => {
+        const typeBadges = m.types.map(t => `<span class="type-badge type-${t}" style="font-size:0.6rem; padding:1px 6px;">${t}</span>`).join(' ');
+        const boostedNames = m.matched.slice().sort((a, b) => b.spawnRate - a.spawnRate).map(s => s.name);
+        const preview = boostedNames.slice(0, 4).join(', ') + (boostedNames.length > 4 ? ` +${boostedNames.length - 4}` : '');
+        const isBest = i === 0;
+        const isBestOwned = m === bestOwned;
+        return `
+            <div class="recommended-mega-card" data-dex="${m.basePoke.id}" title="Boosts: ${boostedNames.join(', ')}"
+                 style="display:flex; align-items:center; gap:0.6rem; padding:0.6rem 0.75rem; border-radius:12px; cursor:pointer;
+                        background:${isBest ? 'rgba(236,72,153,0.12)' : 'rgba(255,255,255,0.04)'};
+                        border:1px solid ${isBest ? 'rgba(236,72,153,0.55)' : 'rgba(255,255,255,0.08)'};">
+                <img src="${m.img}" alt="${m.name}" style="width:54px; height:54px; object-fit:contain; flex-shrink:0;" onerror="this.style.opacity=0.3;">
+                <div style="min-width:0; flex:1;">
+                    <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+                        <strong style="font-size:0.85rem;">${m.name}</strong>
+                        ${isBest ? '<span style="font-size:0.6rem; font-weight:700; color:#ec4899;"><i class="fa-solid fa-crown"></i> BEST</span>' : ''}
+                        ${m.owned ? `<span style="font-size:0.6rem; font-weight:700; color:#10b981;"><i class="fa-solid fa-check"></i> ${isBestOwned && !isBest ? 'BEST YOU OWN' : 'OWNED'}</span>` : ''}
+                    </div>
+                    <div style="margin:3px 0;">${typeBadges}</div>
+                    <div style="font-size:0.72rem; color:var(--text-secondary);">
+                        Boosts <strong style="color:var(--accent-color);">${m.share.toFixed(0)}%</strong> of spawns (${m.matched.length} species)
+                    </div>
+                    <div style="font-size:0.68rem; color:#64748b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${preview}</div>
+                </div>
+            </div>`;
+    }).join('');
+
+    return `
+        <div class="recommended-megas-block" style="margin-top:1rem;">
+            <h3 style="font-size:0.95rem; margin:0 0 0.25rem; display:flex; align-items:center; gap:0.5rem;">
+                <i class="fa-solid fa-dna" style="color:#ec4899;"></i> Recommended Megas
+            </h3>
+            <p style="font-size:0.75rem; color:var(--text-secondary); margin:0 0 0.6rem;">
+                An active Mega gives extra Candy (and Candy XL chance) for catches that share a type. Ranked by how much of the current wild spawn pool each Mega boosts.
+            </p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:0.6rem;">${cards}</div>
+        </div>`;
+}
+
 function renderWildSpawns() {
     const grid = document.getElementById('spawns-grid-container');
     if (!grid) return;
@@ -4850,7 +4945,7 @@ function renderWildSpawns() {
         return;
     }
 
-    let html = `
+    let html = renderRecommendedMegas() + `
         <div class="rotation-grid-layout" style="margin-top: 1rem;">
     `;
 
@@ -4889,6 +4984,10 @@ function renderWildSpawns() {
 
     html += `</div>`;
     grid.innerHTML = html;
+
+    grid.querySelectorAll('.recommended-mega-card').forEach(card => {
+        card.addEventListener('click', () => openModal(card.dataset.dex));
+    });
 
     grid.querySelectorAll('.spawn-card').forEach(card => {
         card.addEventListener('click', () => {

@@ -384,16 +384,25 @@ function collect(p){
   const raids = RAID_TIERS.map(t => ({ ...t, bosses: evs.filter(e => t.re.test(e.title)).flatMap(e => e.pokemon.length
     ? e.pokemon.map(x => ({ name: x.name, poke: { ...x }, start: e.start, end: e.end, title: e.title, rumorTag: e.rumorTag }))
     : [{ name: shortTitle(e.title).replace(/\s+in .*$/i, ''), poke: null, start: e.start, end: e.end }]) }));
-  // Pokebattler's raid calendar fills in bosses LeekDuck only lists inside an event page (e.g. an event's Mega Raids),
-  // unless a LeekDuck rotation already covers that Pokémon; raid days / hours (< 1 day) stay as day cards
+  // Pokebattler's raid calendar is the source of truth for raid dates: when LeekDuck lists the same boss, its
+  // dates are replaced by Pokebattler's; bosses LeekDuck only lists inside an event page are added.
+  // Raid days / hours (< 1 day) stay as day cards.
+  const pbDated = new Set();
   (data.raidCalendar || []).forEach(r => {
     const t = raids.find(x => x.k === pbTierKey(r.tier));
     const start = new Date(r.start), end = new Date(r.end);
-    if (!t || isTba(r.start) || isTba(r.end) || !(end > start) || end - start < DAY || !(end > p.from && start < p.to)) return;
+    if (!t || isTba(r.start) || isTba(r.end) || !(end > start) || end - start < DAY) return;
     const sp = squashName(r.species || r.name);
-    if (!sp || t.bosses.some(x => squashName(x.name + ' ' + (x.title || '')).includes(sp))) return;
-    t.bosses.push({ name: r.name, poke: r.img ? { name: r.name, img: r.img, types: r.types || [], cp: r.cp || null, cpB: r.cpB || null } : null, start, end });
+    if (!sp) return;
+    const ld = t.bosses.find(x => !pbDated.has(x) && squashName(x.name + ' ' + (x.title || '')).includes(sp));
+    if (ld) { ld.start = start; ld.end = end; pbDated.add(ld); return; }
+    if (!(end > p.from && start < p.to)) return;
+    const b = { name: r.name, poke: r.img ? { name: r.name, img: r.img, types: r.types || [], cp: r.cp || null, cpB: r.cpB || null } : null, start, end };
+    pbDated.add(b);
+    t.bosses.push(b);
   });
+  // a Pokebattler date can move a LeekDuck boss out of the period
+  raids.forEach(t => { t.bosses = t.bosses.filter(b => b.end > p.from && b.start < p.to); });
   for (let i = raids.length - 1; i >= 0; i--) if (!raids[i].bosses.length) raids.splice(i, 1);
   // the same boss returning in the period is one entry with several date ranges
   raids.forEach(t => {
