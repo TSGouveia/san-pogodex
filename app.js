@@ -4891,12 +4891,11 @@ function renderRecommendedMegas() {
     const cards = top.map((m, i) => {
         const typeBadges = m.types.map(t => `<span class="type-badge type-${t}" style="font-size:0.6rem; padding:1px 6px;">${t}</span>`).join(' ');
         const boostedDex = [...new Set(m.matched.map(s => String(s.dexNr)))].join(',');
-        const isBest = i === 0;
         return `
             <div class="recommended-mega-card" data-dex="${m.basePoke.id}" data-boosted="${boostedDex}"
                  style="display:flex; align-items:center; gap:0.6rem; padding:0.6rem 0.75rem; border-radius:12px; cursor:pointer;
-                        background:${isBest ? 'rgba(236,72,153,0.12)' : 'rgba(255,255,255,0.04)'};
-                        border:1px solid ${isBest ? 'rgba(236,72,153,0.55)' : 'rgba(255,255,255,0.08)'};">
+                        background:rgba(255,255,255,0.04);
+                        border:1px solid rgba(255,255,255,0.08);">
                 <img src="${m.img}" alt="${m.name}" style="width:54px; height:54px; object-fit:contain; flex-shrink:0;" onerror="this.style.opacity=0.3;">
                 <div style="min-width:0; flex:1;">
                     <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
@@ -4905,7 +4904,7 @@ function renderRecommendedMegas() {
                     </div>
                     <div style="margin:3px 0;">${typeBadges}</div>
                     <div style="font-size:0.72rem; color:var(--text-secondary);">
-                        Boosts <strong style="color:var(--accent-color);">${m.share.toFixed(1)}%</strong> of spawns (${m.matched.length} species)
+                        Boosts <strong style="color:var(--accent-color);">${m.share.toFixed(1)}%</strong> of spawns
                     </div>
                 </div>
             </div>`;
