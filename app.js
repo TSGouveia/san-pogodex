@@ -4901,12 +4901,11 @@ function renderRecommendedMegas() {
                 <div style="min-width:0; flex:1;">
                     <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
                         <strong style="font-size:0.85rem;">${m.name}</strong>
-                        ${isBest ? '<span style="font-size:0.6rem; font-weight:700; color:#ec4899;"><i class="fa-solid fa-crown"></i> BEST</span>' : ''}
                         ${m.owned ? `<span style="font-size:0.6rem; font-weight:700; color:#10b981;"><i class="fa-solid fa-check"></i> OWNED</span>` : ''}
                     </div>
                     <div style="margin:3px 0;">${typeBadges}</div>
                     <div style="font-size:0.72rem; color:var(--text-secondary);">
-                        Boosts <strong style="color:var(--accent-color);">${m.share.toFixed(1)}%</strong> of spawns (weighted by rate, ${m.matched.length} species)
+                        Boosts <strong style="color:var(--accent-color);">${m.share.toFixed(1)}%</strong> of spawns (${m.matched.length} species)
                     </div>
                 </div>
             </div>`;
