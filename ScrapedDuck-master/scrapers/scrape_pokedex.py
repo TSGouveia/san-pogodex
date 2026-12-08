@@ -25,6 +25,12 @@ BULBAPEDIA_PARSE_WIKITEXT_API = "https://bulbapedia.bulbagarden.net/w/api.php?ac
 BULBAPEDIA_API_URL = "https://bulbapedia.bulbagarden.net/w/api.php?action=parse&page=List_of_Pok%C3%A9mon_by_availability_in_Pok%C3%A9mon_GO&prop=text&format=json"
 BULBAPEDIA_URL = "https://bulbapedia.bulbagarden.net/wiki/List_of_Pok%C3%A9mon_by_availability_in_Pok%C3%A9mon_GO"
 
+# Row sprites: {{MSP/GO|0746|Wishiwashi}} or {{MS|0772|Type: Null (GO)}}
+SPRITE_RE = re.compile(r'\{\{(?:MSP(?:/GO)?|MS)\|[^|}]+\|([^}|]+)\}\}')
+
+def sprite_names(cell):
+    return [re.sub(r'\s*\([^)]*\)', '', n).strip() for n in SPRITE_RE.findall(cell)]
+
 def parse_upcoming_from_wikitext(text):
     """Species Bulbapedia has moved from 'Unreleased' into the by-date table with
     a 'TBA' or future date (e.g. announced for an upcoming season) — not out yet.
@@ -53,8 +59,9 @@ def parse_upcoming_from_wikitext(text):
                     except ValueError:
                         pass
         if is_future:
-            for name in re.findall(r'\{\{MSP(?:/GO)?\|\d+\|([^}|]+)\}\}', cells[1]):
-                upcoming.add(name.strip())
+            # Only plain dex codes (0746, not 0774Y) flag a whole species
+            for code, name in re.findall(r'\{\{(?:MSP(?:/GO)?|MS)\|(\d+)\|([^}|]+)\}\}', cells[1]):
+                upcoming.add(re.sub(r'\s*\([^)]*\)', '', name).strip())
     return upcoming
 
 def parse_unreleased_from_wikitext(text):
@@ -181,12 +188,16 @@ def scrape_release_dates_from_bulbapedia():
         try:
             res = requests.get(BULBAPEDIA_RAW_URL, headers=hdr, timeout=15, verify=False)
             if res.status_code == 200:
-                blocks = res.text.split('|-')
+                text = re.sub(r'<!--.*?-->', '', res.text, flags=re.DOTALL)
+                blocks = text.split('|-')
                 for b in blocks:
-                    date_m = re.search(r'([A-Z][a-z]+ \d{1,2}, \d{4})', b)
-                    msps = re.findall(r'\{\{MSP(?:/GO)?\|[^|}]+\|([^}|]+)\}\}', b)
-                    if date_m and msps:
-                        d = date_m.group(1)
+                    cells = [c.strip() for c in b.split('\n|')[1:]]
+                    if len(cells) < 2:
+                        continue
+                    date_m = re.search(r'([A-Z][a-z]+ \d{1,2}, \d{4})', cells[0])
+                    msps = sprite_names(cells[1])
+                    d = date_m.group(1) if date_m else None
+                    if d and msps:
                         for p in msps:
                             p_clean = p.strip()
                             if p_clean.lower() not in poke_dates:
