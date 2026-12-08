@@ -317224,7 +317224,8 @@
         "megaEvolutions": [],
         "hasGigantamaxEvolution": false,
         "assetForms": [],
-        "unreleased": false,
+        "unreleased": true,
+        "releaseDate": "Feb 19, 2027",
         "combatPower": {
             "maxL50": 3012,
             "researchL15": {
@@ -322340,7 +322341,8 @@
         "megaEvolutions": [],
         "hasGigantamaxEvolution": false,
         "assetForms": [],
-        "unreleased": false,
+        "unreleased": true,
+        "releaseDate": "Feb 19, 2027",
         "combatPower": {
             "maxL50": 3336,
             "researchL15": {
