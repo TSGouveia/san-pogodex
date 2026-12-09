@@ -1250,93 +1250,6 @@
             ]
         },
         {
-            "name": "Mega Slowbro",
-            "tier": "Mega Raids",
-            "canBeShiny": true,
-            "types": [
-                {
-                    "name": "water",
-                    "image": "https://leekduck.com/assets/img/types/water.png"
-                },
-                {
-                    "name": "psychic",
-                    "image": "https://leekduck.com/assets/img/types/psychic.png"
-                }
-            ],
-            "combatPower": {
-                "normal": {
-                    "min": 1382,
-                    "max": 1454
-                },
-                "boosted": {
-                    "min": 1728,
-                    "max": 1817
-                }
-            },
-            "boostedWeather": [
-                {
-                    "name": "rainy",
-                    "image": "https://leekduck.com/assets/img/weather/rainy.png"
-                },
-                {
-                    "name": "windy",
-                    "image": "https://leekduck.com/assets/img/weather/windy.png"
-                }
-            ],
-            "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10071.png",
-            "pokebattlerUrl": "https://www.pokebattler.com/raids/SLOWBRO_MEGA",
-            "pokebattlerSlug": "SLOWBRO_MEGA",
-            "startDate": "2026-12-02T06:00:00.000",
-            "endDate": "2026-12-08T22:00:00.000",
-            "guideUrl": "https://cms.pokebattler.com/2022/08/20/mega-slowbro-raid-guide/",
-            "estimator": 1.61,
-            "estimators": {
-                "000": 1.61,
-                "001": 1.22,
-                "010": 1.45,
-                "011": 1.22,
-                "100": 1.24,
-                "101": 1.22,
-                "110": 1.24,
-                "111": 1.22
-            },
-            "estimatedPlayers": 1.61,
-            "verdict": "EASY TRIO",
-            "trainersNeeded": 3,
-            "trainerBoxes": [
-                {
-                    "trainers": "1",
-                    "status": "EXTREME",
-                    "ratio": 1.61
-                },
-                {
-                    "trainers": "2",
-                    "status": "TIGHT",
-                    "ratio": 0.81
-                },
-                {
-                    "trainers": "3",
-                    "status": "EASY",
-                    "ratio": 0.54
-                },
-                {
-                    "trainers": "4",
-                    "status": "EASY",
-                    "ratio": 0.4
-                },
-                {
-                    "trainers": "5",
-                    "status": "EASY",
-                    "ratio": 0.32
-                },
-                {
-                    "trainers": "6+",
-                    "status": "EASY",
-                    "ratio": 0.27
-                }
-            ]
-        },
-        {
             "name": "Shadow Cacnea",
             "tier": "Shadow 1-Star Raids",
             "canBeShiny": true,
@@ -2105,18 +2018,7 @@
             "tier": "RAID_LEVEL_MEGA",
             "start": "2026-12-02T06:00:00.000",
             "end": "2026-12-08T22:00:00.000",
-            "shiny": true,
-            "estimator": 1.61,
-            "estimators": {
-                "000": 1.61,
-                "001": 1.22,
-                "010": 1.45,
-                "011": 1.22,
-                "100": 1.24,
-                "101": 1.22,
-                "110": 1.24,
-                "111": 1.22
-            }
+            "shiny": true
         },
         {
             "pokemonId": "REGIDRAGO",

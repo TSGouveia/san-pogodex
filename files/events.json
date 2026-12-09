@@ -1,23 +1,13 @@
 [
     {
-        "eventID": "tropical-paradise-2026",
-        "title": "Tropical Paradise",
-        "type": "",
-        "category": "current",
-        "image": "https://cdn.leekduck.com/assets/img/events/tropical-paradise-2026.jpg",
-        "link": "https://leekduck.com/events/tropical-paradise-2026/",
-        "start": "2026-12-01T10:00:00.000",
-        "end": "2026-12-07T20:00:00.000"
-    },
-    {
         "eventID": "max-mondays-2026-12-07",
         "title": "Dynamax Deino during Max Monday",
         "type": "",
         "category": "current",
         "image": "https://cdn.leekduck.com/assets/img/events/max-battles-kanto.jpg",
         "link": "https://leekduck.com/events/max-mondays-2026-12-07/",
-        "start": "2026-12-07T06:00:00.000",
-        "end": "2026-12-07T21:00:00.000"
+        "start": "2026-12-07T06:00:00",
+        "end": "2026-12-07T21:00:00"
     },
     {
         "eventID": "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-1",
@@ -26,8 +16,8 @@
         "category": "current",
         "image": "https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg",
         "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-1/",
-        "start": "2026-12-01T13:00:00.000-0800",
-        "end": "2026-12-08T13:00:00.000-0800"
+        "start": "",
+        "end": "2026-12-08T21:00:00+00:00"
     },
     {
         "eventID": "mega-slowbro-in-mega-raids-december-2026",
