@@ -5309,3 +5309,6 @@ img[src*="sprites/pokemon"] {
         flex: 0 0 100%;
     }
 }
+
+/* Event popup footer: Infographic button sized like the LeekDuck link next to it */
+#event-modal-infographic { font-size: 0.85rem; padding: 8px 16px; border-radius: 8px; }

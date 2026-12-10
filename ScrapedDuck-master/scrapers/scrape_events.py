@@ -79,21 +79,34 @@ def scrape_events():
                 }
                 all_events.append(event_data)
 
+        # Each event page: bonuses, featured Pokémon (per day), raids, featured moves... -> extraData (the site's ev.details).
         # Spotlight Hour: the special bonus is only on the event page ("... and the special bonus is 2× Catch Candy.")
         import re
+        import time
+        from scrapers.scrape_event_pages import parse_event_page
+        SKIP_TYPES = {"go-battle-league", "season"}
         for ev_data in all_events:
             etype = event_dates.get(ev_data["eventID"], {}).get("eventType", "")
-            if etype != "pokemon-spotlight-hour" and "spotlight" not in ev_data["eventID"]:
+            if etype:
+                ev_data["eventType"] = etype
+            if etype in SKIP_TYPES or ev_data["eventID"].startswith("gbl-"):
                 continue
             try:
                 page = requests.get(ev_data["link"], headers=HEADERS, timeout=15)
                 page.encoding = "utf-8"
-                text = re.sub(r"\s+", " ", BeautifulSoup(page.text, "html.parser").get_text(" "))
-                m = re.search(r"special bonus is\s+(.+?)\s*\.", text, re.I)
-                if m:
-                    ev_data["bonus"] = m.group(1).strip()
+                if page.status_code != 200:
+                    continue
+                details = parse_event_page(page.text)
+                if details:
+                    ev_data["extraData"] = details
+                if etype == "pokemon-spotlight-hour" or "spotlight" in ev_data["eventID"]:
+                    text = re.sub(r"\s+", " ", BeautifulSoup(page.text, "html.parser").get_text(" "))
+                    m = re.search(r"special bonus is\s+(.+?)\s*\.", text, re.I)
+                    if m:
+                        ev_data["bonus"] = m.group(1).strip()
+                time.sleep(0.3)  # be gentle with LeekDuck
             except Exception as e:
-                print(f"  Could not read bonus for {ev_data['eventID']}: {e}")
+                print(f"  Could not read event page {ev_data['eventID']}: {e}")
 
         print(f"  -> Saved {len(all_events)} unique events.")
         return all_events

@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoGo Event Infographic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#0f1115; color:#e9ecf2; font-family:Nunito, system-ui, sans-serif; }
+  .bar { display:flex; gap:8px; align-items:center; justify-content:center; padding:14px; flex-wrap:wrap; }
+  .bar select, .bar button { background:#181b22; color:#e9ecf2; border:1px solid #2a2f3a; border-radius:8px; padding:8px 14px; font:inherit; font-weight:800; cursor:pointer; max-width:520px; }
+  .bar .status { font-size:13px; color:#8f97a8; min-width:120px; text-align:center; }
+  html.embed .bar { display:none; }
+  .stage { display:flex; justify-content:center; padding:0 0 24px; }
+  html.embed .stage { padding:0; }
+
+  /* ---------- Poster frame (1080 x 1920) ---------- */
+  .poster { --h1:#7c3aed; --h2:#c2185b; --ac:#fde68a; width:1080px; height:1920px; position:relative; overflow:hidden; color:#eef1f6;
+    display:flex; flex-direction:column;
+    background:
+      radial-gradient(760px 640px at 0% 18%, color-mix(in srgb, var(--h1) 36%, transparent), transparent 65%),
+      radial-gradient(820px 720px at 100% 62%, color-mix(in srgb, var(--h2) 28%, transparent), transparent 65%),
+      linear-gradient(180deg, #14111d, #0a0a10); }
+  .poster::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.45;
+    background-image:
+      radial-gradient(1.6px 1.6px at 23px 41px, #fff, transparent),
+      radial-gradient(1px 1px at 97px 133px, #fff, transparent),
+      radial-gradient(2px 2px at 161px 72px, rgba(255,255,255,.8), transparent),
+      radial-gradient(1.2px 1.2px at 211px 187px, #fff, transparent),
+      radial-gradient(1.4px 1.4px at 58px 222px, rgba(255,255,255,.7), transparent);
+    background-size:240px 240px; }
+  .poster > * { position:relative; }
+
+  .p-head { flex-shrink:0; overflow:hidden; padding:40px 46px 32px; color:#fff; background:linear-gradient(120deg, var(--h1), var(--h2)); }
+  .p-head::before, .p-head::after { content:""; position:absolute; border-radius:50%; background:rgba(255,255,255,.10); }
+  .p-head::before { width:400px; height:400px; right:-120px; top:-200px; }
+  .p-head::after { width:230px; height:230px; right:160px; top:60px; background:rgba(255,255,255,.07); }
+  .p-head .glyph { position:absolute; right:44px; top:34px; font-size:120px; line-height:1; opacity:.9; filter:drop-shadow(0 6px 10px rgba(0,0,0,.3)); }
+  .p-eyebrow { position:relative; display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.2); padding:6px 16px; border-radius:99px; font-weight:900; font-size:16px; letter-spacing:.12em; text-transform:uppercase; }
+  .p-title { position:relative; font-size:76px; line-height:1; font-weight:900; margin:14px 190px 10px 0; text-shadow:0 3px 0 rgba(0,0,0,.14); }
+  .p-title.long { font-size:56px; } .p-title.xlong { font-size:44px; }
+  .p-sub { position:relative; display:flex; flex-wrap:wrap; gap:10px; font-size:22px; font-weight:800; }
+  .p-sub span { background:rgba(0,0,0,.22); padding:6px 14px; border-radius:10px; }
+
+  .p-wrap { flex:1; min-height:0; overflow:hidden; position:relative; }
+  .p-body { padding:28px 34px 12px; display:flex; flex-direction:column; gap:26px; width:1080px; transform-origin:top left; }
+  .p-body.spread { justify-content:space-evenly; }
+  .p-foot { flex-shrink:0; display:flex; justify-content:space-between; align-items:center; padding:16px 38px 24px; font-size:17px; font-weight:800; color:rgba(255,255,255,.55); }
+  .p-foot b { color:#fff; }
+
+  .sec-t { display:flex; align-items:center; gap:12px; font-size:17px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.7); margin-bottom:12px; }
+  .sec-t::after { content:""; flex:1; height:2px; border-radius:2px; background:rgba(255,255,255,.09); }
+  .sec-t .chip { letter-spacing:.04em; text-transform:none; font-size:15px; color:#14111b; background:var(--ac); padding:3px 10px; border-radius:8px; }
+
+  /* ---------- Featured Pokémon ---------- */
+  .feat { display:grid; gap:16px; }
+  .fday { border-radius:24px; padding:16px 18px 18px; background:linear-gradient(160deg, color-mix(in srgb, var(--h1) 20%, transparent), rgba(255,255,255,.03)); box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--h1) 40%, transparent); }
+  .fday h3 { margin:0 0 10px; display:flex; align-items:baseline; gap:12px; font-size:24px; font-weight:900; }
+  .fday h3 small { font-size:17px; font-weight:800; color:rgba(255,255,255,.6); }
+  .mons { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  .mon { --t:#888; position:relative; width:var(--w, 180px); display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .mon .art { position:relative; width:100%; aspect-ratio:1; border-radius:50%;
+    background:radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--t) 55%, transparent) 0%, color-mix(in srgb, var(--t) 12%, transparent) 62%, transparent 72%); }
+  .mon .art img.pm { position:absolute; inset:2%; width:96%; height:96%; object-fit:contain; filter:drop-shadow(0 8px 8px rgba(0,0,0,.5)); }
+  .mon .shiny { position:absolute; right:4%; top:4%; font-size:calc(var(--w, 180px) * .15); filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
+  .mon .nm { font-size:calc(var(--w, 180px) * .125 + 6px); font-weight:900; line-height:1.1; margin-top:2px; text-shadow:0 2px 0 rgba(0,0,0,.3); }
+  .mon .ty { display:flex; justify-content:center; gap:4px; margin-top:5px; }
+  .mon .ty img { width:calc(var(--w, 180px) * .11 + 8px); height:calc(var(--w, 180px) * .11 + 8px); border-radius:50%; box-shadow:0 0 0 1.5px rgba(255,255,255,.7); }
+  .mon .rare { position:absolute; left:50%; top:-4px; transform:translateX(-50%); font-size:12px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; color:#14111b; background:#c4b5fd; padding:2px 8px; border-radius:6px; white-space:nowrap; }
+  .mon .egg { position:absolute; left:2%; bottom:6%; font-size:15px; font-weight:900; color:#14111b; background:#bae6fd; padding:3px 9px; border-radius:99px; }
+
+  /* single star (Spotlight / Max Monday / one featured Pokémon): big art + side panel */
+  .hero { display:flex; flex-direction:column; align-items:center; gap:22px; }
+  .hero .mon { --w:640px; }
+  .hero .mon .nm { font-size:68px; }
+  .hero .mon .ty img { width:48px; height:48px; }
+  .side { width:100%; display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:14px; }
+  .side .wide { grid-column:1 / -1; }
+  .family { width:100%; display:flex; align-items:center; justify-content:center; gap:6px; padding:14px 18px; border-radius:20px; background:rgba(0,0,0,.25); box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.07); }
+  .family .st { display:flex; flex-direction:column; align-items:center; min-width:0; }
+  .family img { width:120px; height:120px; object-fit:contain; filter:drop-shadow(0 5px 5px rgba(0,0,0,.45)); }
+  .family .st span { font-size:19px; font-weight:900; }
+  .family .ar { display:flex; flex-direction:column; align-items:center; font-size:15px; font-weight:900; color:var(--ac); padding:0 8px; }
+  .family .ar::before { content:"➜"; font-size:34px; line-height:1; color:rgba(255,255,255,.55); }
+  .box { background:rgba(0,0,0,.28); border-radius:18px; padding:14px 18px; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.07); }
+  .box small { display:flex; align-items:center; gap:6px; font-size:14px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.55); }
+  .box small img { height:20px; width:auto; }
+  .box b { display:block; font-size:44px; font-weight:900; line-height:1.05; color:#ffd54a; margin-top:2px; }
+  .box b.bst { color:#7dd3fc; }
+  .box.big { background:linear-gradient(140deg, color-mix(in srgb, var(--ac) 28%, transparent), rgba(0,0,0,.25)); box-shadow:inset 0 0 0 2px color-mix(in srgb, var(--ac) 60%, transparent); padding:20px 22px; }
+  .box.big small { color:color-mix(in srgb, var(--ac) 70%, #fff); }
+  .box.big b { color:var(--ac); font-size:50px; }
+  .cp2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .weak { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .weak span { position:relative; } .weak img { width:40px; height:40px; display:block; border-radius:50%; box-shadow:0 0 0 1.5px rgba(255,255,255,.7); }
+  .weak em { position:absolute; right:-6px; bottom:-4px; font-style:normal; font-size:12px; font-weight:900; background:#ef4444; color:#fff; border-radius:6px; padding:0 3px; }
+
+  /* ---------- Raid bosses ---------- */
+  .bosses { display:grid; gap:12px; }
+  .bosses.two { grid-template-columns:1fr 1fr; }
+  .tier { --c:#ef4444; border-radius:20px; padding:12px 14px 14px; background:linear-gradient(160deg, color-mix(in srgb, var(--c) 20%, transparent), rgba(255,255,255,.03)); box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--c) 40%, transparent); }
+  .tier h3 { margin:0 0 10px 4px; font-size:16px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; color:color-mix(in srgb, var(--c) 55%, #fff); }
+  .boss { --t:#888; display:flex; align-items:center; gap:14px; min-width:0; padding:8px 14px 8px 8px; border-radius:16px;
+    background:radial-gradient(190px 150px at 80px 50%, color-mix(in srgb, var(--t) 42%, transparent), transparent 75%), rgba(0,0,0,.24);
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.07); }
+  .boss .ba { flex-shrink:0; width:110px; height:110px; position:relative; }
+  .boss .ba img { position:absolute; inset:-6%; width:112%; height:112%; object-fit:contain; filter:drop-shadow(0 6px 6px rgba(0,0,0,.45)); }
+  .boss .bt { flex:1; min-width:0; }
+  .boss .bn { font-size:28px; font-weight:900; line-height:1.05; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .boss .bn .ty { display:inline-flex; gap:4px; } .boss .bn .ty img { width:26px; height:26px; border-radius:50%; box-shadow:0 0 0 1.5px rgba(255,255,255,.7); }
+  .boss .bw { display:flex; align-items:center; gap:4px; margin-top:6px; }
+  .boss .bw small { font-size:11px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-right:4px; }
+  .boss .bw span { position:relative; } .boss .bw img { width:26px; height:26px; display:block; border-radius:50%; box-shadow:0 0 0 1.5px rgba(255,255,255,.7); }
+  .boss .bw em { position:absolute; right:-5px; bottom:-4px; font-style:normal; font-size:9px; font-weight:900; background:#ef4444; color:#fff; border-radius:4px; padding:0 2px; }
+  .boss .bcp { display:flex; gap:8px; flex-shrink:0; }
+  .boss .bcp > div { display:flex; flex-direction:column; align-items:center; min-width:86px; padding:7px 10px; border-radius:12px; background:rgba(0,0,0,.3); }
+  .boss .bcp small { display:flex; gap:4px; align-items:center; height:20px; font-size:11px; font-weight:900; letter-spacing:.1em; color:rgba(255,255,255,.55); }
+  .boss .bcp small img { height:17px; width:auto; }
+  .boss .bcp b { font-size:26px; font-weight:900; line-height:1.1; color:#ffd54a; } .boss .bcp .bst b { color:#7dd3fc; }
+  .bosses.two .boss .ba { width:84px; height:84px; } .bosses.two .boss .bn { font-size:21px; }
+  .bosses.two .boss .bcp > div { min-width:66px; padding:5px 7px; } .bosses.two .boss .bcp b { font-size:19px; }
+  .shinyb { font-size:22px; }
+  .pl { display:flex; gap:3px; margin-top:7px; max-width:230px; }
+  .pl span { flex:1; text-align:center; font-size:11px; font-weight:900; line-height:1; padding:4px 0; border-radius:5px;
+    color:var(--pc); background:color-mix(in srgb, var(--pc) 18%, transparent); box-shadow:inset 0 0 0 1.2px color-mix(in srgb, var(--pc) 50%, transparent); }
+
+  /* ---------- Bonuses ---------- */
+  .bonus { display:grid; grid-template-columns:1fr 1fr; grid-auto-flow:row dense; gap:12px; }
+  .bonus.one { grid-template-columns:1fr; }
+  .bn-i { display:flex; align-items:center; gap:14px; padding:12px 16px 12px 12px; border-radius:18px; background:rgba(255,255,255,.05); box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.07); }
+  .bn-i .ic { flex-shrink:0; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:32px;
+    background:radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--ac) 45%, #2a2f3d), color-mix(in srgb, var(--ac) 12%, #151821)); box-shadow:inset 0 0 0 2px color-mix(in srgb, var(--ac) 55%, transparent); }
+  .bn-i .tx { font-size:21px; font-weight:800; line-height:1.2; }
+  .bn-i .tx b { color:var(--ac); font-weight:900; }
+  .bn-i.wide { grid-column:1 / -1; }
+  .ticket .bn-i { background:rgba(253,230,138,.07); box-shadow:inset 0 0 0 1.5px rgba(253,230,138,.28); border-style:dashed; }
+  .notes { margin-top:10px; font-size:14px; font-weight:700; color:rgba(255,255,255,.45); line-height:1.35; }
+
+  /* ---------- Moves ---------- */
+  .moves { display:grid; grid-template-columns:repeat(var(--mc, 2), minmax(0, 1fr)); gap:10px; }
+  .mv { --mt:#888; display:flex; align-items:center; gap:10px; padding:8px 14px 8px 6px; border-radius:16px; background:rgba(0,0,0,.25); box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.07); min-width:0; }
+  .mv img { flex-shrink:0; width:64px; height:64px; object-fit:contain; filter:drop-shadow(0 4px 4px rgba(0,0,0,.45)); }
+  .mv .t { min-width:0; }
+  .mv .p { font-size:15px; font-weight:800; color:rgba(255,255,255,.6); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mv .m { font-size:22px; font-weight:900; line-height:1.1; color:#fff; display:flex; align-items:center; gap:7px; }
+  .mv .m i { font-style:normal; font-size:11px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; color:#14111b; background:var(--mt); padding:2px 6px; border-radius:5px; }
+
+  /* ---------- Recommended Megas ---------- */
+  .megas { display:flex; flex-direction:column; gap:10px; }
+  .mrow { display:flex; align-items:center; gap:10px; }
+  .mrow > small { flex-shrink:0; width:120px; font-size:15px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.6); }
+  .mrow .ml { flex:1; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; }
+  .mg { --t:#888; display:flex; align-items:center; gap:10px; padding:6px 12px 6px 6px; border-radius:16px; min-width:0;
+    background:radial-gradient(120px 100px at 45px 50%, color-mix(in srgb, var(--t) 40%, transparent), transparent 75%), rgba(0,0,0,.25); box-shadow:inset 0 0 0 1.5px rgba(236,72,153,.3); }
+  .mg img.pm { flex-shrink:0; width:70px; height:70px; object-fit:contain; filter:drop-shadow(0 4px 4px rgba(0,0,0,.45)); }
+  .mg .t { min-width:0; }
+  .mg .n { font-size:18px; font-weight:900; line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mg .s { font-size:14px; font-weight:800; color:rgba(255,255,255,.65); margin-top:3px; display:flex; align-items:center; gap:6px; }
+  .mg .s img { width:20px; height:20px; border-radius:50%; box-shadow:0 0 0 1.2px rgba(255,255,255,.7); }
+  .mg .tag { font-size:11px; font-weight:900; color:#f9a8d4; letter-spacing:.06em; }
+
+  /* ---------- Research / extras ---------- */
+  .chips { display:flex; flex-wrap:wrap; gap:10px; }
+  .chips span { font-size:18px; font-weight:800; padding:8px 14px; border-radius:12px; background:rgba(255,255,255,.06); box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08); }
+  .chips span b { color:var(--ac); margin-left:6px; }
+  .desc { font-size:24px; font-weight:700; line-height:1.4; color:rgba(255,255,255,.85); }
+  .banner { width:100%; border-radius:22px; display:block; box-shadow:0 8px 24px rgba(0,0,0,.45); }
+</style>
+</head>
+<body>
+<div class="bar">
+  <select id="pick"></select>
+  <button id="export">Export PNG</button>
+  <span class="status" id="status"></span>
+</div>
+<div class="stage"><div class="poster" id="poster"></div></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const Q = new URLSearchParams(location.search);
+const EMBEDDED = !!Q.get('embed');
+let EV = null, EST = {};
+
+function footCredit(){ try { return localStorage.getItem('ig_foot') || '@LazySan'; } catch { return '@LazySan'; } }
+
+// ---------- Look per event type ----------
+const THEMES = {
+  'Community Day':       { h1:'#059669', h2:'#0ea5e9', ac:'#6ee7b7', glyph:'🌿' },
+  'Spotlight Hour':      { h1:'#d97706', h2:'#db2777', ac:'#fde047', glyph:'🔦' },
+  'Raid Hour':           { h1:'#dc2626', h2:'#7c3aed', ac:'#fca5a5', glyph:'⚔️' },
+  'Raid Day':            { h1:'#b91c1c', h2:'#ea580c', ac:'#fdba74', glyph:'⚔️' },
+  'Super Mega Raid Day': { h1:'#be185d', h2:'#7c3aed', ac:'#f9a8d4', glyph:'🧬' },
+  'Max Monday':          { h1:'#e11d48', h2:'#9333ea', ac:'#fda4af', glyph:'⚡' },
+  'Max Battle Day':      { h1:'#c2410c', h2:'#be123c', ac:'#fdba74', glyph:'⚡' },
+  'Hatch Day':           { h1:'#0284c7', h2:'#65a30d', ac:'#bae6fd', glyph:'🥚' },
+  'Event':               { h1:'#4f46e5', h2:'#c026d3', ac:'#c7d2fe', glyph:'🎉' },
+};
+const theme = k => THEMES[k] || THEMES.Event;
+const RAIDY = /raid|max monday|max battle/i;
+const CATCHY = /raid hour|raid day|max monday|max battle/i;
+
+// Bonus icon (LeekDuck icon key) -> emoji
+const BONUS_ICON = [
+  [/stardust/, '✨'], [/candyxl|xl/, '🍭'], [/candy/, '🍬'], [/xp/, '⭐'], [/egg/, '🥚'], [/incense/, '💨'], [/lure/, '🎣'],
+  [/trade/, '🔁'], [/wild|spawn/, '🌿'], [/remote/, '📡'], [/raidpass|raid/, '🎫'], [/snapshot|photo/, '📸'], [/buddy|heart/, '💖'],
+  [/max|particle|dynamax/, '⚡'], [/research|field/, '📋'], [/stop|spin/, '🔵'], [/gift/, '🎁'], [/shiny/, '✨'], [/mega/, '🧬'], [/storage|bag/, '🎒'],
+];
+function bonusEmoji(b){
+  const k = String(b.icon || '').toLowerCase(), t = String(b.text || '').toLowerCase();
+  for (const [re, e] of BONUS_ICON) if (re.test(k)) return e;
+  for (const [re, e] of BONUS_ICON) if (re.test(t.replace(/pokémon/g, ''))) return e;
+  return '🎁';
+}
+// "2x Catch Candy*" -> "<b>2×</b> Catch Candy"
+function bonusText(t){
+  t = esc(String(t || '').replace(/\*+$/, '').replace(/(\d)\s*x\b/gi, '$1×').trim());
+  return t.replace(/^(\d+(?:\.\d+)?×|\d\/\d|\d+%(?: more)?|Up to \w+|Increased|Double|Triple)/i, '<b>$1</b>');
+}
+
+const TYPE_COLORS = { normal:'#a8a77a', fire:'#ee8130', water:'#6390f0', electric:'#f7d02c', grass:'#7ac74c', ice:'#96d9d6', fighting:'#c22e28', poison:'#a33ea1', ground:'#e2bf65', flying:'#a98ff3', psychic:'#f95587', bug:'#a6b91a', rock:'#b6a136', ghost:'#735797', dragon:'#6f35fc', dark:'#705746', steel:'#b7b7ce', fairy:'#d685ad' };
+const tcol = t => TYPE_COLORS[String(t || '').toLowerCase()] || '#8b93a7';
+const GO_CHART = { normal:{se:[],nve:['rock','steel'],ne:['ghost']}, fire:{se:['grass','ice','bug','steel'],nve:['fire','water','rock','dragon']},
+  water:{se:['fire','ground','rock'],nve:['water','grass','dragon']}, electric:{se:['water','flying'],nve:['electric','grass','dragon'],ne:['ground']},
+  grass:{se:['water','ground','rock'],nve:['fire','grass','poison','flying','bug','dragon','steel']}, ice:{se:['grass','ground','flying','dragon'],nve:['fire','water','ice','steel']},
+  fighting:{se:['normal','ice','rock','dark','steel'],nve:['poison','flying','psychic','bug','fairy'],ne:['ghost']}, poison:{se:['grass','fairy'],nve:['poison','ground','rock','ghost'],ne:['steel']},
+  ground:{se:['fire','electric','poison','rock','steel'],nve:['grass','bug'],ne:['flying']}, flying:{se:['grass','fighting','bug'],nve:['electric','rock','steel']},
+  psychic:{se:['fighting','poison'],nve:['psychic','steel'],ne:['dark']}, bug:{se:['grass','psychic','dark'],nve:['fire','fighting','poison','flying','ghost','steel','fairy']},
+  rock:{se:['fire','ice','flying','bug'],nve:['fighting','ground','steel']}, ghost:{se:['psychic','ghost'],nve:['dark'],ne:['normal']},
+  dragon:{se:['dragon'],nve:['steel'],ne:['fairy']}, dark:{se:['psychic','ghost'],nve:['fighting','dark','fairy']},
+  steel:{se:['ice','rock','fairy'],nve:['fire','water','electric','steel']}, fairy:{se:['fighting','dragon','dark'],nve:['fire','poison','steel']} };
+function weakTo(def){
+  return Object.keys(GO_CHART).map(a => { let m = 1; const c = GO_CHART[a];
+    (def || []).forEach(d => { if (c.se.includes(d)) m *= 1.6; else if (c.nve.includes(d)) m *= 0.625; else if (c.ne && c.ne.includes(d)) m *= 0.39; });
+    return { t: a, m }; }).filter(x => x.m > 1.01).sort((a, b) => b.m - a.m);
+}
+const TYPE_ICON = t => `https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Types/POKEMON_TYPE_${String(t).toUpperCase()}.png`;
+const TYPE_WX = { grass:'sunny', ground:'sunny', fire:'sunny', water:'rainy', electric:'rainy', bug:'rainy', normal:'partly cloudy', rock:'partly cloudy',
+  fairy:'cloudy', fighting:'cloudy', poison:'cloudy', dragon:'windy', flying:'windy', psychic:'windy', ice:'snow', steel:'snow', dark:'fog', ghost:'fog' };
+const WX_ICON = { sunny: 'sunny', clear: 'sunny', rainy: 'rain', 'partly cloudy': 'partlycloudy_day', cloudy: 'cloudy', windy: 'windy', snow: 'snow', fog: 'fog' };
+const WX_URL = w => `https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Weather/weatherIcon_small_${WX_ICON[w]}.png`;
+const wxOf = types => [...new Set((types || []).map(t => TYPE_WX[t]).filter(Boolean))];
+const ICONS = {};
+const icon = (url, alt) => ICONS[url] ? `<img src="${ICONS[url]}" alt="${esc(alt)}">` : '';
+const typesHTML = ts => [...new Set(ts || [])].map(t => icon(TYPE_ICON(t), t)).join('');
+const weakHTML = (ts, n) => weakTo(ts).slice(0, n).map(w => `<span>${icon(TYPE_ICON(w.t), w.t)}${w.m > 2 ? '<em>×2</em>' : ''}</span>`).join('');
+
+// ---------- Images inlined as data URLs (so the PNG export can read them) ----------
+const imgCache = new Map();
+function toDataUrl(url){
+  if (!url) return Promise.resolve(null);
+  if (!imgCache.has(url)) imgCache.set(url, (async () => {
+    const tryFetch = async u => {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 12000);
+      try {
+        const res = await fetch(u, { signal: ctl.signal });
+        if (!res.ok) return null;
+        const blob = await res.blob();
+        if (!blob.type.startsWith('image/')) return null;
+        return await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+      } catch { return null; } finally { clearTimeout(t); }
+    };
+    return await tryFetch(url) || await tryFetch('https://images.weserv.nl/?url=' + encodeURIComponent(url.replace(/^https?:\/\//, '')) + '&w=600&output=png');
+  })());
+  return imgCache.get(url);
+}
+async function inlineAll(ev){
+  const jobs = [];
+  const pk = x => { if (x) jobs.push(toDataUrl(x.img).then(async d => { x.data = d || (x.fallback ? await toDataUrl(x.fallback) : null); })); };
+  (ev.days || []).forEach(d => d.pokemon.forEach(pk));
+  (ev.raids || []).forEach(pk);
+  (ev.moves || []).forEach(pk);
+  (ev.megas || []).forEach(g => g.list.forEach(pk));
+  (ev.family || []).forEach(pk);
+  if (ev.banner) jobs.push(toDataUrl(ev.banner).then(d => { ev.bannerData = d; }));
+  const urls = new Set(Object.keys(TYPE_WX).map(TYPE_ICON));
+  Object.keys(TYPE_WX).forEach(t => urls.add(WX_URL(TYPE_WX[t])));
+  jobs.push(...[...urls].map(u => toDataUrl(u).then(d => { if (d) ICONS[u] = d; })));
+  await Promise.all(jobs);
+  (ev.days || []).forEach(d => { d.pokemon = d.pokemon.filter(x => x.data); });
+  ev.raids = (ev.raids || []).filter(x => x.data);
+}
+
+// ---------- Raid data (CP, boosted CP, weather, trainers) from the site's scraped raids ----------
+const RAID_FILES = ['https://raw.githubusercontent.com/TSGouveia/san-pogodex/data/files/raids.min.json', 'https://cdn.jsdelivr.net/gh/TSGouveia/san-pogodex@data/files/raids.min.json'];
+const raidKey = n => String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ')
+  .filter(w => w && !['shadow', 'incarnate', 'forme', 'form', 'super', 'normal'].includes(w)).sort().join(' ');
+function estFor(x){
+  const f = EST || {};
+  const exact = x.estimators && x.estimators[`${f.mega ? 1 : 0}${f.shadow ? 1 : 0}${f.legendary ? 1 : 0}`];
+  const v = Number(exact != null ? exact : x.estimator);
+  return v > 0 ? v : null;
+}
+async function raidInfo(){
+  for (const u of RAID_FILES) {
+    try {
+      const r = await fetch(u + '?t=' + Math.floor(Date.now() / 600000)); if (!r.ok) continue;
+      const d = await r.json();
+      const list = Array.isArray(d) ? d : [...(d.current || []), ...(d.schedule || [])];
+      const map = new Map();
+      list.forEach(x => { const k = raidKey(x.name); if (!map.has(k) && x.combatPower) map.set(k, {
+        cp: x.combatPower.normal && x.combatPower.normal.max, boosted: x.combatPower.boosted && x.combatPower.boosted.max, est: estFor(x) }); });
+      (d.calendar || []).forEach(x => { const k = raidKey(x.name); const est = estFor(x); if (!est) return;
+        const cur = map.get(k); if (!cur) map.set(k, { cp: null, boosted: null, est }); else if (!cur.est) cur.est = est; });
+      return map;
+    } catch {}
+  }
+  return new Map();
+}
+const PL_COL = { EASY:'#22c55e', TIGHT:'#eab308', HARD:'#f97316', EXTREME:'#ef4444' };
+function playersHTML(est){
+  if (!est) return '';
+  const st = n => { const r = est / n; return r <= 2 / 3 ? 'EASY' : r <= 1 ? 'TIGHT' : r <= 1.5 ? 'HARD' : 'EXTREME'; };
+  return `<div class="pl">${[1, 2, 3, 4, 5, 6].map(n => `<span style="--pc:${PL_COL[st(n)]}">${n === 6 ? '6+' : n}</span>`).join('')}</div>`;
+}
+async function attachRaidInfo(ev){
+  if (!(ev.raids || []).length || !RAIDY.test(ev.kind + ' ' + ev.title)) return;
+  const map = await raidInfo();
+  ev.raids.forEach(b => {
+    const info = map.get(raidKey(b.name)) || map.get(raidKey(String(b.name).replace(/^mega /i, ''))) || {};
+    if (info.cp && !/^mega |^primal /i.test(b.name)) { b.cp = info.cp; b.cpB = info.boosted || b.cpB; }
+    if (info.est) b.est = info.est;
+  });
+}
+
+// ---------- Sections ----------
+const pkHTML = (x, w, extra = '') => `
+  <div class="mon" style="--t:${tcol((x.types || [])[0])}; --w:${w}px">
+    <div class="art"><img class="pm" src="${x.data}" alt="">${x.shiny ? '<span class="shiny">✨</span>' : ''}${x.egg ? `<span class="egg">🥚 ${esc(x.egg)}</span>` : ''}</div>
+    ${x.rare ? '<span class="rare">Rare</span>' : ''}
+    <div class="nm">${esc(x.name)}</div>
+    <div class="ty">${typesHTML(x.types)}</div>${extra}
+  </div>`;
+
+// one big Pokémon with a side panel (Spotlight bonus / catch CP / weaknesses)
+function heroHTML(ev, x){
+  const side = [];
+  if (ev.spotlightBonus) side.push(`<div class="box big wide"><small>Special bonus</small><b>${esc(ev.spotlightBonus.replace(/(\d)\s*x\b/gi, '$1×'))}</b></div>`);
+  if (CATCHY.test(ev.kind) && x.cp) {
+    const wx = wxOf(x.types);
+    side.push(`<div class="cp2"><div class="box"><small>Catch CP</small><b>${x.cp}</b></div>${x.cpB ? `<div class="box"><small>${wx.map(w => icon(WX_URL(w), w)).join('')}Boosted</small><b class="bst">${x.cpB}</b></div>` : ''}</div>`);
+  }
+  if (x.types && x.types.length && (CATCHY.test(ev.kind) || ev.kind === 'Spotlight Hour')) side.push(`<div class="box"><small>${CATCHY.test(ev.kind) ? 'Weak to' : 'Counter it with'}</small><div class="weak">${weakHTML(x.types, 6)}</div></div>`);
+  if (x.shiny) side.push(`<div class="box"><small>Shiny</small><b style="font-size:30px; color:#fff">✨ Can be Shiny</b></div>`);
+  if (ev.time) side.push(`<div class="box"><small>When</small><b style="font-size:30px; color:#fff">${esc(ev.time)}</b></div>`);
+  if (x.egg) side.push(`<div class="box"><small>Hatches from</small><b style="font-size:30px; color:#fff">🥚 ${esc(x.egg)} Eggs</b></div>`);
+  // evolution family: what the extra Candy goes towards
+  const fam = (ev.family || []).filter(f => f.data);
+  const famHTML = fam.length > 1 ? `<div class="family">${fam.map((f, i) => `${i ? `<div class="ar">${f.candy ? `${f.candy} 🍬` : ''}</div>` : ''}<div class="st"><img src="${f.data}" alt=""><span>${esc(f.name)}</span></div>`).join('')}</div>` : '';
+  return `<div class="hero">${pkHTML({ ...x, egg: '' }, 640)}<div class="side">${side.join('')}</div>${famHTML}</div>`;
+}
+
+function featuredHTML(ev){
+  const days = (ev.days || []).filter(d => d.pokemon.length);
+  if (!days.length) return ev.bannerData && !(ev.raids || []).length ? `<img class="banner" src="${ev.bannerData}" alt="">` : '';
+  const total = days.reduce((n, d) => n + d.pokemon.length, 0);
+  if (days.length === 1 && total === 1 && !RAIDY.test(ev.kind)) return heroHTML(ev, days[0].pokemon[0]);
+  if (days.length === 1 && total === 1 && /max/i.test(ev.kind)) return heroHTML(ev, days[0].pokemon[0]);
+  const title = /hatch/i.test(ev.kind) ? 'Hatching more often' : /spotlight/i.test(ev.kind) ? 'Spotlight Pokémon' : /max/i.test(ev.kind) ? 'Featured Dynamax Pokémon' : 'Featured Pokémon';
+  // size the art so every day's Pokémon fit on one or two rows
+  const size = n => n <= 1 ? 340 : n === 2 ? 300 : n === 3 ? 250 : n === 4 ? 220 : n <= 6 ? 160 : n <= 8 ? 140 : n <= 12 ? 120 : 100;
+  const body = days.map(d => `
+    <div class="fday">${days.length > 1 || d.label ? `<h3>${esc(d.label || '')}${d.time ? `<small>${esc(d.time)}</small>` : ''}</h3>` : ''}
+      <div class="mons">${d.pokemon.map(x => pkHTML(x, size(d.pokemon.length))).join('')}</div></div>`).join('');
+  return `<div><div class="sec-t">${title}</div><div class="feat">${body}</div></div>`;
+}
+
+const TIER_LOOK = { '1':['1★ Raids','#f9a8d4'], '3':['3★ Raids','#fbbf24'], '5':['5★ Raids','#ef4444'], 'mega':['Mega Raids','#a855f7'], 'shadow':['Shadow Raids','#6366f1'], 'max':['Max Battles','#ec4899'] };
+function raidsHTML(ev){
+  const raids = ev.raids || [];
+  if (!raids.length) return '';
+  const groups = new Map();
+  raids.forEach(b => { const k = String(b.tier || '5').toLowerCase(); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(b); });
+  const card = b => {
+    const wx = wxOf(b.types);
+    return `<div class="boss" style="--t:${tcol((b.types || [])[0])}">
+      <div class="ba"><img src="${b.data}" alt=""></div>
+      <div class="bt"><div class="bn">${esc(b.name)}<span class="ty">${typesHTML(b.types)}</span>${b.shiny ? '<span class="shinyb">✨</span>' : ''}</div>
+        ${b.types && b.types.length ? `<div class="bw"><small>Weak</small>${weakHTML(b.types, 6)}</div>` : ''}${playersHTML(b.est)}</div>
+      ${b.cp ? `<div class="bcp"><div><small>CP</small><b>${b.cp}</b></div>${b.cpB ? `<div class="bst"><small>${wx.map(w => icon(WX_URL(w), w)).join('') || 'Boosted'}</small><b>${b.cpB}</b></div>` : ''}</div>` : ''}
+    </div>`;
+  };
+  const order = ['5', 'mega', 'shadow', 'max', '3', '1'];
+  const keys = [...groups.keys()].sort((a, b) => (order.indexOf(a) + 9) % 99 - (order.indexOf(b) + 9) % 99);
+  const title = /max/i.test(ev.kind) ? 'Max Battle bosses' : 'Raid bosses';
+  return `<div><div class="sec-t">${title}</div><div class="feat">${keys.map(k => {
+    const bs = groups.get(k), [label, c] = TIER_LOOK[k] || [`${k} Raids`, '#ef4444'];
+    return `<div class="tier" style="--c:${c}">${groups.size > 1 || raids.length > 1 ? `<h3>${esc(label)}</h3>` : ''}<div class="bosses${bs.length > 3 ? ' two' : ''}">${bs.map(card).join('')}</div></div>`;
+  }).join('')}</div></div>`;
+}
+
+function bonusesHTML(ev){
+  const out = [];
+  const list = ev.bonuses || [];
+  if (list.length) {
+    const wideIf = b => String(b.text).length > 70;
+    out.push(`<div><div class="sec-t">Bonuses</div><div class="bonus${list.length === 1 ? ' one' : ''}">${list.map(b =>
+      `<div class="bn-i${wideIf(b) ? ' wide' : ''}"><div class="ic">${bonusEmoji(b)}</div><div class="tx">${bonusText(b.text)}</div></div>`).join('')}</div>
+      ${(ev.bonusNotes || []).length ? `<div class="notes">${ev.bonusNotes.slice(0, 2).map(esc).join('<br>')}</div>` : ''}</div>`);
+  }
+  const tk = ev.ticketBonuses || [];
+  if (tk.length) out.push(`<div class="ticket"><div class="sec-t">With the event ticket${ev.ticketPrice ? ` <span class="chip">🎟️ ${esc(ev.ticketPrice)}</span>` : ''}</div><div class="bonus${tk.length === 1 ? ' one' : ''}">${tk.map(b =>
+      `<div class="bn-i"><div class="ic">${bonusEmoji(b)}</div><div class="tx">${bonusText(b.text)}</div></div>`).join('')}</div></div>`);
+  return out.join('');
+}
+
+function movesHTML(ev){
+  const mv = (ev.moves || []).filter(m => m.move);
+  if (!mv.length) return '';
+  const cols = mv.length > 8 ? 3 : 2;
+  return `<div><div class="sec-t">Featured attacks</div><div class="moves" style="--mc:${cols}">${mv.map(m => `
+    <div class="mv" style="--mt:${tcol(m.moveType)}">${m.data ? `<img src="${m.data}" alt="">` : ''}
+      <div class="t"><div class="p">${m.from ? `${esc(m.from)} → ` : ''}${esc(m.pokemon)}</div><div class="m">${esc(m.move)}<i>${esc(m.kind || '')}</i></div></div></div>`).join('')}</div></div>`;
+}
+
+function megasHTML(ev){
+  const groups = (ev.megas || []).filter(g => g.list.some(x => x.data));
+  if (!groups.length) return '';
+  return `<div><div class="sec-t">Recommended Megas</div><div class="megas">${groups.map(g => `
+    <div class="mrow">${groups.length > 1 ? `<small>${esc(g.label || '')}</small>` : ''}<div class="ml">${g.list.filter(x => x.data).slice(0, 3).map(m => `
+      <div class="mg" style="--t:${tcol((m.types || [])[0])}"><img class="pm" src="${m.data}" alt="">
+        <div class="t"><div class="n">${esc(m.name)}</div>
+          <div class="s">${typesHTML(m.types)}${m.total > 1 ? `${m.boosts}/${m.total}` : ''}${m.lvl4 ? '<span class="tag">★ LV4</span>' : ''}</div></div></div>`).join('')}</div></div>`).join('')}</div></div>`;
+}
+
+function researchHTML(ev){
+  const rs = (ev.research || []).filter(r => r.title);
+  if (!rs.length) return '';
+  return `<div><div class="sec-t">Research</div><div class="chips">${rs.slice(0, 6).map(r => `<span>📋 ${esc(r.title)}${r.price ? `<b>${esc(r.price)}</b>` : ''}</span>`).join('')}</div></div>`;
+}
+
+async function render(){
+  const ev = EV;
+  const th = theme(ev.kind);
+  const poster = $('poster');
+  poster.style.setProperty('--h1', th.h1); poster.style.setProperty('--h2', th.h2); poster.style.setProperty('--ac', th.ac);
+  await inlineAll(ev);
+  await attachRaidInfo(ev);
+  const title = ev.headline || ev.title;
+  const sub = [ev.dateText, ev.time, ev.loc ? '📍 ' + ev.loc : ''].filter(Boolean);
+  const hasMain = (ev.days || []).some(d => d.pokemon.length) || (ev.raids || []).length;
+  poster.innerHTML = `
+    <div class="p-head"><span class="glyph">${th.glyph}</span>
+      <span class="p-eyebrow">Pokémon GO · ${esc(ev.kind)}</span>
+      <div class="p-title${title.length > 34 ? ' xlong' : title.length > 20 ? ' long' : ''}">${esc(title)}</div>
+      <div class="p-sub">${sub.map(s => `<span>${esc(s)}</span>`).join('')}</div></div>
+    <div class="p-wrap"><div class="p-body" id="pbody">
+      ${!hasMain && ev.description ? `<div class="desc">${esc(ev.description)}</div>` : ''}
+      ${RAIDY.test(ev.kind) && !/max monday/i.test(ev.kind) ? raidsHTML(ev) + featuredHTML(ev) : featuredHTML(ev) + raidsHTML(ev)}
+      ${bonusesHTML(ev)}
+      ${movesHTML(ev)}
+      ${megasHTML(ev)}
+      ${researchHTML(ev)}
+    </div></div>
+    <div class="p-foot"><b>${esc(footCredit())}</b><span>${esc(ev.dateText || '')}</span></div>`;
+  await fitBody();
+}
+
+// Keep the 1080x1920 frame: shrink the body when it doesn't fit, spread it out when there is room
+async function fitBody(){
+  await Promise.all([...$('poster').querySelectorAll('img')].map(i => i.decode ? i.decode().catch(() => {}) : null));
+  const box = $('poster').querySelector('.p-wrap'), fit = $('pbody');
+  const avail = box.clientHeight;
+  fit.style.transform = ''; fit.style.width = '1080px'; fit.style.minHeight = ''; fit.classList.remove('spread');
+  let s = Math.min(1, avail / fit.scrollHeight);
+  for (let i = 0; i < 4 && s < 1; i++) { fit.style.width = (1080 / s) + 'px'; s = Math.max(0.4, Math.min(1, avail / fit.scrollHeight)); }
+  if (s < 1) s = Math.min(s, avail / fit.scrollHeight);
+  if (s < 1) fit.style.transform = `scale(${s})`;
+  else { fit.style.width = '1080px'; fit.style.minHeight = avail + 'px'; fit.classList.add('spread'); }
+}
+
+// ---------- Export ----------
+let fontCSS = null;
+async function getFontCSS(){
+  if (fontCSS) return fontCSS;
+  const link = document.querySelector('link[href*="fonts.googleapis.com/css2"]');
+  let css = await (await fetch(link.href)).text();
+  const urls = [...new Set([...css.matchAll(/url\((https:[^)]+)\)/g)].map(m => m[1]))];
+  const toData = async u => { const blob = await (await fetch(u)).blob(); return new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); }); };
+  const datas = await Promise.all(urls.map(toData));
+  urls.forEach((u, i) => { css = css.split(u).join(datas[i]); });
+  return fontCSS = css;
+}
+// Shrink text that would overflow its box, down to 55% of its size
+function fitText(root){
+  root.querySelectorAll('.mon .nm, .boss .bn, .mg .n, .mv .p, .p-title').forEach(el => {
+    const base = parseFloat(getComputedStyle(el).fontSize);
+    const over = () => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
+    for (let fs = base; over() && fs > base * .55; fs -= .5) el.style.fontSize = (fs - .5) + 'px';
+  });
+}
+async function makePng(pixelRatio = 2){
+  await document.fonts.ready;
+  const node = $('poster');
+  fitText(node);
+  const opts = { pixelRatio, width: 1080, height: 1920 };
+  try { opts.fontEmbedCSS = await getFontCSS(); } catch {}
+  await htmlToImage.toPng(node, opts).catch(() => {});
+  return htmlToImage.toPng(node, opts);
+}
+const fileName = () => 'pogo-' + String(EV.title || 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.png';
+
+// ---------- Standalone preview: raw scraped events (LeekDuck icons, no Pokédex matching) ----------
+function kindOf(title){
+  const t = title.toLowerCase();
+  if (t.includes('spotlight hour')) return 'Spotlight Hour';
+  if (t.includes('raid hour')) return 'Raid Hour';
+  if (t.includes('community day')) return 'Community Day';
+  if (t.includes('max monday')) return 'Max Monday';
+  if (t.includes('hatch day')) return 'Hatch Day';
+  if (t.includes('max battle day')) return 'Max Battle Day';
+  if (t.includes('mega raid day')) return 'Super Mega Raid Day';
+  if (t.includes('raid day')) return 'Raid Day';
+  return 'Event';
+}
+function fromRaw(e){
+  const d = e.extraData || {};
+  const sched = d.schedule || [];
+  const days = sched.length > 1 && (d.spawns || []).some(s => s.day)
+    ? sched.map((r, i) => ({ label: r.date.replace(/,\s*\d{4}$/, ''), time: r.time, pokemon: (d.spawns || []).filter(s => !s.day || s.day === i + 1).map(s => ({ name: s.name, img: s.asset_url, shiny: s.shiny_available, rare: s.rare })) }))
+    : [{ label: '', pokemon: (d.spawns || []).map(s => ({ name: s.name, img: s.asset_url, shiny: s.shiny_available, rare: s.rare })) }];
+  return { title: e.title, kind: kindOf(e.title), dateText: sched[0] ? sched[0].date : '', time: sched.length === 1 ? sched[0].time : '', banner: e.image,
+    description: (d.description || [])[0] || '', days, raids: (d.raids || []).map(r => ({ name: r.name, tier: r.tier, img: r.asset_url })),
+    bonuses: d.bonusItems || [], ticketBonuses: d.ticketBonuses || [], ticketPrice: d.ticketPrice, bonusNotes: d.bonusNotes || [],
+    moves: (d.moves || []).map(m => ({ ...m })), research: d.research || [], spotlightBonus: e.bonus || null, megas: [] };
+}
+
+if (EMBEDDED) {
+  // ?embed=1 -> parent sends {source:'pogo-site', type:'event', event, estFilters}; we post back the PNG
+  document.documentElement.classList.add('embed');
+  const post = m => { try { parent.postMessage(Object.assign({ source: 'pogo-infographic' }, m), location.protocol === 'file:' || location.origin === 'null' ? '*' : location.origin); } catch {} };
+  window.addEventListener('message', async e => {
+    if (e.source !== parent || !e.data || e.data.source !== 'pogo-site' || e.data.type !== 'event') return;
+    EV = e.data.event; EST = e.data.estFilters || {};
+    try {
+      post({ type: 'status', text: 'Loading Pokémon images…' });
+      await render();
+      post({ type: 'status', text: 'Rendering…' });
+      const url = await makePng(2);
+      post({ type: 'done', url, name: fileName() });
+    } catch (err) { post({ type: 'error', text: 'Export failed: ' + err.message }); }
+  });
+  post({ type: 'ready' });
+} else {
+  let raw = [];
+  const go = async () => { const e = raw[$('pick').value]; if (!e) return; EV = fromRaw(e); $('status').textContent = 'Rendering…'; await render(); $('status').textContent = ''; };
+  $('pick').addEventListener('change', go);
+  $('export').addEventListener('click', async () => { const url = await makePng(2); const a = document.createElement('a'); a.href = url; a.download = fileName(); a.click(); });
+  window.__setEvent = ev => { EV = ev; return render(); }; // dev harness hook
+  fetch(Q.get('src') || '/files/events.json').then(r => r.json()).then(d => {
+    raw = d.filter(e => e.extraData && !/^gbl-/.test(e.eventID || ''));
+    $('pick').innerHTML = raw.map((e, i) => `<option value="${i}">${esc(e.title)}</option>`).join('');
+    const want = Q.get('id'); const i = raw.findIndex(e => e.eventID === want);
+    if (i >= 0) $('pick').value = i;
+    go();
+  }).catch(() => { $('status').textContent = 'Open this from an event on the site.'; });
+}
+</script>
+</body>
+</html>
