@@ -53,11 +53,14 @@ def scrape_mega_attacks():
             print("  Warning: Empty wikitext returned from Bulbapedia API. Using fallback database...")
             return load_fallback_mega_attacks()
         
-        idx_start = text.find("==List of Mega Evolutions==")
-        if idx_start == -1:
-            idx_start = text.find("List of Mega Evolutions")
-        idx_end = text.find("\n==", idx_start + 10)
-        section = text[idx_start:idx_end] if idx_end != -1 else text[idx_start:]
+        # "==List of Mega Evolutions==" (old) / "==List of Mega-Evolved Pokémon==" + "==List of Primal Pokémon==" (current)
+        m_start = re.search(r"\n==\s*List of (Mega|Primal)[^=\n]*==", text)
+        if not m_start:
+            print("  Warning: Mega Evolution list not found on Bulbapedia. Using fallback database...")
+            return load_fallback_mega_attacks()
+        idx_start = m_start.start()
+        m_end = re.search(r"\n==\s*(?!List of (Mega|Primal))[^=\n]+==", text[idx_start + 5:])
+        section = text[idx_start:idx_start + 5 + m_end.start()] if m_end else text[idx_start:]
 
         # Remove HTML comments FIRST so commented-out/unreleased megas are excluded
         section_clean = re.sub(r'<!--.*?-->', '', section, flags=re.DOTALL)
@@ -85,7 +88,7 @@ def scrape_mega_attacks():
                 has_attack = False
                 attack_name = "N/A"
 
-                m_move = re.search(r'\{\{m\|[^\|\}]+\|([^\|\}]+\+)\}\}', r)
+                m_move = re.search(r'\{\{m(?:/GO)?\|[^\|\}]+\|([^\|\}]+\+)\}\}', r)  # {{m|Move|Move+}} or {{m/GO|Move|Move+}}
                 if m_move:
                     has_attack = True
                     attack_name = m_move.group(1).replace("*", "").strip()
