@@ -268,6 +268,7 @@ function getMegaPokeApiIdFallback(key) {
         "raichu-mega-x": "10304",
         "raichu-mega-y": "10305",
         "alakazam-mega": "10037",
+        "clefable-mega": "10278",
         "victreebel-mega": "10279",
         "slowbro-mega": "10071",
         "gengar-mega": "10038",
@@ -323,6 +324,7 @@ function getMegaPokeApiIdFallback(key) {
 
         // Gen 5
         "audino-mega": "10069",
+        "chandelure-mega": "10291",
 
         // Gen 6
         "chesnaught-mega": "10292",
