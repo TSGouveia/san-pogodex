@@ -4890,7 +4890,7 @@ function renderEventRecommendedMegas(featuredPokes) {
                 <div style="min-width:0; flex:1;">
                     <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
                         <strong style="font-size:0.8rem;">${m.name}</strong>
-                        ${m.lvl4 ? `<span style="font-size:0.6rem; font-weight:700; color:#ec4899;"><i class="fa-solid fa-star"></i> LVL 4</span>` : (m.owned ? `<span style="font-size:0.6rem; font-weight:700; color:#10b981;"><i class="fa-solid fa-check"></i> OWNED</span>` : '')}
+                        ${m.lvl4 ? `<span style="font-size:0.6rem; font-weight:700; color:#ec4899;"><i class="fa-solid fa-star"></i> MEGA LEVEL 4</span>` : (m.owned ? `<span style="font-size:0.6rem; font-weight:700; color:#10b981;"><i class="fa-solid fa-check"></i> OWNED</span>` : '')}
                     </div>
                     <div style="margin:2px 0;">${typeBadges}</div>
                     ${pokes.length > 1 ? `<div style="font-size:0.7rem; color:var(--text-secondary);">Boosts <strong style="color:var(--accent-color);">${m.matched.length}/${pokes.length}</strong> featured</div>` : ''}
@@ -4937,7 +4937,7 @@ function renderRecommendedMegas() {
                 <div style="min-width:0; flex:1;">
                     <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
                         <strong style="font-size:0.85rem;">${m.name}</strong>
-                        ${m.owned ? `<span style="font-size:0.6rem; font-weight:700; color:#10b981;"><i class="fa-solid fa-check"></i> OWNED</span>` : ''}
+                        ${m.lvl4 ? `<span style="font-size:0.6rem; font-weight:700; color:#ec4899;"><i class="fa-solid fa-star"></i> MEGA LEVEL 4</span>` : m.owned ? `<span style="font-size:0.6rem; font-weight:700; color:#10b981;"><i class="fa-solid fa-check"></i> OWNED</span>` : ''}
                     </div>
                     <div style="margin:3px 0;">${typeBadges}</div>
                     <div style="font-size:0.72rem; color:var(--text-secondary);">
