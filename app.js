@@ -1272,7 +1272,12 @@ async function loadScrapedDataFromCdn() {
 
         // 3. If cache is valid and up to date, reuse it!
         if (cachedData && cachedData.updatedAt && cachedData.pokedex && cachedData.pokedex.length > 0 && cachedData.rocketLineups && cachedData.partyChallenges && cachedData.megaAttacks && Object.keys(cachedData.megaAttacks).length > 0) {
-            if (latestUpdatedAt && latestUpdatedAt === cachedData.updatedAt) {
+            // raw.githubusercontent keeps serving the previous files for a few minutes after the scraper pushes,
+            // so a cache saved right after an update may hold stale files: only trust it once it was fetched
+            // 10+ minutes after that update
+            const updMs = Date.parse(cachedData.updatedAt);
+            const settled = !cachedData.fetchedAt || isNaN(updMs) ? false : cachedData.fetchedAt - updMs > 10 * 60 * 1000;
+            if (latestUpdatedAt && latestUpdatedAt === cachedData.updatedAt && settled) {
                 console.log("Serving cached Pokémon data from browser IndexedDB storage (instant & 0 network requests).");
                 return cachedData;
             }
@@ -1289,6 +1294,7 @@ async function loadScrapedDataFromCdn() {
             parsed[mod] = results[idx];
         });
         parsed.updatedAt = latestUpdatedAt || new Date().toISOString();
+        parsed.fetchedAt = Date.now();
 
         // 5. Save freshly fetched data to local cache
         if (parsed.pokedex && parsed.pokedex.length > 0) {
