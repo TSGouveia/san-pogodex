@@ -2013,14 +2013,6 @@
     ],
     "calendar": [
         {
-            "pokemonId": "SLOWBRO_MEGA",
-            "name": "Mega Slowbro",
-            "tier": "RAID_LEVEL_MEGA",
-            "start": "2026-12-02T06:00:00.000",
-            "end": "2026-12-08T22:00:00.000",
-            "shiny": true
-        },
-        {
             "pokemonId": "REGIDRAGO",
             "name": "Regidrago",
             "tier": "RAID_LEVEL_5",
