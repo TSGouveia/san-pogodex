@@ -4863,7 +4863,8 @@ function collectReleasedMegaForms() {
             const formStateId = suffix ? `${basePoke.id}_MEGA_${suffix}` : String(basePoke.id);
             const megaSet = caughtCategoryPokemon.mega || new Set();
             const owned = megaSet.has(formStateId) || megaSet.has(Number(basePoke.id)) && !suffix || megaSet.has(String(basePoke.id)) && !suffix;
-            forms.push({ name, types: types.length ? types : (basePoke.types || []), img, basePoke, owned });
+            const lvl4 = typeof userMegaLevel4 !== 'undefined' && (userMegaLevel4.has(formStateId) || (!suffix && userMegaLevel4.has(String(basePoke.id))));
+            forms.push({ name, types: types.length ? types : (basePoke.types || []), img, basePoke, owned, lvl4 });
         });
     });
     return forms;
@@ -4878,7 +4879,7 @@ function renderEventRecommendedMegas(featuredPokes) {
         const need = matched.filter(p => isPokemonMissing(p) || familyNeedsCandies(p) || needsCandies(p)).length;
         return { ...m, matched, need };
     }).filter(m => m.matched.length)
-      .sort((a, b) => b.matched.length - a.matched.length || b.need - a.need || Number(b.owned) - Number(a.owned));
+      .sort((a, b) => b.matched.length - a.matched.length || Number(b.lvl4) - Number(a.lvl4) || Number(b.owned) - Number(a.owned) || b.need - a.need);
     if (!scored.length) return '';
     const cards = scored.slice(0, 5).map(m => {
         const typeBadges = m.types.map(t => `<span class="type-badge type-${t}" style="font-size:0.6rem; padding:1px 6px;">${t}</span>`).join(' ');
@@ -4889,10 +4890,10 @@ function renderEventRecommendedMegas(featuredPokes) {
                 <div style="min-width:0; flex:1;">
                     <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
                         <strong style="font-size:0.8rem;">${m.name}</strong>
-                        ${m.owned ? `<span style="font-size:0.6rem; font-weight:700; color:#10b981;"><i class="fa-solid fa-check"></i> OWNED</span>` : ''}
+                        ${m.lvl4 ? `<span style="font-size:0.6rem; font-weight:700; color:#ec4899;"><i class="fa-solid fa-star"></i> LVL 4</span>` : (m.owned ? `<span style="font-size:0.6rem; font-weight:700; color:#10b981;"><i class="fa-solid fa-check"></i> OWNED</span>` : '')}
                     </div>
                     <div style="margin:2px 0;">${typeBadges}</div>
-                    <div style="font-size:0.7rem; color:var(--text-secondary);">Boosts <strong style="color:var(--accent-color);">${m.matched.length}/${pokes.length}</strong> featured</div>
+                    ${pokes.length > 1 ? `<div style="font-size:0.7rem; color:var(--text-secondary);">Boosts <strong style="color:var(--accent-color);">${m.matched.length}/${pokes.length}</strong> featured</div>` : ''}
                 </div>
             </div>`;
     }).join('');
