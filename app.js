@@ -4863,7 +4863,10 @@ function collectReleasedMegaForms() {
             const formStateId = suffix ? `${basePoke.id}_MEGA_${suffix}` : String(basePoke.id);
             const megaSet = caughtCategoryPokemon.mega || new Set();
             const owned = megaSet.has(formStateId) || megaSet.has(Number(basePoke.id)) && !suffix || megaSet.has(String(basePoke.id)) && !suffix;
-            const lvl4 = typeof userMegaLevel4 !== 'undefined' && (userMegaLevel4.has(formStateId) || (!suffix && userMegaLevel4.has(String(basePoke.id))));
+            // Same keys the Mega tracker writes (incl. its suffix-less / primal variants)
+            const trackerSuffix = (megaKey.match(/_([A-Z])$/i) || [])[1] || megaKey.replace(/^.*_MEGA_?/, '');
+            const lvl4Keys = [formStateId, String(basePoke.id), trackerSuffix ? `${basePoke.id}_MEGA_${trackerSuffix.toUpperCase()}` : ''];
+            const lvl4 = typeof userMegaLevel4 !== 'undefined' && lvl4Keys.some(k => k && userMegaLevel4.has(k)) && (!suffix || !userMegaLevel4.has(String(basePoke.id)) || userMegaLevel4.has(formStateId));
             forms.push({ name, types: types.length ? types : (basePoke.types || []), img, basePoke, owned, lvl4 });
         });
     });
