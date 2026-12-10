@@ -10863,7 +10863,7 @@ function openEventModal(ev) {
             `;
             spawnsEl.style.display = 'block';
 
-            if (getEventContext(ev).typeLabel === 'Community Day') {
+            {
                 const toPoke = s => pokemonDatabase.find(p => p.name && s.name && p.name.toLowerCase() === s.name.toLowerCase());
                 const days = [...new Set(uniqueSpawns.map(s => s.day || 0))].filter(d => d > 0).sort((a, b) => a - b);
                 if (days.length > 1) {
