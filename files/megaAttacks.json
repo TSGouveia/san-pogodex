@@ -143,6 +143,24 @@
         "hasAttack": true,
         "isAttackNA": false
     },
+    "36": {
+        "dex": 36,
+        "name": "Mega Clefable",
+        "suffix": null,
+        "formStateId": "36",
+        "attack": "Moonblast+",
+        "hasAttack": true,
+        "isAttackNA": false
+    },
+    "MEGA_CLEFABLE": {
+        "dex": 36,
+        "name": "Mega Clefable",
+        "suffix": null,
+        "formStateId": "36",
+        "attack": "Moonblast+",
+        "hasAttack": true,
+        "isAttackNA": false
+    },
     "65": {
         "dex": 65,
         "name": "Mega Alakazam",
@@ -184,18 +202,18 @@
         "name": "Mega Slowbro",
         "suffix": null,
         "formStateId": "80",
-        "attack": "N/A",
-        "hasAttack": false,
-        "isAttackNA": true
+        "attack": "Chilling Water+",
+        "hasAttack": true,
+        "isAttackNA": false
     },
     "MEGA_SLOWBRO": {
         "dex": 80,
         "name": "Mega Slowbro",
         "suffix": null,
         "formStateId": "80",
-        "attack": "N/A",
-        "hasAttack": false,
-        "isAttackNA": true
+        "attack": "Chilling Water+",
+        "hasAttack": true,
+        "isAttackNA": false
     },
     "94": {
         "dex": 94,
@@ -1096,5 +1114,41 @@
         "attack": "Brick Break+",
         "hasAttack": true,
         "isAttackNA": false
+    },
+    "382": {
+        "dex": 382,
+        "name": "Primal Kyogre",
+        "suffix": null,
+        "formStateId": "382",
+        "attack": "N/A",
+        "hasAttack": false,
+        "isAttackNA": true
+    },
+    "PRIMAL_KYOGRE": {
+        "dex": 382,
+        "name": "Primal Kyogre",
+        "suffix": null,
+        "formStateId": "382",
+        "attack": "N/A",
+        "hasAttack": false,
+        "isAttackNA": true
+    },
+    "383": {
+        "dex": 383,
+        "name": "Primal Groudon",
+        "suffix": null,
+        "formStateId": "383",
+        "attack": "N/A",
+        "hasAttack": false,
+        "isAttackNA": true
+    },
+    "PRIMAL_GROUDON": {
+        "dex": 383,
+        "name": "Primal Groudon",
+        "suffix": null,
+        "formStateId": "383",
+        "attack": "N/A",
+        "hasAttack": false,
+        "isAttackNA": true
     }
 }
