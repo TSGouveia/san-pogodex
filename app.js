@@ -4869,6 +4869,42 @@ function collectReleasedMegaForms() {
     return forms;
 }
 
+// Event variant: featured Pokémon all weigh the same, so rank by how many each Mega boosts
+function renderEventRecommendedMegas(featuredPokes) {
+    const pokes = [...new Map(featuredPokes.filter(p => p && Array.isArray(p.types)).map(p => [String(p.id), p])).values()];
+    if (!pokes.length) return '';
+    const scored = collectReleasedMegaForms().map(m => {
+        const matched = pokes.filter(p => p.types.some(t => m.types.includes(safeLower(t))));
+        const need = matched.filter(p => isPokemonMissing(p) || familyNeedsCandies(p) || needsCandies(p)).length;
+        return { ...m, matched, need };
+    }).filter(m => m.matched.length)
+      .sort((a, b) => b.matched.length - a.matched.length || b.need - a.need || Number(b.owned) - Number(a.owned));
+    if (!scored.length) return '';
+    const cards = scored.slice(0, 5).map(m => {
+        const typeBadges = m.types.map(t => `<span class="type-badge type-${t}" style="font-size:0.6rem; padding:1px 6px;">${t}</span>`).join(' ');
+        return `
+            <div class="recommended-mega-card" data-boosted="${m.matched.map(p => p.id).join(',')}"
+                 style="display:flex; align-items:center; gap:0.5rem; padding:0.5rem 0.6rem; border-radius:10px; cursor:pointer; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
+                <img src="${m.img}" alt="${m.name}" style="width:44px; height:44px; object-fit:contain; flex-shrink:0;" onerror="this.style.opacity=0.3;">
+                <div style="min-width:0; flex:1;">
+                    <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+                        <strong style="font-size:0.8rem;">${m.name}</strong>
+                        ${m.owned ? `<span style="font-size:0.6rem; font-weight:700; color:#10b981;"><i class="fa-solid fa-check"></i> OWNED</span>` : ''}
+                    </div>
+                    <div style="margin:2px 0;">${typeBadges}</div>
+                    <div style="font-size:0.7rem; color:var(--text-secondary);">Boosts <strong style="color:var(--accent-color);">${m.matched.length}/${pokes.length}</strong> featured</div>
+                </div>
+            </div>`;
+    }).join('');
+    return `
+        <div class="recommended-megas-block" style="margin-top:1rem;">
+            <span style="font-size: 0.78rem; font-weight: 800; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; margin-bottom: 8px;">
+                <i class="fa-solid fa-dna" style="color:#ec4899;"></i> Recommended Megas
+            </span>
+            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:0.5rem;">${cards}</div>
+        </div>`;
+}
+
 function renderRecommendedMegas() {
     const spawns = liveSpawns.filter(s => s.pokemon && Array.isArray(s.pokemon.types));
     const totalRate = spawns.reduce((sum, s) => sum + (s.spawnRate || 0), 0);
@@ -10820,6 +10856,27 @@ function openEventModal(ev) {
             `;
             spawnsEl.style.display = 'block';
 
+            if (getEventContext(ev).typeLabel === 'Community Day') {
+                const featuredPokes = uniqueSpawns.map(s => pokemonDatabase.find(p => p.name && s.name && p.name.toLowerCase() === s.name.toLowerCase()));
+                spawnsEl.insertAdjacentHTML('beforeend', renderEventRecommendedMegas(featuredPokes));
+                // Selecting a Mega highlights the featured Pokémon it boosts; click again to clear
+                const megaCards = spawnsEl.querySelectorAll('.recommended-mega-card');
+                megaCards.forEach(card => {
+                    card.addEventListener('click', () => {
+                        const wasSelected = card.classList.contains('selected');
+                        megaCards.forEach(c => { c.classList.remove('selected'); c.style.outline = ''; });
+                        const boosted = new Set(wasSelected ? [] : card.dataset.boosted.split(','));
+                        if (!wasSelected) { card.classList.add('selected'); card.style.outline = '2px solid #ec4899'; }
+                        spawnsEl.querySelectorAll('[title]').forEach(icon => {
+                            if (!icon.querySelector('img') || icon.closest('.recommended-mega-card')) return;
+                            const hit = boosted.has(icon.dataset.id || '');
+                            icon.style.opacity = wasSelected || hit ? '' : '0.3';
+                            icon.style.boxShadow = !wasSelected && hit ? '0 0 0 2px #ec4899' : '';
+                        });
+                    });
+                });
+            }
+
             spawnsEl.querySelectorAll('.clickable-spawn-icon').forEach(icon => {
                 icon.addEventListener('click', () => {
                     const id = icon.dataset.id;
@@ -12768,7 +12825,7 @@ function renderPromoCodes() {
         const title = item.title || code;
         const description = item.description || '';
         const link = item.link || `https://store.pokemongo.com/offer-redemption?passcode=${encodeURIComponent(code)}`;
-        const expires = item.expires || '';
+        const expires = (item.expires || '').replace(/^\s*(expires|expired)\s*:\s*/i, '').trim();
 
         const card = document.createElement('div');
         card.className = 'promocode-card';
