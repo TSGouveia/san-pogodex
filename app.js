@@ -4871,7 +4871,7 @@ function collectReleasedMegaForms() {
 }
 
 // Event variant: featured Pokémon all weigh the same, so rank by how many each Mega boosts
-function renderEventRecommendedMegas(featuredPokes) {
+function renderEventRecommendedMegas(featuredPokes, dayLabel = '') {
     const pokes = [...new Map(featuredPokes.filter(p => p && Array.isArray(p.types)).map(p => [String(p.id), p])).values()];
     if (!pokes.length) return '';
     const scored = collectReleasedMegaForms().map(m => {
@@ -4890,7 +4890,7 @@ function renderEventRecommendedMegas(featuredPokes) {
                 <div style="min-width:0; flex:1;">
                     <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
                         <strong style="font-size:0.8rem;">${m.name}</strong>
-                        ${m.lvl4 ? `<span style="font-size:0.6rem; font-weight:700; color:#ec4899;"><i class="fa-solid fa-star"></i> MEGA LEVEL 4</span>` : (m.owned ? `<span style="font-size:0.6rem; font-weight:700; color:#10b981;"><i class="fa-solid fa-check"></i> OWNED</span>` : '')}
+                        ${m.lvl4 ? `<span style="font-size:0.6rem; font-weight:700; color:#ec4899;"><i class="fa-solid fa-star"></i> LV4</span>` : (m.owned ? `<span style="font-size:0.6rem; font-weight:700; color:#10b981;"><i class="fa-solid fa-check"></i> OWNED</span>` : '')}
                     </div>
                     <div style="margin:2px 0;">${typeBadges}</div>
                     ${pokes.length > 1 ? `<div style="font-size:0.7rem; color:var(--text-secondary);">Boosts <strong style="color:var(--accent-color);">${m.matched.length}/${pokes.length}</strong> featured</div>` : ''}
@@ -4900,7 +4900,7 @@ function renderEventRecommendedMegas(featuredPokes) {
     return `
         <div class="recommended-megas-block" style="margin-top:1rem;">
             <span style="font-size: 0.78rem; font-weight: 800; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; margin-bottom: 8px;">
-                <i class="fa-solid fa-dna" style="color:#ec4899;"></i> Recommended Megas
+                <i class="fa-solid fa-dna" style="color:#ec4899;"></i> Recommended Megas${dayLabel ? ` <span style="color:var(--accent-color);">· ${dayLabel}</span>` : ''}
             </span>
             <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:0.5rem;">${cards}</div>
         </div>`;
@@ -4937,7 +4937,7 @@ function renderRecommendedMegas() {
                 <div style="min-width:0; flex:1;">
                     <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
                         <strong style="font-size:0.85rem;">${m.name}</strong>
-                        ${m.lvl4 ? `<span style="font-size:0.6rem; font-weight:700; color:#ec4899;"><i class="fa-solid fa-star"></i> MEGA LEVEL 4</span>` : m.owned ? `<span style="font-size:0.6rem; font-weight:700; color:#10b981;"><i class="fa-solid fa-check"></i> OWNED</span>` : ''}
+                        ${m.lvl4 ? `<span style="font-size:0.6rem; font-weight:700; color:#ec4899;"><i class="fa-solid fa-star"></i> LV4</span>` : m.owned ? `<span style="font-size:0.6rem; font-weight:700; color:#10b981;"><i class="fa-solid fa-check"></i> OWNED</span>` : ''}
                     </div>
                     <div style="margin:3px 0;">${typeBadges}</div>
                     <div style="font-size:0.72rem; color:var(--text-secondary);">
@@ -10858,10 +10858,23 @@ function openEventModal(ev) {
             spawnsEl.style.display = 'block';
 
             if (getEventContext(ev).typeLabel === 'Community Day') {
-                const featuredPokes = uniqueSpawns.map(s => pokemonDatabase.find(p => p.name && s.name && p.name.toLowerCase() === s.name.toLowerCase()));
-                spawnsEl.insertAdjacentHTML('beforeend', renderEventRecommendedMegas(featuredPokes));
+                const toPoke = s => pokemonDatabase.find(p => p.name && s.name && p.name.toLowerCase() === s.name.toLowerCase());
+                const days = [...new Set(uniqueSpawns.map(s => s.day || 0))].filter(d => d > 0).sort((a, b) => a - b);
+                if (days.length > 1) {
+                    // Multi-day Community Day: one recommendation per day (that day's Pokémon + all-days ones)
+                    const dayOpts = eventDayOptions(ev.start, ev.end);
+                    days.forEach(d => {
+                        const opt = dayOpts.find(o => o.idx === d);
+                        const pokes = uniqueSpawns.filter(s => !s.day || s.day === d).map(toPoke);
+                        spawnsEl.insertAdjacentHTML('beforeend', renderEventRecommendedMegas(pokes, opt ? opt.label : `Day ${d}`));
+                    });
+                } else {
+                    spawnsEl.insertAdjacentHTML('beforeend', renderEventRecommendedMegas(uniqueSpawns.map(toPoke)));
+                }
                 // Selecting a Mega highlights the featured Pokémon it boosts; click again to clear
                 const megaCards = spawnsEl.querySelectorAll('.recommended-mega-card');
+                // Small tags so the cards stay compact in the modal
+                spawnsEl.querySelectorAll('.recommended-mega-card strong + span').forEach(t => { t.style.fontSize = '0.5rem'; t.style.padding = '0 4px'; t.style.borderRadius = '4px'; t.style.background = 'rgba(255,255,255,0.06)'; });
                 megaCards.forEach(card => {
                     card.addEventListener('click', () => {
                         const wasSelected = card.classList.contains('selected');
