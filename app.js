@@ -4866,8 +4866,11 @@ function collectReleasedMegaForms() {
             // Same keys the Mega tracker writes (incl. its suffix-less / primal variants)
             const trackerSuffix = (megaKey.match(/_([A-Z])$/i) || [])[1] || megaKey.replace(/^.*_MEGA_?/, '');
             const lvl4Keys = [formStateId, String(basePoke.id), trackerSuffix ? `${basePoke.id}_MEGA_${trackerSuffix.toUpperCase()}` : ''];
-            const lvl4 = typeof userMegaLevel4 !== 'undefined' && lvl4Keys.some(k => k && userMegaLevel4.has(k)) && (!suffix || !userMegaLevel4.has(String(basePoke.id)) || userMegaLevel4.has(formStateId));
-            forms.push({ name, types: types.length ? types : (basePoke.types || []), img, basePoke, owned, lvl4 });
+            const cleanKey = name.toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+            const attackInfo = megaAttacksDatabase[formStateId] || megaAttacksDatabase[cleanKey] || megaAttacksDatabase[String(basePoke.id)] || null;
+            const l4Available = !isPrimal && !!attackInfo && !attackInfo.isAttackNA && !!attackInfo.hasAttack;
+            const myLvl4 = typeof userMegaLevel4 !== 'undefined' && lvl4Keys.some(k => k && userMegaLevel4.has(k)) && (!suffix || !userMegaLevel4.has(String(basePoke.id)) || userMegaLevel4.has(formStateId));
+            forms.push({ name, types: types.length ? types : (basePoke.types || []), img, basePoke, owned: owned || myLvl4, lvl4: l4Available, myLvl4 });
         });
     });
     return forms;
@@ -4893,7 +4896,7 @@ function renderEventRecommendedMegas(featuredPokes, dayLabel = '') {
                 <div style="min-width:0; flex:1;">
                     <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
                         <strong style="font-size:0.8rem;">${m.name}</strong>
-                        ${m.lvl4 ? `<span style="font-size:0.6rem; font-weight:700; color:#ec4899;"><i class="fa-solid fa-star"></i> LV4</span>` : (m.owned ? `<span style="font-size:0.6rem; font-weight:700; color:#10b981;"><i class="fa-solid fa-check"></i> OWNED</span>` : '')}
+                        ${m.lvl4 ? `<span style="font-size:0.6rem; font-weight:700; color:#ec4899;"><i class="fa-solid fa-star"></i> LV4</span>` : ''} ${m.owned ? `<span style="font-size:0.6rem; font-weight:700; color:#10b981;"><i class="fa-solid fa-check"></i> OWNED</span>` : ''}
                     </div>
                     <div style="margin:2px 0;">${typeBadges}</div>
                     ${pokes.length > 1 ? `<div style="font-size:0.7rem; color:var(--text-secondary);">Boosts <strong style="color:var(--accent-color);">${m.matched.length}/${pokes.length}</strong> featured</div>` : ''}
@@ -4940,7 +4943,7 @@ function renderRecommendedMegas() {
                 <div style="min-width:0; flex:1;">
                     <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
                         <strong style="font-size:0.85rem;">${m.name}</strong>
-                        ${m.lvl4 ? `<span style="font-size:0.6rem; font-weight:700; color:#ec4899;"><i class="fa-solid fa-star"></i> LV4</span>` : m.owned ? `<span style="font-size:0.6rem; font-weight:700; color:#10b981;"><i class="fa-solid fa-check"></i> OWNED</span>` : ''}
+                        ${m.lvl4 ? `<span style="font-size:0.6rem; font-weight:700; color:#ec4899;"><i class="fa-solid fa-star"></i> LV4</span>` : ''} ${m.owned ? `<span style="font-size:0.6rem; font-weight:700; color:#10b981;"><i class="fa-solid fa-check"></i> OWNED</span>` : ''}
                     </div>
                     <div style="margin:3px 0;">${typeBadges}</div>
                     <div style="font-size:0.72rem; color:var(--text-secondary);">
@@ -11660,11 +11663,14 @@ function renderEventsCalendar(listContainer, now) {
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    gap: 6px;
+                    flex-wrap: wrap;
+                    gap: ${pokeList.length > 4 ? 2 : pokeList.length > 2 ? 3 : 6}px;
                     width: 100%;
                     padding: 4px 0;
                 `;
 
+                // Many featured Pokémon: smaller sprites that wrap so they all fit in the day cell
+                const calSpriteSize = pokeList.length > 6 ? 20 : pokeList.length > 4 ? 24 : pokeList.length > 2 ? 30 : 38;
                 if (pokeList.length > 0) {
                     pokeList.forEach(poke => {
                         const imgEl = document.createElement('img');
@@ -11672,8 +11678,8 @@ function renderEventsCalendar(listContainer, now) {
                         imgEl.alt = poke.name;
                         imgEl.title = poke.rumorTag ? `${poke.name} (${rumorTagStyle(poke.rumorTag).label} - not confirmed)` : poke.name;
                         imgEl.style.cssText = `
-                            width: 38px;
-                            height: 38px;
+                            width: ${calSpriteSize}px;
+                            height: ${calSpriteSize}px;
                             object-fit: contain;
                             filter: drop-shadow(0 3px 4px rgba(0,0,0,0.55));
                             transition: transform 0.15s ease;
