@@ -1837,6 +1837,338 @@
     ],
     "schedule": [
         {
+            "name": "Pikachu Copy 2019",
+            "tier": "1-Star Raids",
+            "canBeShiny": true,
+            "types": [
+                {
+                    "name": "electric",
+                    "image": "https://leekduck.com/assets/img/types/electric.png"
+                }
+            ],
+            "combatPower": {
+                "normal": {
+                    "min": 493,
+                    "max": 536
+                },
+                "boosted": {
+                    "min": 616,
+                    "max": 670
+                }
+            },
+            "boostedWeather": [
+                {
+                    "name": "rainy",
+                    "image": "https://leekduck.com/assets/img/weather/rainy.png"
+                }
+            ],
+            "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
+            "pokebattlerUrl": "https://www.pokebattler.com/raids/PIKACHU_COPY_2019_FORM",
+            "pokebattlerSlug": "PIKACHU_COPY_2019_FORM",
+            "startDate": "2026-12-19T06:00:00.000",
+            "endDate": "2026-12-19T21:00:00.000",
+            "guideUrl": null,
+            "estimator": 0.06,
+            "estimators": {
+                "000": 0.06,
+                "001": 0.05,
+                "010": 0.05,
+                "011": 0.05,
+                "100": 0.05,
+                "101": 0.04,
+                "110": 0.05,
+                "111": 0.04
+            },
+            "estimatedPlayers": 0.06,
+            "verdict": "SOLOABLE",
+            "trainersNeeded": 1,
+            "trainerBoxes": [
+                {
+                    "trainers": "1",
+                    "status": "EASY",
+                    "ratio": 0.06
+                },
+                {
+                    "trainers": "2",
+                    "status": "EASY",
+                    "ratio": 0.03
+                },
+                {
+                    "trainers": "3",
+                    "status": "EASY",
+                    "ratio": 0.02
+                },
+                {
+                    "trainers": "4",
+                    "status": "EASY",
+                    "ratio": 0.01
+                },
+                {
+                    "trainers": "5",
+                    "status": "EASY",
+                    "ratio": 0.01
+                },
+                {
+                    "trainers": "6+",
+                    "status": "EASY",
+                    "ratio": 0.01
+                }
+            ]
+        },
+        {
+            "name": "Blastoise Copy 2019",
+            "tier": "3-Star Raids",
+            "canBeShiny": true,
+            "types": [
+                {
+                    "name": "water",
+                    "image": "https://leekduck.com/assets/img/types/water.png"
+                }
+            ],
+            "combatPower": {
+                "normal": {
+                    "min": 1338,
+                    "max": 1409
+                },
+                "boosted": {
+                    "min": 1673,
+                    "max": 1761
+                }
+            },
+            "boostedWeather": [
+                {
+                    "name": "rainy",
+                    "image": "https://leekduck.com/assets/img/weather/rainy.png"
+                }
+            ],
+            "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png",
+            "pokebattlerUrl": "https://www.pokebattler.com/raids/BLASTOISE_COPY_2019_FORM",
+            "pokebattlerSlug": "BLASTOISE_COPY_2019_FORM",
+            "startDate": "2026-12-19T06:00:00.000",
+            "endDate": "2026-12-19T21:00:00.000",
+            "guideUrl": null,
+            "estimator": 0.82,
+            "estimators": {
+                "000": 0.82,
+                "001": 0.7,
+                "010": 0.72,
+                "011": 0.64,
+                "100": 0.52,
+                "101": 0.52,
+                "110": 0.52,
+                "111": 0.52
+            },
+            "estimatedPlayers": 0.82,
+            "verdict": "SOLOABLE",
+            "trainersNeeded": 2,
+            "trainerBoxes": [
+                {
+                    "trainers": "1",
+                    "status": "TIGHT",
+                    "ratio": 0.82
+                },
+                {
+                    "trainers": "2",
+                    "status": "EASY",
+                    "ratio": 0.41
+                },
+                {
+                    "trainers": "3",
+                    "status": "EASY",
+                    "ratio": 0.27
+                },
+                {
+                    "trainers": "4",
+                    "status": "EASY",
+                    "ratio": 0.2
+                },
+                {
+                    "trainers": "5",
+                    "status": "EASY",
+                    "ratio": 0.16
+                },
+                {
+                    "trainers": "6+",
+                    "status": "EASY",
+                    "ratio": 0.14
+                }
+            ]
+        },
+        {
+            "name": "Charizard Copy 2019",
+            "tier": "3-Star Raids",
+            "canBeShiny": true,
+            "types": [
+                {
+                    "name": "fire",
+                    "image": "https://leekduck.com/assets/img/types/fire.png"
+                },
+                {
+                    "name": "flying",
+                    "image": "https://leekduck.com/assets/img/types/flying.png"
+                }
+            ],
+            "combatPower": {
+                "normal": {
+                    "min": 1574,
+                    "max": 1651
+                },
+                "boosted": {
+                    "min": 1968,
+                    "max": 2064
+                }
+            },
+            "boostedWeather": [
+                {
+                    "name": "sunny",
+                    "image": "https://leekduck.com/assets/img/weather/sunny.png"
+                },
+                {
+                    "name": "windy",
+                    "image": "https://leekduck.com/assets/img/weather/windy.png"
+                }
+            ],
+            "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png",
+            "pokebattlerUrl": "https://www.pokebattler.com/raids/CHARIZARD_COPY_2019_FORM",
+            "pokebattlerSlug": "CHARIZARD_COPY_2019_FORM",
+            "startDate": "2026-12-19T06:00:00.000",
+            "endDate": "2026-12-19T21:00:00.000",
+            "guideUrl": null,
+            "estimator": 0.44,
+            "estimators": {
+                "000": 0.44,
+                "001": 0.44,
+                "010": 0.37,
+                "011": 0.37,
+                "100": 0.41,
+                "101": 0.38,
+                "110": 0.37,
+                "111": 0.37
+            },
+            "estimatedPlayers": 0.44,
+            "verdict": "SOLOABLE",
+            "trainersNeeded": 1,
+            "trainerBoxes": [
+                {
+                    "trainers": "1",
+                    "status": "EASY",
+                    "ratio": 0.44
+                },
+                {
+                    "trainers": "2",
+                    "status": "EASY",
+                    "ratio": 0.22
+                },
+                {
+                    "trainers": "3",
+                    "status": "EASY",
+                    "ratio": 0.15
+                },
+                {
+                    "trainers": "4",
+                    "status": "EASY",
+                    "ratio": 0.11
+                },
+                {
+                    "trainers": "5",
+                    "status": "EASY",
+                    "ratio": 0.09
+                },
+                {
+                    "trainers": "6+",
+                    "status": "EASY",
+                    "ratio": 0.07
+                }
+            ]
+        },
+        {
+            "name": "Venusaur Copy 2019",
+            "tier": "3-Star Raids",
+            "canBeShiny": true,
+            "types": [
+                {
+                    "name": "grass",
+                    "image": "https://leekduck.com/assets/img/types/grass.png"
+                },
+                {
+                    "name": "poison",
+                    "image": "https://leekduck.com/assets/img/types/poison.png"
+                }
+            ],
+            "combatPower": {
+                "normal": {
+                    "min": 1480,
+                    "max": 1554
+                },
+                "boosted": {
+                    "min": 1851,
+                    "max": 1943
+                }
+            },
+            "boostedWeather": [
+                {
+                    "name": "sunny",
+                    "image": "https://leekduck.com/assets/img/weather/sunny.png"
+                },
+                {
+                    "name": "cloudy",
+                    "image": "https://leekduck.com/assets/img/weather/cloudy.png"
+                }
+            ],
+            "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/3.png",
+            "pokebattlerUrl": "https://www.pokebattler.com/raids/VENUSAUR_COPY_2019_FORM",
+            "pokebattlerSlug": "VENUSAUR_COPY_2019_FORM",
+            "startDate": "2026-12-19T06:00:00.000",
+            "endDate": "2026-12-19T21:00:00.000",
+            "guideUrl": null,
+            "estimator": 0.65,
+            "estimators": {
+                "000": 0.65,
+                "001": 0.56,
+                "010": 0.55,
+                "011": 0.53,
+                "100": 0.46,
+                "101": 0.36,
+                "110": 0.46,
+                "111": 0.36
+            },
+            "estimatedPlayers": 0.65,
+            "verdict": "SOLOABLE",
+            "trainersNeeded": 1,
+            "trainerBoxes": [
+                {
+                    "trainers": "1",
+                    "status": "EASY",
+                    "ratio": 0.65
+                },
+                {
+                    "trainers": "2",
+                    "status": "EASY",
+                    "ratio": 0.33
+                },
+                {
+                    "trainers": "3",
+                    "status": "EASY",
+                    "ratio": 0.22
+                },
+                {
+                    "trainers": "4",
+                    "status": "EASY",
+                    "ratio": 0.16
+                },
+                {
+                    "trainers": "5",
+                    "status": "EASY",
+                    "ratio": 0.13
+                },
+                {
+                    "trainers": "6+",
+                    "status": "EASY",
+                    "ratio": 0.11
+                }
+            ]
+        },
+        {
             "name": "Ho Oh",
             "tier": "5-Star Raids",
             "canBeShiny": true,
