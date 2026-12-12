@@ -1,5 +1,569 @@
 [
     {
+        "category": "December Community Day 2026 Tasks",
+        "task": "Catch 3 Pokémon",
+        "rewards": [
+            {
+                "name": "Vulpix",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm37.icon.png",
+                "shiny": true,
+                "min_cp": "347",
+                "max_cp": "378",
+                "combatPower": {
+                    "normal": {
+                        "min": 347,
+                        "max": 378
+                    }
+                }
+            },
+            {
+                "name": "Alolan Vulpix",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm37.fALOLA.icon.png",
+                "shiny": true,
+                "min_cp": "347",
+                "max_cp": "378",
+                "combatPower": {
+                    "normal": {
+                        "min": 347,
+                        "max": 378
+                    }
+                }
+            },
+            {
+                "name": "Piplup",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm393.icon.png",
+                "shiny": true,
+                "min_cp": "426",
+                "max_cp": "460",
+                "combatPower": {
+                    "normal": {
+                        "min": 426,
+                        "max": 460
+                    }
+                }
+            },
+            {
+                "name": "Gible",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm443.icon.png",
+                "shiny": true,
+                "min_cp": "441",
+                "max_cp": "477",
+                "combatPower": {
+                    "normal": {
+                        "min": 441,
+                        "max": 477
+                    }
+                }
+            },
+            {
+                "name": "Zorua",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm570.icon.png",
+                "shiny": true,
+                "min_cp": "466",
+                "max_cp": "503",
+                "combatPower": {
+                    "normal": {
+                        "min": 466,
+                        "max": 503
+                    }
+                }
+            },
+            {
+                "name": "Pawniard",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm624.icon.png",
+                "shiny": true,
+                "min_cp": "574",
+                "max_cp": "614",
+                "combatPower": {
+                    "normal": {
+                        "min": 574,
+                        "max": 614
+                    }
+                }
+            },
+            {
+                "name": "Deino",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm633.icon.png",
+                "shiny": true,
+                "min_cp": "420",
+                "max_cp": "455",
+                "combatPower": {
+                    "normal": {
+                        "min": 420,
+                        "max": 455
+                    }
+                }
+            },
+            {
+                "name": "Grookey",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm810.icon.png",
+                "shiny": true,
+                "min_cp": "430",
+                "max_cp": "465",
+                "combatPower": {
+                    "normal": {
+                        "min": 430,
+                        "max": 465
+                    }
+                }
+            },
+            {
+                "name": "Scorbunny",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm813.icon.png",
+                "shiny": true,
+                "min_cp": "434",
+                "max_cp": "470",
+                "combatPower": {
+                    "normal": {
+                        "min": 434,
+                        "max": 470
+                    }
+                }
+            },
+            {
+                "name": "Sobble",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm816.icon.png",
+                "shiny": true,
+                "min_cp": "434",
+                "max_cp": "470",
+                "combatPower": {
+                    "normal": {
+                        "min": 434,
+                        "max": 470
+                    }
+                }
+            },
+            {
+                "name": "Nickit",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm827.icon.png",
+                "shiny": true,
+                "min_cp": "278",
+                "max_cp": "306",
+                "combatPower": {
+                    "normal": {
+                        "min": 278,
+                        "max": 306
+                    }
+                }
+            },
+            {
+                "name": "Lechonk",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm915.icon.png",
+                "shiny": true,
+                "min_cp": "285",
+                "max_cp": "314",
+                "combatPower": {
+                    "normal": {
+                        "min": 285,
+                        "max": 314
+                    }
+                }
+            },
+            {
+                "name": "Tinkatink",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm957.icon.png",
+                "shiny": true,
+                "min_cp": "337",
+                "max_cp": "368",
+                "combatPower": {
+                    "normal": {
+                        "min": 337,
+                        "max": 368
+                    }
+                }
+            },
+            {
+                "name": "Frigibax",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm996.icon.png",
+                "shiny": true,
+                "min_cp": "496",
+                "max_cp": "534",
+                "combatPower": {
+                    "normal": {
+                        "min": 496,
+                        "max": 534
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "category": "December Community Day 2026 - Special backgrounds Tasks",
+        "task": "Catch 5 Pokémon while in a party",
+        "rewards": [
+            {
+                "name": "Vulpix",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm37.icon.png",
+                "shiny": true,
+                "min_cp": "347",
+                "max_cp": "378",
+                "combatPower": {
+                    "normal": {
+                        "min": 347,
+                        "max": 378
+                    }
+                }
+            },
+            {
+                "name": "Alolan Vulpix",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm37.fALOLA.icon.png",
+                "shiny": true,
+                "min_cp": "347",
+                "max_cp": "378",
+                "combatPower": {
+                    "normal": {
+                        "min": 347,
+                        "max": 378
+                    }
+                }
+            },
+            {
+                "name": "Piplup",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm393.icon.png",
+                "shiny": true,
+                "min_cp": "426",
+                "max_cp": "460",
+                "combatPower": {
+                    "normal": {
+                        "min": 426,
+                        "max": 460
+                    }
+                }
+            },
+            {
+                "name": "Gible",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm443.icon.png",
+                "shiny": true,
+                "min_cp": "441",
+                "max_cp": "477",
+                "combatPower": {
+                    "normal": {
+                        "min": 441,
+                        "max": 477
+                    }
+                }
+            },
+            {
+                "name": "Zorua",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm570.icon.png",
+                "shiny": true,
+                "min_cp": "466",
+                "max_cp": "503",
+                "combatPower": {
+                    "normal": {
+                        "min": 466,
+                        "max": 503
+                    }
+                }
+            },
+            {
+                "name": "Pawniard",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm624.icon.png",
+                "shiny": true,
+                "min_cp": "574",
+                "max_cp": "614",
+                "combatPower": {
+                    "normal": {
+                        "min": 574,
+                        "max": 614
+                    }
+                }
+            },
+            {
+                "name": "Deino",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm633.icon.png",
+                "shiny": true,
+                "min_cp": "420",
+                "max_cp": "455",
+                "combatPower": {
+                    "normal": {
+                        "min": 420,
+                        "max": 455
+                    }
+                }
+            },
+            {
+                "name": "Grookey",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm810.icon.png",
+                "shiny": true,
+                "min_cp": "430",
+                "max_cp": "465",
+                "combatPower": {
+                    "normal": {
+                        "min": 430,
+                        "max": 465
+                    }
+                }
+            },
+            {
+                "name": "Scorbunny",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm813.icon.png",
+                "shiny": true,
+                "min_cp": "434",
+                "max_cp": "470",
+                "combatPower": {
+                    "normal": {
+                        "min": 434,
+                        "max": 470
+                    }
+                }
+            },
+            {
+                "name": "Sobble",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm816.icon.png",
+                "shiny": true,
+                "min_cp": "434",
+                "max_cp": "470",
+                "combatPower": {
+                    "normal": {
+                        "min": 434,
+                        "max": 470
+                    }
+                }
+            },
+            {
+                "name": "Nickit",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm827.icon.png",
+                "shiny": true,
+                "min_cp": "278",
+                "max_cp": "306",
+                "combatPower": {
+                    "normal": {
+                        "min": 278,
+                        "max": 306
+                    }
+                }
+            },
+            {
+                "name": "Lechonk",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm915.icon.png",
+                "shiny": true,
+                "min_cp": "285",
+                "max_cp": "314",
+                "combatPower": {
+                    "normal": {
+                        "min": 285,
+                        "max": 314
+                    }
+                }
+            },
+            {
+                "name": "Tinkatink",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm957.icon.png",
+                "shiny": true,
+                "min_cp": "337",
+                "max_cp": "368",
+                "combatPower": {
+                    "normal": {
+                        "min": 337,
+                        "max": 368
+                    }
+                }
+            },
+            {
+                "name": "Frigibax",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm996.icon.png",
+                "shiny": true,
+                "min_cp": "496",
+                "max_cp": "534",
+                "combatPower": {
+                    "normal": {
+                        "min": 496,
+                        "max": 534
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "category": "December Community Day 2026 - Special backgrounds Tasks",
+        "task": "Catch 50 Pokémon",
+        "rewards": [
+            {
+                "name": "Vulpix",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm37.icon.png",
+                "shiny": true,
+                "min_cp": "347",
+                "max_cp": "378",
+                "combatPower": {
+                    "normal": {
+                        "min": 347,
+                        "max": 378
+                    }
+                }
+            },
+            {
+                "name": "Alolan Vulpix",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm37.fALOLA.icon.png",
+                "shiny": true,
+                "min_cp": "347",
+                "max_cp": "378",
+                "combatPower": {
+                    "normal": {
+                        "min": 347,
+                        "max": 378
+                    }
+                }
+            },
+            {
+                "name": "Piplup",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm393.icon.png",
+                "shiny": true,
+                "min_cp": "426",
+                "max_cp": "460",
+                "combatPower": {
+                    "normal": {
+                        "min": 426,
+                        "max": 460
+                    }
+                }
+            },
+            {
+                "name": "Gible",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm443.icon.png",
+                "shiny": true,
+                "min_cp": "441",
+                "max_cp": "477",
+                "combatPower": {
+                    "normal": {
+                        "min": 441,
+                        "max": 477
+                    }
+                }
+            },
+            {
+                "name": "Zorua",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm570.icon.png",
+                "shiny": true,
+                "min_cp": "466",
+                "max_cp": "503",
+                "combatPower": {
+                    "normal": {
+                        "min": 466,
+                        "max": 503
+                    }
+                }
+            },
+            {
+                "name": "Pawniard",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm624.icon.png",
+                "shiny": true,
+                "min_cp": "574",
+                "max_cp": "614",
+                "combatPower": {
+                    "normal": {
+                        "min": 574,
+                        "max": 614
+                    }
+                }
+            },
+            {
+                "name": "Deino",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm633.icon.png",
+                "shiny": true,
+                "min_cp": "420",
+                "max_cp": "455",
+                "combatPower": {
+                    "normal": {
+                        "min": 420,
+                        "max": 455
+                    }
+                }
+            },
+            {
+                "name": "Grookey",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm810.icon.png",
+                "shiny": true,
+                "min_cp": "430",
+                "max_cp": "465",
+                "combatPower": {
+                    "normal": {
+                        "min": 430,
+                        "max": 465
+                    }
+                }
+            },
+            {
+                "name": "Scorbunny",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm813.icon.png",
+                "shiny": true,
+                "min_cp": "434",
+                "max_cp": "470",
+                "combatPower": {
+                    "normal": {
+                        "min": 434,
+                        "max": 470
+                    }
+                }
+            },
+            {
+                "name": "Sobble",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm816.icon.png",
+                "shiny": true,
+                "min_cp": "434",
+                "max_cp": "470",
+                "combatPower": {
+                    "normal": {
+                        "min": 434,
+                        "max": 470
+                    }
+                }
+            },
+            {
+                "name": "Nickit",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm827.icon.png",
+                "shiny": true,
+                "min_cp": "278",
+                "max_cp": "306",
+                "combatPower": {
+                    "normal": {
+                        "min": 278,
+                        "max": 306
+                    }
+                }
+            },
+            {
+                "name": "Lechonk",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm915.icon.png",
+                "shiny": true,
+                "min_cp": "285",
+                "max_cp": "314",
+                "combatPower": {
+                    "normal": {
+                        "min": 285,
+                        "max": 314
+                    }
+                }
+            },
+            {
+                "name": "Tinkatink",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm957.icon.png",
+                "shiny": true,
+                "min_cp": "337",
+                "max_cp": "368",
+                "combatPower": {
+                    "normal": {
+                        "min": 337,
+                        "max": 368
+                    }
+                }
+            },
+            {
+                "name": "Frigibax",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm996.icon.png",
+                "shiny": true,
+                "min_cp": "496",
+                "max_cp": "534",
+                "combatPower": {
+                    "normal": {
+                        "min": 496,
+                        "max": 534
+                    }
+                }
+            }
+        ]
+    },
+    {
         "category": "Catching Tasks",
         "task": "Catch 7 Pokémon",
         "rewards": [
