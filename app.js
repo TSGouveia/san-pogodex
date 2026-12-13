@@ -9231,7 +9231,7 @@ function renderMegaEnergyPane() {
                         <div class="family-buddy-dist" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 3px;">
                             <span>Buddy: ${data.buddyDist} km</span>
                             <div class="types-container" style="display: inline-flex; gap: 4px; width: auto; justify-content: flex-start;">
-                                ${(data.types || []).map(t => `<span class="type-badge type-${t}" style="font-size: 0.6rem; padding: 2px 6px; border-radius: 4px;">${t}</span>`).join('')}
+                                ${(data.types || []).map(t => `<span class="type-badge type-${t}" style="font-size: 0.6rem; padding: 2px 6px; border-radius: 4px;">${t}</span>`).join('')}${megaBoostTypes(data.name, data.types).filter(t => !(data.types || []).map(x => safeLower(x)).includes(t)).map(t => `<span class="type-badge type-${t}" title="Bonus type" style="font-size: 0.6rem; padding: 2px 6px; border-radius: 4px; opacity: 0.75; border: 1px dashed rgba(255,255,255,0.6);">+${t}</span>`).join('')}
                             </div>
                         </div>
                     </div>
