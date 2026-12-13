@@ -69,18 +69,48 @@ function silhouette(d, W, x0, x1, y0, y1) {
 	return { pct: (100 * dark.length) / lum.length, conc };
 }
 
-/** % of pixels in the box that are not the cyan-blue cell background (or a seen-only silhouette,
- * cyan too); a real sprite has other colours or dark outlines even when it is blue. */
-function spritePct(d, W, x0, x1, y0, y1) {
+const isCyan = (r, g, b) => g - r >= 20 && b >= g - 12 && 0.3 * r + 0.59 * g + 0.11 * b >= 120;
+
+/** % of pixels in the box that are not the cell background's colour (or a seen-only silhouette, the
+ * same hue); a real sprite has other colours or dark outlines even when it is the same hue.
+ * bg: the cells' background colour measured in the frame. The normal Pokédex is cyan; the filtered
+ * ones (shiny, lucky…) are other colours, e.g. gold. */
+function spritePct(d, W, x0, x1, y0, y1, bg) {
+	const cyan = !bg || isCyan(...bg);
+	let bc = null;
+	if (!cyan) {
+		const l = (bg[0] + bg[1] + bg[2]) / 3, v = [bg[0] - l, bg[1] - l, bg[2] - l], m = Math.hypot(...v);
+		bc = m > 8 ? v.map(x => x / m) : null;
+	}
 	let n = 0, tot = 0;
 	for (let y = Math.max(0, y0); y < y1; y += 2) {
 		for (let x = Math.max(0, x0); x < Math.min(W, x1); x += 2) {
 			const i = (y * W + x) * 4, r = d[i], g = d[i + 1], b = d[i + 2];
 			tot++;
-			if (!(g - r >= 20 && b >= g - 12 && 0.3 * r + 0.59 * g + 0.11 * b >= 120)) n++;
+			let back;
+			if (cyan) back = isCyan(r, g, b);
+			else {
+				const l = (r + g + b) / 3, v = [r - l, g - l, b - l], m = Math.hypot(...v);
+				const lum = 0.3 * r + 0.59 * g + 0.11 * b;
+				back = lum >= 120 && (bc ? m > 8 && (v[0] * bc[0] + v[1] * bc[1] + v[2] * bc[2]) / m > 0.93
+					: Math.abs(l - (bg[0] + bg[1] + bg[2]) / 3) < 25);
+			}
+			if (!back) n++;
 		}
 	}
 	return tot ? (100 * n) / tot : 0;
+}
+
+/** The cells' background colour: median of small patches beside each number, inside its cell. */
+function cellColour(d, W, H, raw, cw) {
+	const ch = [[], [], []];
+	for (const r of raw) for (const dx of [-0.38, 0.38]) {
+		const x = Math.round(r.x + dx * cw), y = Math.round(r.y0 + 0.06 * cw);
+		if (x < 0 || x >= W || y < 0 || y >= H) continue;
+		const i = (y * W + x) * 4;
+		for (let k = 0; k < 3; k++) ch[k].push(d[i + k]);
+	}
+	return ch[0].length >= 4 ? ch.map(median) : null;
 }
 
 /** Distance (in cw) from a number up to its cell's top edge, along a line in the cell's left margin:
@@ -146,13 +176,45 @@ function shrink(d, W, H) {
  *   line(image)   -> Promise<string>					one line of digits and '/'
  * where image = { data: RGBA Uint8ClampedArray, width, height }.
  */
-export function createScan({ debug = [], log = () => {} } = {}) {
+export function createScan({ debug = [], log = () => {}, gaps = false } = {}) {
+	// gaps: a filtered Pokédex (shiny, lucky, 100%…) lists only the Pokémon that can be that kind, so a
+	// number's column can't be told from the number: it is taken from where the number is on screen.
 	const layout = { cw: [], x0: [], pitch: [], headerBottom: [], pill: null };
 	const votes = new Map();	// n -> { caught, seen, missing, blank }
 	const headers = new Map();	// 'regionStart|caught|total' -> times read
 	let lastSig = null, count = 0;
 
-	function measureGrid(raw) {
+	function measureGridByPlace(raw, W) {
+		const dx = [], dy = [];
+		for (const a of raw) {
+			let best = null;
+			for (const b of raw) {
+				const ddx = b.x - a.x;
+				if (ddx > W * 0.1 && Math.abs(b.y0 - a.y0) < 0.5 * ddx && (best == null || ddx < best)) best = ddx;
+			}
+			if (best) dx.push(best);
+		}
+		const cwFrame = median(dx.filter(v => v < W * 0.4));
+		if (cwFrame) keep(layout.cw, cwFrame);
+		const cw = median(layout.cw) ?? cwFrame;
+		if (!cw || raw.length < 2) return null;
+		for (const a of raw) for (const b of raw) {
+			const ddy = b.y0 - a.y0;
+			if (Math.abs(b.x - a.x) < 0.15 * cw && ddy > cw && ddy < 2 * cw) dy.push(ddy);
+		}
+		const minX = Math.min(...raw.map(r => r.x));
+		const x0Frame = median(raw.map(r => r.x - Math.round((r.x - minX) / cw) * cw));
+		if (x0Frame != null && x0Frame < W * 0.27) keep(layout.x0, x0Frame);	// only when the left column is on screen
+		const x0 = median(layout.x0);
+		if (x0 == null) return null;
+		const pitch = median(layout.pitch) ?? UI.rowPitch * cw;
+		if (dy.length) keep(layout.pitch, median(dy));
+		return { cw, x0, pitch };
+	}
+	const columnOf = (r, g) => gaps ? Math.round((r.x - g.x0) / g.cw) : (r.n - regionStart(r.n)) % 4;
+
+	function measureGrid(raw, W) {
+		if (gaps) return measureGridByPlace(raw, W);
 		const byN = new Map(raw.map(r => [r.n, r]));
 		const dx = [], dy = [];
 		for (const r of raw) {
@@ -202,30 +264,47 @@ export function createScan({ debug = [], log = () => {} } = {}) {
 			if (n < 1 || n > 1025) continue;
 			raw.push({ n, x: (w.bbox.x0 + w.bbox.x1) / 2 / small.f, y0: w.bbox.y0 / small.f });
 		}
-		const g = measureGrid(raw);
+		const g = measureGrid(raw, W);
 		if (!g) return { cells: [], header };
 		const { cw, x0, pitch } = g;
 		const top = (median(layout.headerBottom) ?? H * 0.12) + 0.1 * cw;	// below the region header
 		const bottom = H - UI.tabBar * cw;					// above the tab bar and buttons
+		const bg = cellColour(d, W, H, raw, cw);
 
 		const out = [];
 		for (const r of raw) {
-			const col = (r.n - regionStart(r.n)) % 4;
-			if (Math.abs(r.x - (x0 + col * cw)) > UI.place * 2 * cw) continue;	// misread or wrong place
+			const col = columnOf(r, g);
+			if (col < 0 || col > 3 || Math.abs(r.x - (x0 + col * cw)) > UI.place * 2 * cw) continue;	// misread or wrong place
 			const bx0 = Math.round(r.x - UI.boxHalf * cw);
 			const bx1 = Math.round(Math.min(r.x + UI.boxHalf * cw, x0 + 3 * cw + UI.scrollEdge * cw));
 			const by0 = Math.round(r.y0 - UI.boxTop * cw), by1 = Math.round(r.y0 - UI.boxBottom * cw);
 			if (by0 < top || r.y0 > bottom) continue;
-			out.push({ n: r.n, y0: r.y0, pct: spritePct(d, W, bx0, bx1, by0, by1), sil: silhouette(d, W, bx0, bx1, by0, by1),
+			out.push({ n: r.n, y0: r.y0, pct: spritePct(d, W, bx0, bx1, by0, by1, bg), sil: silhouette(d, W, bx0, bx1, by0, by1),
 				top: cellTop(d, W, r.x - UI.cellMargin * cw, r.y0, cw) });
 		}
 
 		// rows' phase from cells with an unmistakable sprite, per region (each region is its own grid)
 		const mod = y => ((y % pitch) + pitch) % pitch;
 		const phases = {};
-		for (const c of out) if (c.pct >= 5) (phases[regionStart(c.n)] ||= []).push(mod(c.y0));
+		// (gaps: a silhouette too, the filtered dexes' silhouettes being pale, and its number is at the bottom)
+		for (const c of out) if (c.pct >= 5 || (gaps && c.sil.pct >= SILHOUETTE_MIN)) (phases[regionStart(c.n)] ||= []).push(mod(c.y0));
 		for (const k in phases) phases[k] = median(phases[k]);
 		const lift = UI.lift * cw, near = UI.place * cw;
+		if (gaps) {
+			// no shape in a region on this frame: two numbers a "lift" apart in height, the lower is at the bottom
+			const byRegion = {};
+			for (const c of out) (byRegion[regionStart(c.n)] ||= []).push(c.y0);
+			for (const k in byRegion) {
+				if (phases[k] != null) continue;
+				const ys = byRegion[k];
+				let found = null;
+				for (const ya of ys) for (const yb of ys) {
+					const off = mod(yb - ya + pitch / 2) - pitch / 2;
+					if (Math.abs(off - lift) < near / 2) found = mod(yb);
+				}
+				if (found != null) phases[k] = found;
+			}
+		}
 		for (const c of out) {
 			const phase = phases[regionStart(c.n)];
 			let byPlace = null;	// true: number at the bottom of its cell; false: in the middle

@@ -115,7 +115,7 @@ export function initDexImport(button, opts) {
 			const ready = await Promise.all(workers);
 			if (me.cancelled) return;
 
-			const scan = createScan();
+			const scan = createScan({ gaps: dexType !== 'normal' });
 			const canvas = document.createElement('canvas');
 			canvas.width = W; canvas.height = H;
 			const ctx = canvas.getContext('2d', { willReadFrequently: true });
@@ -241,8 +241,8 @@ export function initDexImport(button, opts) {
 			return part('New: will be marked caught', r.add)
 				+ part('Marked in your dex, but the video shows them not caught: tick to unmark', r.conflicts,
 					n => `<label class="di-conflict">${mon(n, `<input type="checkbox" value="${n}" ${removeSet.has(n) ? 'checked' : ''}>`)}</label>`)
-				+ part('Seen, not caught', r.seen) + part('Never seen', r.missing)
-				+ part('Not read in the video: left as they are', r.unread)
+				+ part(dexType === 'normal' ? 'Seen, not caught' : `Caught, but not ${esc(typeLabel())}`, r.seen) + part(dexType === 'normal' ? 'Never seen' : 'Never caught', r.missing)
+				+ part(dexType === 'normal' ? 'Not read in the video: left as they are' : `Not in the video (the game lists only those that can be ${esc(typeLabel())}): left as they are`, r.unread)
 				|| '<p class="di-muted">Nothing changes in this region.</p>';
 		};
 		const openRows = new Set();
