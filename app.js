@@ -4889,6 +4889,15 @@ function loadTypeMatchupsTab(poke) {
 // An active Mega gives bonus candy (and XL chance) for catches sharing a type,
 // so score each Mega by the total spawn rate of the wild spawns it boosts.
 // ==========================================================================
+// Special Megas/Primals boost an extra type beyond their own (Primal Kyogre: Bug + Electric, Primal Groudon: Grass, Mega Rayquaza: Psychic)
+const SPECIAL_MEGA_BONUS_TYPES = { kyogre: ['water', 'electric', 'bug'], groudon: ['ground', 'fire', 'grass'], rayquaza: ['dragon', 'flying', 'psychic'] };
+function megaBoostTypes(name, types) {
+    const own = (types || []).map(t => safeLower(t));
+    const n = safeLower(name || '');
+    const key = Object.keys(SPECIAL_MEGA_BONUS_TYPES).find(k => n.includes(k) && (n.includes('mega') || n.includes('primal')));
+    return key ? [...new Set([...own, ...SPECIAL_MEGA_BONUS_TYPES[key]])] : own;
+}
+
 function collectReleasedMegaForms() {
     const forms = [];
     if (!Array.isArray(rawPokedexData)) return forms;
@@ -4920,7 +4929,8 @@ function collectReleasedMegaForms() {
             const attackInfo = megaAttacksDatabase[formStateId] || megaAttacksDatabase[cleanKey] || megaAttacksDatabase[String(basePoke.id)] || null;
             const l4Available = !isPrimal && !!attackInfo && !attackInfo.isAttackNA && !!attackInfo.hasAttack;
             const myLvl4 = typeof userMegaLevel4 !== 'undefined' && lvl4Keys.some(k => k && userMegaLevel4.has(k)) && (!suffix || !userMegaLevel4.has(String(basePoke.id)) || userMegaLevel4.has(formStateId));
-            forms.push({ name, types: types.length ? types : (basePoke.types || []), img, basePoke, owned: owned || myLvl4, lvl4: l4Available, myLvl4 });
+            const ownTypes = types.length ? types : (basePoke.types || []);
+            forms.push({ name, types: ownTypes, boostTypes: megaBoostTypes(name, ownTypes), img, basePoke, owned: owned || myLvl4, lvl4: l4Available, myLvl4 });
         });
     });
     return forms;
@@ -4932,7 +4942,7 @@ function scoreEventMegas(featuredPokes) {
     const pokes = [...new Map(featuredPokes.filter(p => p && Array.isArray(p.types)).map(p => [String(p.id), p])).values()];
     if (!pokes.length) return { pokes, scored: [] };
     const scored = collectReleasedMegaForms().map(m => {
-        const matched = pokes.filter(p => p.types.some(t => m.types.includes(safeLower(t))));
+        const matched = pokes.filter(p => p.types.some(t => m.boostTypes.includes(safeLower(t))));
         const need = matched.filter(p => isPokemonMissing(p) || familyNeedsCandies(p) || needsCandies(p)).length;
         return { ...m, matched, need };
     }).filter(m => m.matched.length)
@@ -4944,7 +4954,7 @@ function renderEventRecommendedMegas(featuredPokes, dayLabel = '') {
     const { pokes, scored } = scoreEventMegas(featuredPokes);
     if (!scored.length) return '';
     const cards = scored.slice(0, 5).map(m => {
-        const typeBadges = m.types.map(t => `<span class="type-badge type-${t}" style="font-size:0.6rem; padding:1px 6px;">${t}</span>`).join(' ');
+        const typeBadges = m.types.map(t => `<span class="type-badge type-${t}" style="font-size:0.6rem; padding:1px 6px;">${t}</span>`).join(' ') + m.boostTypes.filter(t => !m.types.includes(t)).map(t => `<span class="type-badge type-${t}" title="Bonus type" style="font-size:0.6rem; padding:1px 6px; opacity:0.75; border:1px dashed rgba(255,255,255,0.6);">+${t}</span>`).join(' ');
         return `
             <div class="recommended-mega-card" data-boosted="${m.matched.map(p => p.id).join(',')}"
                  style="display:flex; align-items:center; gap:0.5rem; padding:0.5rem 0.6rem; border-radius:10px; cursor:pointer; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
@@ -4974,7 +4984,7 @@ function renderRecommendedMegas() {
     if (!spawns.length || totalRate <= 0) return '';
 
     const scored = collectReleasedMegaForms().map(m => {
-        const matched = spawns.filter(s => s.pokemon.types.some(t => m.types.includes(safeLower(t))));
+        const matched = spawns.filter(s => s.pokemon.types.some(t => m.boostTypes.includes(safeLower(t))));
         const rate = matched.reduce((sum, s) => sum + (s.spawnRate || 0), 0);
         // Tie-breaker: boosted spawns you still need candy / catches for
         const needRate = matched.filter(s => isPokemonMissing(s.pokemon) || familyNeedsCandies(s.pokemon) || needsCandies(s.pokemon))
@@ -4988,7 +4998,7 @@ function renderRecommendedMegas() {
     const top = scored.slice(0, 5);
 
     const cards = top.map((m, i) => {
-        const typeBadges = m.types.map(t => `<span class="type-badge type-${t}" style="font-size:0.6rem; padding:1px 6px;">${t}</span>`).join(' ');
+        const typeBadges = m.types.map(t => `<span class="type-badge type-${t}" style="font-size:0.6rem; padding:1px 6px;">${t}</span>`).join(' ') + m.boostTypes.filter(t => !m.types.includes(t)).map(t => `<span class="type-badge type-${t}" title="Bonus type" style="font-size:0.6rem; padding:1px 6px; opacity:0.75; border:1px dashed rgba(255,255,255,0.6);">+${t}</span>`).join(' ');
         const boostedDex = [...new Set(m.matched.map(s => String(s.dexNr)))].join(',');
         return `
             <div class="recommended-mega-card" data-dex="${m.basePoke.id}" data-boosted="${boostedDex}"
@@ -8862,7 +8872,7 @@ function updateMegaTypeCoverage(allMegaForms) {
     allMegaForms.forEach(form => {
         const isFav = userMegaFavorites.has(form.formStateId) || userMegaFavorites.has(String(form.basePoke.id));
         if (isFav) {
-            (form.types || []).forEach(t => {
+            megaBoostTypes(form.name, form.types).forEach(t => {
                 const lower = t.toLowerCase();
                 if (coveredTypeMap[lower]) {
                     coveredTypeMap[lower].push(form);
