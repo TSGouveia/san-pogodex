@@ -4,6 +4,7 @@
  */
 
 import { auth, db } from './firebase.js';
+import { initDexImport } from './dexImport.js';
 import { 
     signInWithEmailAndPassword, 
     createUserWithEmailAndPassword, 
@@ -3078,6 +3079,38 @@ function setupEventListeners() {
             renderMissingSummary();
         });
     }
+
+    // "Import from recording": reads a Pokédex screen recording on the device (dexImport.js)
+    let importIndex = null;	// dex number -> base-form entry
+    initDexImport(document.getElementById('import-recording-btn'), {
+        getPokemon: n => {
+            if (!importIndex || importIndex.size === 0) {
+                importIndex = new Map();
+                pokemonDatabase.forEach(p => { if (!importIndex.has(Number(p.id))) importIndex.set(Number(p.id), p); });
+            }
+            return importIndex.get(Number(n)) || null;
+        },
+        isCaught: n => caughtPokemon.has(n) || caughtPokemon.has(String(n)),
+        canEdit: () => {
+            if (friendViewModeActive) { alert("You are viewing a friend's PokéDex in Read-Only mode."); return false; }
+            if (!pokemonDatabase.length) { alert('The Pokédex is still loading, try again in a moment.'); return false; }
+            importIndex = null;
+            return true;
+        },
+        apply: ({ add, remove }) => {
+            add.forEach(n => caughtPokemon.add(String(n)));
+            remove.forEach(n => { caughtPokemon.delete(n); caughtPokemon.delete(String(n)); });
+            cleanTransferredWhenEvolutionCaught(add.map(String));
+            // always the normal dex, whichever dex tab is open
+            localStorage.setItem('pogo_caught_pokemon', JSON.stringify(Array.from(caughtPokemon)));
+            updateDashboardStats();
+            updateRegionStatsBadge();
+            if (currentUser) saveUserDataToFirestoreDebounced();
+            renderPokedex(true);
+            renderMissingSummary();
+            renderCandiesPane();
+        },
+    });
 
     catchAllBtn.addEventListener('click', () => {
         if (friendViewModeActive) return;

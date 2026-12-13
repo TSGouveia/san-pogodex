@@ -27,6 +27,7 @@
     "@capacitor/splash-screen": "^8.0.2",
     "@capacitor/status-bar": "^8.0.4",
     "firebase": "^12.17.1",
+    "tesseract.js": "^7.0.0",
     "vite": "^5.0.0"
   }
 }
