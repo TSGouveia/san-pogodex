@@ -13,7 +13,13 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
  *   apply({ add, remove })  marks the given dex numbers caught / not caught and saves
  */
 export function initDexImport(button, opts) {
-	let modal = null, job = null;
+	let modal = null, job = null, dexType = 'normal';
+	const TYPES = [
+		['normal', 'Normal (caught)'], ['shiny', 'Shiny'], ['lucky', 'Lucky'], ['hundo', '100% (hundo)'],
+		['shadow', 'Shadow'], ['purified', 'Purified'], ['xxl', 'XXL'], ['xxs', 'XXS'],
+	];
+	const typeLabel = () => (TYPES.find(t => t[0] === dexType) || TYPES[0])[1];
+	const caught = n => opts.isCaught(n, dexType);
 
 	function open() {
 		if (!opts.canEdit()) return;
@@ -27,6 +33,8 @@ export function initDexImport(button, opts) {
 			<div class="di-body"></div></div>`;
 		document.body.appendChild(modal);
 		modal.querySelector('.modal-close').onclick = close;
+		const cur = opts.currentType?.();
+		dexType = TYPES.some(t => t[0] === cur) ? cur : 'normal';
 		modal.addEventListener('click', e => { if (e.target === modal && !job) close(); });
 		showStart();
 	}
@@ -47,9 +55,12 @@ export function initDexImport(button, opts) {
 				<li>Scroll through every region you want to import, from top to bottom. Go at a steady pace and let the images load; stopping now and then is fine.</li>
 				<li>Choose the recording here. It is read on this device and is never uploaded.</li>
 			</ol>
-			<p class="di-note">Only the normal Pokédex is imported (no forms, shinies or megas). Nothing is saved until you review the result and confirm.</p>
+			<label class="di-type"><b>Which Pokédex is in the video?</b>
+				<select>${TYPES.map(([v, l]) => `<option value="${v}" ${v === dexType ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
+			<p class="di-note">Pick the filter you had on in the game's Pokédex (e.g. Shiny, Lucky, 100%). The result goes into that dex here. Only base forms are imported (no costumes, forms or megas). Nothing is saved until you review the result and confirm.</p>
 			<label class="bulk-btn catch-all di-pick"><i class="fa-solid fa-folder-open"></i> Choose recording
 				<input type="file" accept="video/*" hidden></label>`;
+		body().querySelector('.di-type select').onchange = e => { dexType = e.target.value; };
 		body().querySelector('input').onchange = e => { const f = e.target.files[0]; if (f) scanFile(f); };
 	}
 
@@ -151,9 +162,9 @@ export function initDexImport(button, opts) {
 		const rows = res.generations.filter(g => g.caught.length + g.seen.length + g.missing.length + g.unread.length > 0).map(g => {
 			const all = [];
 			for (let n = GENS.find(x => x.name === g.name).from; n <= GENS.find(x => x.name === g.name).to; n++) if (opts.getPokemon(n)) all.push(n);
-			const had = all.filter(opts.isCaught);
-			const add = g.caught.filter(n => !opts.isCaught(n) && opts.getPokemon(n));
-			const conflicts = [...g.seen, ...g.missing].filter(opts.isCaught);
+			const had = all.filter(caught);
+			const add = g.caught.filter(n => !caught(n) && opts.getPokemon(n));
+			const conflicts = [...g.seen, ...g.missing].filter(caught);
 			const check = res.gameCheck.find(c => c.region === g.name);
 			return { ...g, size: all.length, had: had.length, add, conflicts, check };
 		});
@@ -174,7 +185,7 @@ export function initDexImport(button, opts) {
 			}).join('');
 			const mismatched = rows.filter(r => r.check && r.check.game !== r.caught.length);
 			body().innerHTML = `
-				<h2><i class="fa-solid fa-list-check"></i> Check the result</h2>
+				<h2><i class="fa-solid fa-list-check"></i> Check the result <span class="di-muted">· ${esc(typeLabel())} dex</span></h2>
 				<p class="di-note">"Game" is the caught / total counter the game shows at the top of each region, read from the video.
 				A ✓ means it matches what was counted. Where it says "not read", compare with your game yourself. Click a region to see its Pokémon.</p>
 				${mismatched.length ? `<p class="di-error">Doesn't match the game in ${mismatched.map(r => esc(r.name)).join(', ')}: check those regions before importing.</p>` : ''}
@@ -204,9 +215,9 @@ export function initDexImport(button, opts) {
 			});
 			body().querySelector('.di-back').onclick = () => showStart();
 			body().querySelector('.di-apply').onclick = () => {
-				opts.apply({ add: rows.flatMap(r => r.add), remove: [...removeSet] });
+				opts.apply({ add: rows.flatMap(r => r.add), remove: [...removeSet], type: dexType });
 				body().innerHTML = `<h2><i class="fa-solid fa-circle-check"></i> Done</h2>
-					<p class="di-note">${totals.add} Pokémon marked caught${removeSet.size ? `, ${removeSet.size} unmarked` : ''}.</p>
+					<p class="di-note">${totals.add} Pokémon marked in the ${esc(typeLabel())} dex${removeSet.size ? `, ${removeSet.size} unmarked` : ''}.</p>
 					<div class="di-actions"><button class="bulk-btn catch-all">Close</button></div>`;
 				body().querySelector('button').onclick = close;
 			};

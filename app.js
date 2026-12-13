@@ -3090,19 +3090,28 @@ function setupEventListeners() {
             }
             return importIndex.get(Number(n)) || null;
         },
-        isCaught: n => caughtPokemon.has(n) || caughtPokemon.has(String(n)),
+        currentType: () => currentDexType,
+        isCaught: (n, type = 'normal') => {
+            const set = type === 'normal' ? caughtPokemon : caughtCategoryPokemon[type];
+            return !!set && (set.has(n) || set.has(String(n)));
+        },
         canEdit: () => {
             if (friendViewModeActive) { alert("You are viewing a friend's PokéDex in Read-Only mode."); return false; }
             if (!pokemonDatabase.length) { alert('The Pokédex is still loading, try again in a moment.'); return false; }
             importIndex = null;
             return true;
         },
-        apply: ({ add, remove }) => {
-            add.forEach(n => caughtPokemon.add(String(n)));
-            remove.forEach(n => { caughtPokemon.delete(n); caughtPokemon.delete(String(n)); });
-            cleanTransferredWhenEvolutionCaught(add.map(String));
-            // always the normal dex, whichever dex tab is open
-            localStorage.setItem('pogo_caught_pokemon', JSON.stringify(Array.from(caughtPokemon)));
+        apply: ({ add, remove, type = 'normal' }) => {
+            const set = type === 'normal' ? caughtPokemon : caughtCategoryPokemon[type];
+            if (!set) return;
+            add.forEach(n => set.add(String(n)));
+            remove.forEach(n => { set.delete(n); set.delete(String(n)); });
+            if (type === 'normal') {
+                cleanTransferredWhenEvolutionCaught(add.map(String));
+                localStorage.setItem('pogo_caught_pokemon', JSON.stringify(Array.from(caughtPokemon)));
+            } else {
+                localStorage.setItem(`pogo_caught_${type}`, JSON.stringify(Array.from(set)));
+            }
             updateDashboardStats();
             updateRegionStatsBadge();
             if (currentUser) saveUserDataToFirestoreDebounced();
