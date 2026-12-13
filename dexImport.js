@@ -55,19 +55,29 @@ export function initDexImport(button, opts) {
 				<li>Scroll through every region you want to import, from top to bottom. Go at a steady pace and let the images load; stopping now and then is fine.</li>
 				<li>Choose the recording here. It is read on this device and is never uploaded.</li>
 			</ol>
-			<label class="di-type"><b>Which Pokédex is in the video?</b>
-				<select>${TYPES.map(([v, l]) => `<option value="${v}" ${v === dexType ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
-			<p class="di-note">Pick the filter you had on in the game's Pokédex (e.g. Shiny, Lucky, 100%). The result goes into that dex here. Only base forms are imported (no costumes, forms or megas). Nothing is saved until you review the result and confirm.</p>
+			<p class="di-note">After choosing the video you'll be asked which Pokédex it shows (normal, shiny, lucky, 100%…). Only base forms are imported (no costumes, forms or megas). Nothing is saved until you review the result and confirm.</p>
 			<label class="bulk-btn catch-all di-pick"><i class="fa-solid fa-folder-open"></i> Choose recording
 				<input type="file" accept="video/*" hidden></label>`;
-		body().querySelector('.di-type select').onchange = e => { dexType = e.target.value; };
-		body().querySelector('input').onchange = e => { const f = e.target.files[0]; if (f) scanFile(f); };
+
+		body().querySelector('input').onchange = e => { const f = e.target.files[0]; if (f) askType(f); };
+	}
+
+	// asked after the video is chosen, on its own screen, so it can't be missed
+	function askType(file) {
+		body().innerHTML = `
+			<h2><i class="fa-solid fa-circle-question"></i> Which Pokédex is this recording?</h2>
+			<p class="di-note"><b>${esc(file.name)}</b></p>
+			<p class="di-ask">Pick the filter that was on in the game's Pokédex when you recorded. The Pokémon read from the video will be marked in <b>that</b> dex here.</p>
+			<div class="di-types">${TYPES.map(([v, l]) => `<button class="di-type-btn ${v === dexType ? 'current' : ''}" data-t="${v}">${esc(l)}${v === dexType ? '<small>dex open now</small>' : ''}</button>`).join('')}</div>
+			<div class="di-actions"><button class="bulk-btn reset-all di-back">Choose another video</button></div>`;
+		body().querySelectorAll('.di-type-btn').forEach(b => b.onclick = () => { dexType = b.dataset.t; scanFile(file); });
+		body().querySelector('.di-back').onclick = () => showStart();
 	}
 
 	function showProgress(title, done, total) {
 		const pct = total ? Math.round((100 * done) / total) : 0;
 		body().innerHTML = `
-			<h2><i class="fa-solid fa-magnifying-glass"></i> Reading the recording</h2>
+			<h2><i class="fa-solid fa-magnifying-glass"></i> Reading the recording <span class="di-muted">· ${esc(typeLabel())} dex</span></h2>
 			<p class="di-note">${esc(title)}</p>
 			<div class="di-bar"><i style="width:${total ? pct : 0}%"></i></div>
 			<div class="di-row"><span>${total ? `Frame ${done} of ${total}` : ''}</span><span>${total ? pct + '%' : ''}</span></div>
