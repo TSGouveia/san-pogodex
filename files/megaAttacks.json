@@ -760,18 +760,18 @@
         "name": "Mega Glalie",
         "suffix": null,
         "formStateId": "362",
-        "attack": "N/A",
-        "hasAttack": false,
-        "isAttackNA": true
+        "attack": "Ice Beam+",
+        "hasAttack": true,
+        "isAttackNA": false
     },
     "MEGA_GLALIE": {
         "dex": 362,
         "name": "Mega Glalie",
         "suffix": null,
         "formStateId": "362",
-        "attack": "N/A",
-        "hasAttack": false,
-        "isAttackNA": true
+        "attack": "Ice Beam+",
+        "hasAttack": true,
+        "isAttackNA": false
     },
     "373": {
         "dex": 373,
