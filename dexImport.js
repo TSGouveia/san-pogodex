@@ -169,7 +169,7 @@ export function initDexImport(button, opts) {
 	}
 
 	function showReview(res) {
-		const rows = res.generations.filter(g => g.caught.length + g.seen.length + g.missing.length + g.unread.length > 0).map(g => {
+		const rows = [...res.generations].sort((a, b) => (a.gen === 99) - (b.gen === 99)).filter(g => g.caught.length + g.seen.length + g.missing.length + g.unread.length > 0).map(g => {
 			const all = [];
 			for (let n = GENS.find(x => x.name === g.name).from; n <= GENS.find(x => x.name === g.name).to; n++) if (opts.getPokemon(n)) all.push(n);
 			const had = all.filter(caught);
