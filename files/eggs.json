@@ -541,15 +541,15 @@
         "eggType": "5 km Eggs (Adventure Sync Rewards)",
         "pokemon": [
             {
-                "name": "Tyrogue",
-                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm236.icon.png",
+                "name": "Chingling",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm433.icon.png",
                 "shiny": true,
                 "rarityTier": 1,
-                "cp": "281",
+                "cp": "574",
                 "combatPower": {
                     "normal": {
-                        "min": 249,
-                        "max": 281
+                        "min": 530,
+                        "max": 574
                     }
                 }
             },
@@ -563,6 +563,32 @@
                     "normal": {
                         "min": 178,
                         "max": 212
+                    }
+                }
+            },
+            {
+                "name": "Sableye",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm302.icon.png",
+                "shiny": true,
+                "rarityTier": 1,
+                "cp": "843",
+                "combatPower": {
+                    "normal": {
+                        "min": 789,
+                        "max": 843
+                    }
+                }
+            },
+            {
+                "name": "Tyrogue",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm236.icon.png",
+                "shiny": true,
+                "rarityTier": 1,
+                "cp": "281",
+                "combatPower": {
+                    "normal": {
+                        "min": 249,
+                        "max": 281
                     }
                 }
             },
@@ -838,6 +864,32 @@
                     "normal": {
                         "min": 588,
                         "max": 635
+                    }
+                }
+            },
+            {
+                "name": "Toxel",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm848.icon.png",
+                "shiny": true,
+                "rarityTier": 1,
+                "cp": "415",
+                "combatPower": {
+                    "normal": {
+                        "min": 377,
+                        "max": 415
+                    }
+                }
+            },
+            {
+                "name": "Druddigon",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm621.icon.png",
+                "shiny": true,
+                "rarityTier": 1,
+                "cp": "1561",
+                "combatPower": {
+                    "normal": {
+                        "min": 1487,
+                        "max": 1561
                     }
                 }
             },
