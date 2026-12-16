@@ -5367,3 +5367,11 @@ img[src*="sprites/pokemon"] {
 .dex-import .di-type-btn:hover { border-color: #3b82f6; background: rgba(59,130,246,.12); transform: translateY(-1px); }
 .dex-import .di-type-btn.current { border-color: #3b82f6; background: rgba(59,130,246,.08); }
 .dex-import .di-type-btn small { font-weight: 400; font-size: 0.72rem; color: var(--text-secondary); }
+
+/* Costume / limited raid boss badge */
+.raid-costume-badge {
+    display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;
+    font-size: 0.66rem; font-weight: 800; letter-spacing: 0.3px; text-transform: uppercase;
+    color: #f9a8d4; background: rgba(236, 72, 153, 0.14); border: 1px solid rgba(236, 72, 153, 0.4);
+    padding: 2px 8px; border-radius: 10px; margin: 2px 0 4px; width: fit-content;
+}

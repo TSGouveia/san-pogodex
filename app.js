@@ -5241,7 +5241,8 @@ function renderActiveRotations() {
                         .replace(/^(alolan|galarian|hisuian|paldean)\s+/, '');
                     return pokemonDatabase.find(p => p.name && safeLower(p.name) === baseName) || null;
                 })();
-                const targetPoke = matchedPoke || baseFormPoke;
+                const costumeInfo = getRaidCostumeInfo(raid.name);
+                const targetPoke = matchedPoke || baseFormPoke || (costumeInfo ? costumeInfo.poke : null);
                 const isTransferred = targetPoke && isPokemonTransferred(targetPoke);
                 const isMissingSpecies = targetPoke && !isTransferred && isPokemonMissing(targetPoke);
                 const isMissingForm = isMegaOrGmaxFormMissing(raid.name, targetPoke);
@@ -5366,9 +5367,10 @@ function renderActiveRotations() {
                         ${statusBadgeHtml}
                         ${isCandyNeeded && !isTransferred ? '<span class="candy-rotation-badge"><i class="fa-solid fa-candy-cane"></i> Candy</span>' : ''}
                     </div>
-                    <img class="rotation-card-img" src="${imgUrl}" alt="${raid.name}" onerror="if(this.src !== '${raid.image || ''}' && '${raid.image || ''}') { this.src='${raid.image || ''}'; } else if(${baseFormPoke ? `'${POKE_SPRITE_BACKUP_URL}/${baseFormPoke.id}.png'` : 'null'}) { this.src='${POKE_SPRITE_BACKUP_URL}/${baseFormPoke ? baseFormPoke.id : ''}.png'; } this.onerror=null;">
+                    <img class="rotation-card-img" src="${imgUrl}" alt="${raid.name}" onerror="if(this.src !== '${raid.image || ''}' && '${raid.image || ''}') { this.src='${raid.image || ''}'; } else if(${targetPoke ? `'${POKE_SPRITE_BACKUP_URL}/${targetPoke.id}.png'` : 'null'}) { this.src='${POKE_SPRITE_BACKUP_URL}/${targetPoke ? targetPoke.id : ''}.png'; } this.onerror=null;">
                     <div class="rotation-card-details-wrapper">
-                        <span class="rotation-card-name">${raid.name}</span>
+                        <span class="rotation-card-name">${costumeInfo ? costumeInfo.baseName : raid.name}</span>
+                        ${costumeInfo ? `<span class="raid-costume-badge" title="${raid.name}"><i class="fa-solid fa-hat-wizard"></i> ${costumeInfo.isForm ? costumeInfo.label : 'Costume'}</span>` : ''}
                         ${raidDatesHtml(raid)}
                         ${cpMeta}
                         ${weatherHtml}
@@ -5377,7 +5379,7 @@ function renderActiveRotations() {
                     </div>
                 `;
 
-                const clickTarget = matchedPoke || baseFormPoke;
+                const clickTarget = targetPoke;
                 if (clickTarget) {
                     card.style.cursor = 'pointer';
                     card.addEventListener('click', () => {
@@ -6753,6 +6755,36 @@ function toggleRaidsView() {
     }
 }
 
+// Detects costume / limited variants ("Pikachu Holiday 2023", "Wailmer Costume") whose name
+// doesn't match a dex entry: returns the base Pokémon and the leftover label, or null.
+const RAID_KNOWN_FORM_WORDS = new Set(['mega', 'primal', 'shadow', 'x', 'y', 'alolan', 'galarian', 'hisuian', 'paldean', 'form', 'forme',
+    'origin', 'altered', 'therian', 'incarnate', 'sky', 'land', 'zen', 'standard', 'ordinary', 'resolute', 'attack', 'defense', 'speed',
+    'normal', 'armored', 'black', 'white', 'crowned', 'sword', 'shield', 'hero', 'dusk', 'dawn', 'mane', 'wings', 'ultra', 'rider', 'ice',
+    'rapid', 'single', 'strike', 'female', 'male']);
+function getRaidCostumeInfo(name) {
+    if (!name) return null;
+    // Only an exact dex name counts as normal (findPokemonByName is fuzzy and also matches "Blastoise Copy 2019")
+    if (pokemonDatabase.some(p => p.name && safeLower(p.name) === safeLower(name))) return null;
+    const tokens = name.replace(/[()_]/g, ' ').split(/\s+/).filter(Boolean);
+    const lead = [];
+    while (tokens.length && /^(super|mega|primal|shadow|alolan|galarian|hisuian|paldean)$/i.test(tokens[0])) lead.push(tokens.shift());
+    for (let i = tokens.length - 1; i >= 1; i--) {
+        const base = tokens.slice(0, i).join(' ');
+        const poke = findPokemonByName([...lead, base].join(' ')) || findPokemonByName(base);
+        if (!poke) continue;
+        const rest = tokens.slice(i).filter(t => !RAID_KNOWN_FORM_WORDS.has(t.toLowerCase()));
+        if (!rest.length) return null;
+        // GO's short form codes (e.g. MEWTWO_A = Armored Mewtwo) are forms, not costumes
+        if (/^mewtwo$/i.test(base) && rest.length === 1 && /^a$/i.test(rest[0])) {
+            return { poke, baseName: [...lead, 'Armored', base].join(' '), label: 'Armored', isForm: true };
+        }
+        const label = rest.filter(t => !/^costume$/i.test(t))
+            .map(t => t.charAt(0).toUpperCase() + t.slice(1).toLowerCase()).join(' ');
+        return { poke, baseName: [...lead, base].join(' '), label: label || 'Costume' };
+    }
+    return null;
+}
+
 function renderRaidSchedule() {
     const container = document.getElementById('raid-schedule-container');
     if (!container) return;
@@ -6926,7 +6958,8 @@ function renderRaidSchedule() {
                         .replace(/^(alolan|galarian|hisuian|paldean)\s+/, '');
                     return pokemonDatabase.find(p => p.name && safeLower(p.name) === baseName) || null;
                 })();
-                const targetPoke = matchedPoke || baseFormPoke;
+                const costumeInfo = getRaidCostumeInfo(cleanBossName) || getRaidCostumeInfo(raid.name);
+                const targetPoke = matchedPoke || baseFormPoke || (costumeInfo ? costumeInfo.poke : null);
 
                 const isTransferred = targetPoke && isPokemonTransferred(targetPoke);
                 const isMissingSpecies = targetPoke && !isTransferred && isPokemonMissing(targetPoke);
@@ -7030,9 +7063,10 @@ function renderRaidSchedule() {
                         ${statusBadgeHtml}
                         ${isCandyNeeded && !isTransferred ? '<span class="candy-rotation-badge"><i class="fa-solid fa-candy-cane"></i> Candy</span>' : ''}
                     </div>
-                    <img class="rotation-card-img" src="${imgUrl}" alt="${raid.name}" onerror="if(this.src !== '${raid.image || ''}' && '${raid.image || ''}') { this.src='${raid.image || ''}'; } else if(${baseFormPoke ? `'${POKE_SPRITE_BACKUP_URL}/${baseFormPoke.id}.png'` : 'null'}) { this.src='${POKE_SPRITE_BACKUP_URL}/${baseFormPoke ? baseFormPoke.id : ''}.png'; } this.onerror=null;">
+                    <img class="rotation-card-img" src="${imgUrl}" alt="${raid.name}" onerror="if(this.src !== '${raid.image || ''}' && '${raid.image || ''}') { this.src='${raid.image || ''}'; } else if(${targetPoke ? `'${POKE_SPRITE_BACKUP_URL}/${targetPoke.id}.png'` : 'null'}) { this.src='${POKE_SPRITE_BACKUP_URL}/${targetPoke ? targetPoke.id : ''}.png'; } this.onerror=null;">
                     <div class="rotation-card-details-wrapper">
-                        <span class="rotation-card-name">${raid.name}</span>
+                        <span class="rotation-card-name">${costumeInfo ? costumeInfo.baseName : raid.name}</span>
+                        ${costumeInfo ? `<span class="raid-costume-badge" title="${raid.name}"><i class="fa-solid fa-hat-wizard"></i> ${costumeInfo.isForm ? costumeInfo.label : 'Costume'}</span>` : ''}
                         ${raidDatesHtml(raid)}
                         ${cpMeta}
                         ${weatherHtml}
@@ -7040,7 +7074,7 @@ function renderRaidSchedule() {
                     </div>
                 `;
 
-                const clickTarget = matchedPoke || baseFormPoke;
+                const clickTarget = targetPoke;
                 if (clickTarget) {
                     card.style.cursor = 'pointer';
                     card.addEventListener('click', () => {
