@@ -9939,7 +9939,7 @@ async function compareFriendsCollections(friend) {
     }
 }
 
-function renderFriendOverviewDetails(friendCaughtSet) {
+function renderFriendOverviewDetails(friendCaughtSet, friendCategories = {}) {
     const categoriesContainer = document.getElementById('friend-categories-list');
     const regionsContainer = document.getElementById('friend-regions-grid');
 
@@ -9962,10 +9962,11 @@ function renderFriendOverviewDetails(friendCaughtSet) {
         let count = 0;
         let total = pokemonDatabase.length;
 
+        const has = set => p => set.has(p.id) || set.has(String(p.id)) || set.has(Number(p.id));
         if (cat.key === 'normal') {
-            count = pokemonDatabase.filter(p => friendCaughtSet.has(p.id) || friendCaughtSet.has(Number(p.id))).length;
+            count = pokemonDatabase.filter(has(friendCaughtSet)).length;
         } else {
-            count = 0;
+            count = pokemonDatabase.filter(has(new Set(friendCategories[cat.key] || []))).length;
         }
 
         const pct = total > 0 ? Math.round((count / total) * 100) : 0;
@@ -10128,7 +10129,7 @@ function renderFriendProfileCard(friend, friendData, userProfileData) {
     });
 
     // Populate Friend's Overview Tab Details (Categories & Regions)
-    renderFriendOverviewDetails(friendCaughtSet);
+    renderFriendOverviewDetails(friendCaughtSet, friendData.categories || {});
 
     container.innerHTML = `
         <!-- Main Friend Profile Header Card -->
@@ -12510,8 +12511,6 @@ function renderStatsPane() {
         let targetTotal = totalAll;
         if (cat.key === 'gmax') targetTotal = pokemonDatabase.filter(p => p.gmax).length || 0;
         if (cat.key === 'mega') targetTotal = pokemonDatabase.filter(p => p.mega).length || 0;
-        if (cat.key === 'shadow') targetTotal = pokemonDatabase.filter(p => p.shadow).length || 0;
-        if (cat.key === 'purified') targetTotal = pokemonDatabase.filter(p => p.purified || p.shadow).length || 0;
 
         const count = targetTotal > 0 ? Array.from(set).filter(id => {
             const p = pokemonDatabase.find(poke => poke.id === id || Number(poke.id) === Number(id));
