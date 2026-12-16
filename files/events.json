@@ -1,339 +1,13 @@
 [
     {
-        "eventID": "december-communityday2026",
-        "title": "December Community Day 2026",
-        "type": "",
-        "category": "current",
-        "image": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-12-december-communityday2026/december-2026-community-day.jpg",
-        "link": "https://leekduck.com/events/december-communityday2026/",
-        "start": "2026-12-12T14:00:00",
-        "end": "2026-12-13T17:00:00",
-        "extraData": {
-            "description": [
-                "Pokémon from Community Days in 2026 return for an end of the year celebration!",
-                "The year is nearly behind us, which means it’s time to reflect on all the fun everyone had during this year’s Community Days. If you missed any, now’s your chance to catch up!",
-                "The last Community Day of 2026 will take place over two days— Saturday, December 12, 2026, and Sunday, December 13, 2026, from 2:00 p.m. to 5:00 p.m. local time ."
-            ],
-            "schedule": [
-                {
-                    "label": "Day 1",
-                    "date": "Saturday, December 12, 2026",
-                    "time": "2:00 PM – 5:00 PM"
-                },
-                {
-                    "label": "Day 2",
-                    "date": "Sunday, December 13, 2026",
-                    "time": "2:00 PM – 5:00 PM"
-                }
-            ],
-            "bonuses": [
-                "Increased Spawns",
-                "2x XP for catching Pokémon",
-                "2x Stardust for catching Pokémon",
-                "1/2 Hatch Distance when Eggs are placed into Incubators during the event period",
-                "2x Catch Candy",
-                "2x Chance for Trainers level 31 and up to receive Candy XL from catching Pokémon",
-                "3-hour Incense**",
-                "1-hour Lures*",
-                "Up to two Special Trades can be made per day*",
-                "Trades made will require 50% less Stardust*"
-            ],
-            "bonusItems": [
-                {
-                    "text": "Increased Spawns",
-                    "icon": "wildgrass"
-                },
-                {
-                    "text": "2x XP for catching Pokémon",
-                    "icon": "xp"
-                },
-                {
-                    "text": "2x Stardust for catching Pokémon",
-                    "icon": "stardust2x"
-                },
-                {
-                    "text": "1/2 Hatch Distance when Eggs are placed into Incubators during the event period",
-                    "icon": "eggdistance"
-                },
-                {
-                    "text": "2x Catch Candy",
-                    "icon": "candy"
-                },
-                {
-                    "text": "2x Chance for Trainers level 31 and up to receive Candy XL from catching Pokémon",
-                    "icon": "candyxl"
-                },
-                {
-                    "text": "3-hour Incense**",
-                    "icon": "incense"
-                },
-                {
-                    "text": "1-hour Lures*",
-                    "icon": "lure"
-                },
-                {
-                    "text": "Up to two Special Trades can be made per day*",
-                    "icon": "trade"
-                },
-                {
-                    "text": "Trades made will require 50% less Stardust*",
-                    "icon": "stardust2x"
-                }
-            ],
-            "bonusNotes": [
-                "* While most bonuses are only active on December 12 and 13 from 2:00 p.m. to 5:00 p.m. local time, these bonuses will be active from Saturday, December 12, at 9:00 a.m. to Sunday, December 13, at 9:00 p.m. local time. ** The three-hour Incense bonus excludes Daily Adventure Incense."
-            ],
-            "spawns": [
-                {
-                    "name": "Vulpix",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_00.png",
-                    "shiny_available": true,
-                    "day": 1,
-                    "rare": false
-                },
-                {
-                    "name": "Alolan Vulpix",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_61.png",
-                    "shiny_available": true,
-                    "day": 1,
-                    "rare": false
-                },
-                {
-                    "name": "Grookey",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm810.icon.png",
-                    "shiny_available": true,
-                    "day": 1,
-                    "rare": false
-                },
-                {
-                    "name": "Scorbunny",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm813.icon.png",
-                    "shiny_available": true,
-                    "day": 1,
-                    "rare": false
-                },
-                {
-                    "name": "Lechonk",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm915.icon.png",
-                    "shiny_available": true,
-                    "day": 1,
-                    "rare": false
-                },
-                {
-                    "name": "Tinkatink",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm957.icon.png",
-                    "shiny_available": true,
-                    "day": 1,
-                    "rare": false
-                },
-                {
-                    "name": "Piplup",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_393_00.png",
-                    "shiny_available": true,
-                    "day": 1,
-                    "rare": true
-                },
-                {
-                    "name": "Zorua",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm570.icon.png",
-                    "shiny_available": true,
-                    "day": 2,
-                    "rare": false
-                },
-                {
-                    "name": "Pawniard",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_624_00.png",
-                    "shiny_available": true,
-                    "day": 2,
-                    "rare": false
-                },
-                {
-                    "name": "Sobble",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm816.icon.png",
-                    "shiny_available": true,
-                    "day": 2,
-                    "rare": false
-                },
-                {
-                    "name": "Nickit",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm827.icon.png",
-                    "shiny_available": true,
-                    "day": 2,
-                    "rare": false
-                },
-                {
-                    "name": "Frigibax",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm996.icon.png",
-                    "shiny_available": true,
-                    "day": 2,
-                    "rare": false
-                },
-                {
-                    "name": "Gible",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_443_00.png",
-                    "shiny_available": true,
-                    "day": 2,
-                    "rare": true
-                },
-                {
-                    "name": "Deino",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_633_00.png",
-                    "shiny_available": true,
-                    "day": 2,
-                    "rare": true
-                }
-            ],
-            "moves": [
-                {
-                    "pokemon": "Ninetales",
-                    "move": "Energy Ball",
-                    "kind": "Charged",
-                    "from": "Vulpix"
-                },
-                {
-                    "pokemon": "Alolan Ninetales",
-                    "move": "Chilling Water",
-                    "kind": "Charged",
-                    "from": "Alolan Vulpix"
-                },
-                {
-                    "pokemon": "Empoleon",
-                    "move": "Hydro Cannon",
-                    "kind": "Charged",
-                    "from": "Prinplup"
-                },
-                {
-                    "pokemon": "Garchomp",
-                    "move": "Earth Power",
-                    "kind": "Charged",
-                    "from": "Gabite"
-                },
-                {
-                    "pokemon": "Zoroark",
-                    "move": "Sucker Punch",
-                    "kind": "Fast",
-                    "from": "Zorua"
-                },
-                {
-                    "pokemon": "Hydreigon",
-                    "move": "Brutal Swing",
-                    "kind": "Charged",
-                    "from": "Zweilous"
-                },
-                {
-                    "pokemon": "Rillaboom",
-                    "move": "Frenzy Plant",
-                    "kind": "Charged",
-                    "from": "Thwackey"
-                },
-                {
-                    "pokemon": "Cinderace",
-                    "move": "Blast Burn",
-                    "kind": "Charged",
-                    "from": "Raboot"
-                },
-                {
-                    "pokemon": "Inteleon",
-                    "move": "Hydro Cannon",
-                    "kind": "Charged",
-                    "from": "Drizzile"
-                },
-                {
-                    "pokemon": "Thievul",
-                    "move": "Icy Wind",
-                    "kind": "Charged",
-                    "from": "Nickit"
-                },
-                {
-                    "pokemon": "Oinkologne",
-                    "move": "Mud Slap",
-                    "kind": "Fast",
-                    "from": "Lechonk"
-                },
-                {
-                    "pokemon": "Tinkaton",
-                    "move": "Gigaton Hammer",
-                    "kind": "Charged",
-                    "from": "Tinkatuff"
-                },
-                {
-                    "pokemon": "Kingambit",
-                    "move": "Kowtow Cleave",
-                    "kind": "Charged",
-                    "from": "Bisharp"
-                },
-                {
-                    "pokemon": "Baxcalibur",
-                    "move": "Glaive Rush",
-                    "kind": "Charged",
-                    "from": "Arctibax"
-                }
-            ],
-            "shinies": [
-                "Vulpix",
-                "Ninetales",
-                "Alolan Vulpix",
-                "Alolan Ninetales",
-                "Grookey",
-                "Thwackey",
-                "Rillaboom",
-                "Scorbunny",
-                "Raboot",
-                "Cinderace",
-                "Lechonk",
-                "Oinkologne",
-                "Tinkatink",
-                "Tinkatuff",
-                "Tinkaton",
-                "Piplup",
-                "Prinplup",
-                "Empoleon",
-                "Zorua",
-                "Zoroark",
-                "Pawniard",
-                "Bisharp",
-                "Kingambit",
-                "Sobble",
-                "Drizzile",
-                "Inteleon",
-                "Nickit",
-                "Thievul",
-                "Frigibax",
-                "Arctibax",
-                "Baxcalibur",
-                "Gible",
-                "Gabite",
-                "Garchomp",
-                "Deino",
-                "Zweilous",
-                "Hydreigon"
-            ],
-            "research": [
-                {
-                    "title": "Field Research Tasks",
-                    "price": ""
-                },
-                {
-                    "title": "December Community Day 2026",
-                    "price": "US$4.99"
-                },
-                {
-                    "title": "Community Ambassador Check-In Timed Research",
-                    "price": ""
-                }
-            ]
-        }
-    },
-    {
         "eventID": "pokemon-champions-celebration-event-2026",
         "title": "Pokémon Champions Celebration Event 2026",
         "type": "",
         "category": "current",
         "image": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-08-pokemon-champions-celebration-event-2026/pokemon-champions-celebration-event-2026.jpg",
         "link": "https://leekduck.com/events/pokemon-champions-celebration-event-2026/",
-        "start": "2026-12-08T10:00:00.000",
-        "end": "2026-12-14T20:00:00.000",
-        "eventType": "event",
+        "start": "2026-12-08T10:00:00",
+        "end": "2026-12-14T20:00:00",
         "extraData": {
             "description": [
                 "Celebrate Pokémon Champions in Pokémon GO with the Pokémon Champions Celebration Event! Look for event-themed wild encounters, raids featuring Pokémon with a Special Background, an event GO Pass, and gifts for sending Pokémon from Pokémon HOME to visit Pokémon Champions ."
@@ -573,9 +247,8 @@
         "category": "current",
         "image": "https://cdn.leekduck.com/assets/img/events/max-battles-kanto.jpg",
         "link": "https://leekduck.com/events/max-mondays-2026-12-14/",
-        "start": "2026-12-14T06:00:00.000",
-        "end": "2026-12-14T21:00:00.000",
-        "eventType": "max-mondays",
+        "start": "2026-12-14T06:00:00",
+        "end": "2026-12-14T21:00:00",
         "extraData": {
             "description": [
                 "Dynamax Eevee may appear in Max Battles from December 14, 2026 through December 20, 2026 .",
@@ -968,7 +641,7 @@
         "extraData": {
             "description": [
                 "Choose Your Path Timed Research gives you the freedom to explore Pokémon GO your way during non-event weeks!",
-                "During a Choose Your Path Timed Research week, you’ll be able to select one of three paths: Explore , Catch , or Battle . Your choice will shape the Timed Research tasks and bonuses throughout the week."
+                "Trainers may receive the weekly or daily version. Choose Explore , Catch , or Battle to determine your Timed Research tasks and bonus."
             ],
             "schedule": [
                 {
@@ -1011,23 +684,11 @@
                     "price": ""
                 },
                 {
-                    "title": "Shorter Explore (Hatch) Version",
-                    "price": ""
-                },
-                {
                     "title": "Choose Your Path Timed Research: Catch (Candy)",
                     "price": ""
                 },
                 {
-                    "title": "Shorter Catch (Candy) Version",
-                    "price": ""
-                },
-                {
                     "title": "Choose Your Path Timed Research: Battle (Team GO Rocket)",
-                    "price": ""
-                },
-                {
-                    "title": "Shorter Battle (Team GO Rocket) Version",
                     "price": ""
                 }
             ]
@@ -1455,6 +1116,39 @@
                 {
                     "title": "Field Research Task Rewards",
                     "price": ""
+                },
+                {
+                    "title": "A Holiday Gift Awaits",
+                    "price": ""
+                }
+            ]
+        }
+    },
+    {
+        "eventID": "holiday-gift-timed-research",
+        "title": "Holiday Gift Timed Research",
+        "type": "",
+        "category": "current",
+        "image": "https://cdn.leekduck.com/assets/img/events/winter-timed-research.jpg",
+        "link": "https://leekduck.com/events/holiday-gift-timed-research/",
+        "start": "2026-12-25T00:00:00.000",
+        "end": "2026-12-28T20:00:00.000",
+        "eventType": "timed-research",
+        "extraData": {
+            "description": [
+                "Log in to Pokémon GO on Friday, December 25, 2026 , to receive the Holiday Gift Timed Research announced in the in-game news.",
+                "Complete the research and claim your rewards by Monday, December 28, 2026, at 8:00 p.m. local time ."
+            ],
+            "schedule": [
+                {
+                    "label": "Login day begins",
+                    "date": "Friday, December 25, 2026",
+                    "time": "12:00 AM"
+                },
+                {
+                    "label": "Claim by",
+                    "date": "Monday, December 28, 2026",
+                    "time": "8:00 PM"
                 }
             ]
         }
@@ -1789,6 +1483,41 @@
                 {
                     "title": "Special Research",
                     "price": "US$1.99"
+                }
+            ]
+        }
+    },
+    {
+        "eventID": "earn-xp-every-day",
+        "title": "Earn XP Every Day",
+        "type": "",
+        "category": "current",
+        "image": "https://cdn.leekduck.com/assets/img/events/winter-timed-research.jpg",
+        "link": "https://leekduck.com/events/earn-xp-every-day/",
+        "start": "2026-12-15T10:00:00.000",
+        "end": "2027-01-03T10:00:00.000",
+        "eventType": "timed-research",
+        "extraData": {
+            "description": [
+                "Complete daily Timed Research in the Events tab to earn up to 27,000 XP per day . Pokémon GO announced a total of 540,000 XP across 20 days.",
+                "Complete each day’s tasks and claim the rewards before 10:00 a.m. local time the next day ."
+            ],
+            "schedule": [
+                {
+                    "label": "Starts",
+                    "date": "Tuesday, December 15, 2026",
+                    "time": "10:00 AM"
+                },
+                {
+                    "label": "Ends",
+                    "date": "Sunday, January 3, 2027",
+                    "time": "10:00 AM"
+                }
+            ],
+            "research": [
+                {
+                    "title": "Timed Research",
+                    "price": ""
                 }
             ]
         }
@@ -2352,14 +2081,15 @@
         "title": "Winter Marathon: Warming Up",
         "type": "",
         "category": "current",
-        "image": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
+        "image": "https://cdn.leekduck.com/assets/img/events/article-images/2027/2027-01-05-winter-marathon-warming-up-2027/winter-marathon-warming-up-2027.jpg",
         "link": "https://leekduck.com/events/winter-marathon-warming-up-2027/",
         "start": "2027-01-05T10:00:00.000",
         "end": "2027-01-11T20:00:00.000",
         "eventType": "event",
         "extraData": {
             "description": [
-                "Winter Marathon: Warming Up is scheduled for January 5–11, 2027. Times are provisional. Stay tuned for event details."
+                "Hatch event-themed 5 km Eggs, unlock bonuses through the Winter Marathon GO Pass, and complete free Timed Research to encounter Pikachu wearing a marathon visor.",
+                "Winter Marathon: Warming Up runs from Tuesday, January 5, at 10:00 a.m. to Monday, January 11, 2027, at 8:00 p.m. local time ."
             ],
             "schedule": [
                 {
@@ -2371,6 +2101,105 @@
                     "label": "Ends",
                     "date": "Monday, January 11, 2027",
                     "time": "8:00 PM"
+                }
+            ],
+            "bonuses": [
+                "Boosted Shiny odds for Machop and Scraggy",
+                "2× XP for spinning PokéStops with the free GO Pass",
+                "3× XP for spinning PokéStops with GO Pass Deluxe",
+                "½ Egg Hatch Distance for Eggs incubated during the event with the free GO Pass",
+                "¼ Egg Hatch Distance for Eggs incubated during the event with GO Pass Deluxe"
+            ],
+            "bonusItems": [
+                {
+                    "text": "Boosted Shiny odds for Machop and Scraggy",
+                    "icon": "none"
+                },
+                {
+                    "text": "2× XP for spinning PokéStops with the free GO Pass",
+                    "icon": "pokestop"
+                },
+                {
+                    "text": "3× XP for spinning PokéStops with GO Pass Deluxe",
+                    "icon": "pokestop"
+                },
+                {
+                    "text": "½ Egg Hatch Distance for Eggs incubated during the event with the free GO Pass",
+                    "icon": "eggdistance"
+                },
+                {
+                    "text": "¼ Egg Hatch Distance for Eggs incubated during the event with GO Pass Deluxe",
+                    "icon": "eggdistance"
+                }
+            ],
+            "spawns": [
+                {
+                    "name": "Mankey",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_056_00.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": false
+                },
+                {
+                    "name": "Machop",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_066_00.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": false
+                },
+                {
+                    "name": "Makuhita",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_296_00.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": false
+                },
+                {
+                    "name": "Scraggy",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_559_00.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": false
+                }
+            ],
+            "eggs": [
+                {
+                    "name": "Galarian Farfetch'd",
+                    "egg": "5km",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_083_31.png",
+                    "shiny_available": true
+                },
+                {
+                    "name": "Tyrogue",
+                    "egg": "5km",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_236_00.png",
+                    "shiny_available": true
+                },
+                {
+                    "name": "Riolu",
+                    "egg": "5km",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_447_00.png",
+                    "shiny_available": true
+                },
+                {
+                    "name": "Clobbopus",
+                    "egg": "5km",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm852.icon.png",
+                    "shiny_available": true
+                }
+            ],
+            "shinies": [
+                "Clobbopus",
+                "Grapploct"
+            ],
+            "research": [
+                {
+                    "title": "Field Research",
+                    "price": ""
+                },
+                {
+                    "title": "Free Timed Research",
+                    "price": ""
                 }
             ]
         }
@@ -2562,23 +2391,103 @@
     },
     {
         "eventID": "january-communityday2027",
-        "title": "January Community Day",
+        "title": "Charcadet Community Day",
         "type": "",
         "category": "current",
-        "image": "https://cdn.leekduck.com/assets/img/events/cd-default.jpg",
+        "image": "https://cdn.leekduck.com/assets/img/events/article-images/2027/2027-01-16-january-communityday2027/charcadet-community-day.jpg",
         "link": "https://leekduck.com/events/january-communityday2027/",
         "start": "2027-01-16T14:00:00.000",
         "end": "2027-01-16T17:00:00.000",
         "eventType": "community-day",
         "extraData": {
             "description": [
-                "The January Community Day event will take place on January 16, 2027 from 2 pm to 5 pm. Stay tuned for more details."
+                "Charcadet, the Fire Child Pokémon, is the featured Pokémon for January Community Day.",
+                "The event takes place on Saturday, January 16, 2027, from 2:00 p.m. to 5:00 p.m. local time ."
             ],
             "schedule": [
                 {
                     "label": "Event Time",
                     "date": "Saturday, January 16, 2027",
                     "time": "2:00 PM – 5:00 PM"
+                }
+            ],
+            "bonuses": [
+                "Increased Spawns",
+                "3x Catch Stardust",
+                "2x Catch Candy",
+                "2x Chance for Trainers level 31 and up to receive Candy XL from catching Pokémon",
+                "3-hour Incense",
+                "1-hour Lures*",
+                "One additional Special Trade for a maximum of two for the day*",
+                "50% less Stardust for trades*"
+            ],
+            "bonusItems": [
+                {
+                    "text": "Increased Spawns",
+                    "icon": "wildgrass"
+                },
+                {
+                    "text": "3x Catch Stardust",
+                    "icon": "stardust3x"
+                },
+                {
+                    "text": "2x Catch Candy",
+                    "icon": "candy"
+                },
+                {
+                    "text": "2x Chance for Trainers level 31 and up to receive Candy XL from catching Pokémon",
+                    "icon": "candyxl"
+                },
+                {
+                    "text": "3-hour Incense",
+                    "icon": "incense"
+                },
+                {
+                    "text": "1-hour Lures*",
+                    "icon": "lure"
+                },
+                {
+                    "text": "One additional Special Trade for a maximum of two for the day*",
+                    "icon": "trade"
+                },
+                {
+                    "text": "50% less Stardust for trades*",
+                    "icon": "stardust2x"
+                }
+            ],
+            "bonusNotes": [
+                "* The one-hour Lure Module bonus and both trade bonuses run until 9:00 p.m. local time ."
+            ],
+            "spawns": [
+                {
+                    "name": "Charcadet",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm935.icon.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": false
+                }
+            ],
+            "moves": [
+                {
+                    "pokemon": "Armarouge",
+                    "move": "Armor Cannon or a Ceruledge that knows the Charged Attack Bitter Blade",
+                    "kind": "Charged",
+                    "from": "Charcadet from 2:00 p.m. to 9:00 p.m. local time"
+                }
+            ],
+            "shinies": [
+                "Charcadet",
+                "Armarouge",
+                "Ceruledge"
+            ],
+            "research": [
+                {
+                    "title": "Field Research",
+                    "price": ""
+                },
+                {
+                    "title": "Special Research",
+                    "price": "US$1.99"
                 }
             ]
         }

@@ -1,92 +1,5 @@
 [
     {
-        "name": "Dedenne",
-        "tier": "1-Star Raids",
-        "canBeShiny": true,
-        "types": [
-            {
-                "name": "electric",
-                "image": "https://leekduck.com/assets/img/types/electric.png"
-            },
-            {
-                "name": "fairy",
-                "image": "https://leekduck.com/assets/img/types/fairy.png"
-            }
-        ],
-        "combatPower": {
-            "normal": {
-                "min": 991,
-                "max": 1051
-            },
-            "boosted": {
-                "min": 1239,
-                "max": 1315
-            }
-        },
-        "boostedWeather": [
-            {
-                "name": "rainy",
-                "image": "https://leekduck.com/assets/img/weather/rainy.png"
-            },
-            {
-                "name": "cloudy",
-                "image": "https://leekduck.com/assets/img/weather/cloudy.png"
-            }
-        ],
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/702.png",
-        "pokebattlerUrl": "https://www.pokebattler.com/raids/DEDENNE",
-        "pokebattlerSlug": "DEDENNE",
-        "startDate": "2026-12-22T10:00:00.000",
-        "endDate": "2026-12-28T20:00:00.000",
-        "guideUrl": null,
-        "estimator": 0.08,
-        "estimators": {
-            "000": 0.08,
-            "001": 0.07,
-            "010": 0.07,
-            "011": 0.06,
-            "100": 0.06,
-            "101": 0.06,
-            "110": 0.06,
-            "111": 0.06
-        },
-        "estimatedPlayers": 0.08,
-        "verdict": "SOLOABLE",
-        "trainersNeeded": 1,
-        "trainerBoxes": [
-            {
-                "trainers": "1",
-                "status": "EASY",
-                "ratio": 0.08
-            },
-            {
-                "trainers": "2",
-                "status": "EASY",
-                "ratio": 0.04
-            },
-            {
-                "trainers": "3",
-                "status": "EASY",
-                "ratio": 0.03
-            },
-            {
-                "trainers": "4",
-                "status": "EASY",
-                "ratio": 0.02
-            },
-            {
-                "trainers": "5",
-                "status": "EASY",
-                "ratio": 0.02
-            },
-            {
-                "trainers": "6+",
-                "status": "EASY",
-                "ratio": 0.01
-            }
-        ]
-    },
-    {
         "name": "Pikachu Copy 2019",
         "tier": "1-Star Raids",
         "canBeShiny": true,
@@ -905,13 +818,13 @@
         ]
     },
     {
-        "name": "Ho Oh",
+        "name": "Lugia",
         "tier": "5-Star Raids",
         "canBeShiny": true,
         "types": [
             {
-                "name": "fire",
-                "image": "https://leekduck.com/assets/img/types/fire.png"
+                "name": "psychic",
+                "image": "https://leekduck.com/assets/img/types/psychic.png"
             },
             {
                 "name": "flying",
@@ -920,74 +833,70 @@
         ],
         "combatPower": {
             "normal": {
-                "min": 2119,
-                "max": 2207
+                "min": 2028,
+                "max": 2115
             },
             "boosted": {
-                "min": 2649,
-                "max": 2759
+                "min": 2535,
+                "max": 2645
             }
         },
         "boostedWeather": [
-            {
-                "name": "sunny",
-                "image": "https://leekduck.com/assets/img/weather/sunny.png"
-            },
             {
                 "name": "windy",
                 "image": "https://leekduck.com/assets/img/weather/windy.png"
             }
         ],
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/250.png",
-        "pokebattlerUrl": "https://www.pokebattler.com/raids/HO_OH",
-        "pokebattlerSlug": "HO_OH",
-        "startDate": "2026-12-16T06:00:00.000",
-        "endDate": "2026-12-22T22:00:00.000",
+        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/249.png",
+        "pokebattlerUrl": "https://www.pokebattler.com/raids/LUGIA",
+        "pokebattlerSlug": "LUGIA",
+        "startDate": "2026-12-23T06:00:00.000",
+        "endDate": "2026-12-29T22:00:00.000",
         "guideUrl": null,
-        "estimator": 1.92,
+        "estimator": 3.14,
         "estimators": {
-            "000": 1.92,
-            "001": 1.92,
-            "010": 1.75,
-            "011": 1.75,
-            "100": 1.68,
-            "101": 1.68,
-            "110": 1.68,
-            "111": 1.68
+            "000": 3.14,
+            "001": 2.53,
+            "010": 2.94,
+            "011": 2.53,
+            "100": 2.41,
+            "101": 2.41,
+            "110": 2.41,
+            "111": 2.41
         },
-        "estimatedPlayers": 1.92,
-        "verdict": "EASY TRIO",
-        "trainersNeeded": 3,
+        "estimatedPlayers": 3.14,
+        "verdict": "HARD",
+        "trainersNeeded": 5,
         "trainerBoxes": [
             {
                 "trainers": "1",
                 "status": "EXTREME",
-                "ratio": 1.92
+                "ratio": 3.14
             },
             {
                 "trainers": "2",
-                "status": "TIGHT",
-                "ratio": 0.96
+                "status": "EXTREME",
+                "ratio": 1.57
             },
             {
                 "trainers": "3",
-                "status": "EASY",
-                "ratio": 0.64
+                "status": "HARD",
+                "ratio": 1.05
             },
             {
                 "trainers": "4",
-                "status": "EASY",
-                "ratio": 0.48
+                "status": "TIGHT",
+                "ratio": 0.79
             },
             {
                 "trainers": "5",
                 "status": "EASY",
-                "ratio": 0.38
+                "ratio": 0.63
             },
             {
                 "trainers": "6+",
                 "status": "EASY",
-                "ratio": 0.32
+                "ratio": 0.52
             }
         ]
     },
@@ -1071,89 +980,81 @@
         ]
     },
     {
-        "name": "Mega Skarmory",
+        "name": "Mega Glalie",
         "tier": "Mega Raids",
         "canBeShiny": true,
         "types": [
             {
-                "name": "steel",
-                "image": "https://leekduck.com/assets/img/types/steel.png"
-            },
-            {
-                "name": "flying",
-                "image": "https://leekduck.com/assets/img/types/flying.png"
+                "name": "ice",
+                "image": "https://leekduck.com/assets/img/types/ice.png"
             }
         ],
         "combatPower": {
             "normal": {
-                "min": 1139,
-                "max": 1204
+                "min": 1138,
+                "max": 1203
             },
             "boosted": {
-                "min": 1424,
-                "max": 1506
+                "min": 1423,
+                "max": 1504
             }
         },
         "boostedWeather": [
             {
                 "name": "snow",
                 "image": "https://leekduck.com/assets/img/weather/snow.png"
-            },
-            {
-                "name": "windy",
-                "image": "https://leekduck.com/assets/img/weather/windy.png"
             }
         ],
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/227.png",
-        "pokebattlerUrl": "https://www.pokebattler.com/raids/SKARMORY_MEGA",
-        "pokebattlerSlug": "SKARMORY_MEGA",
-        "startDate": "2026-12-16T06:00:00.000",
-        "endDate": "2026-12-22T22:00:00.000",
+        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10074.png",
+        "pokebattlerUrl": "https://www.pokebattler.com/raids/GLALIE_MEGA",
+        "pokebattlerSlug": "GLALIE_MEGA",
+        "startDate": "2026-12-23T06:00:00.000",
+        "endDate": "2026-12-29T22:00:00.000",
         "guideUrl": null,
-        "estimator": 1.69,
+        "estimator": 0.97,
         "estimators": {
-            "000": 1.69,
-            "001": 1.45,
-            "010": 1.52,
-            "011": 1.29,
-            "100": 1.0,
-            "101": 1.0,
-            "110": 1.0,
-            "111": 1.0
+            "000": 0.97,
+            "001": 0.74,
+            "010": 0.88,
+            "011": 0.74,
+            "100": 0.73,
+            "101": 0.65,
+            "110": 0.73,
+            "111": 0.65
         },
-        "estimatedPlayers": 1.69,
-        "verdict": "EASY TRIO",
-        "trainersNeeded": 3,
+        "estimatedPlayers": 0.97,
+        "verdict": "SOLOABLE",
+        "trainersNeeded": 2,
         "trainerBoxes": [
             {
                 "trainers": "1",
-                "status": "EXTREME",
-                "ratio": 1.69
+                "status": "TIGHT",
+                "ratio": 0.97
             },
             {
                 "trainers": "2",
-                "status": "TIGHT",
-                "ratio": 0.84
+                "status": "EASY",
+                "ratio": 0.48
             },
             {
                 "trainers": "3",
                 "status": "EASY",
-                "ratio": 0.56
+                "ratio": 0.32
             },
             {
                 "trainers": "4",
                 "status": "EASY",
-                "ratio": 0.42
+                "ratio": 0.24
             },
             {
                 "trainers": "5",
                 "status": "EASY",
-                "ratio": 0.34
+                "ratio": 0.19
             },
             {
                 "trainers": "6+",
                 "status": "EASY",
-                "ratio": 0.28
+                "ratio": 0.16
             }
         ]
     }
