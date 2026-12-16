@@ -5253,7 +5253,7 @@ function renderActiveRotations() {
                 card.setAttribute('data-scroll-target', `raid-${raidName.replace(/\s+/g, '-')}-${safeLower(tier).replace(/[^a-z0-9]/g, '')}`);
                 
                 // Try to get official artwork; only fall back to PoGo-style leekduck icon as last resort
-                let imgUrl = getPokemonImageUrl(raid.name, matchedPoke);
+                let imgUrl = getRaidCostumeImage(costumeInfo) || getPokemonImageUrl(raid.name, matchedPoke);
                 if (!imgUrl) {
                     // If we have a base form, use its official artwork
                     imgUrl = baseFormPoke ? baseFormPoke.img : (raid.image || '');
@@ -6780,9 +6780,22 @@ function getRaidCostumeInfo(name) {
         if (!rest.length && !special) return null;
         const label = rest.filter(t => !/^costume$/i.test(t))
             .map(t => t.charAt(0).toUpperCase() + t.slice(1).toLowerCase()).join(' ');
-        return { poke, baseName: [...lead, base].join(' '), label: label || 'Costume' };
+        return { poke, baseName: [...lead, base].join(' '), label: label || 'Costume', key: [...(special ? [special] : []), ...tokens.slice(i)].join('_').toUpperCase() };
     }
     return null;
+}
+
+// GO icon for a costume raid boss (pokedex assetForms: form "COPY_2019", "A" or costume "HOLIDAY_2023"...), or null
+function getRaidCostumeImage(info) {
+    if (!info || !info.key || !Array.isArray(rawPokedexData)) return null;
+    const entry = rawPokedexData.find(r => String(r.dexNr) === String(info.poke.id));
+    const assets = entry && Array.isArray(entry.assetForms) ? entry.assetForms : [];
+    const k = info.key.replace(/^CLONE\b/, 'COPY');
+    const norm = v => String(v || '').toUpperCase();
+    const asset = assets.find(a => a.image && (norm(a.costume) === k || norm(a.form) === k))
+        || assets.find(a => a.image && a.costume && (k.includes(norm(a.costume)) || norm(a.costume).includes(k)))
+        || assets.find(a => a.image && a.form && norm(a.form) !== 'NORMAL' && (k.includes(norm(a.form)) || norm(a.form).includes(k)));
+    return asset ? asset.image : null;
 }
 
 function renderRaidSchedule() {
@@ -6971,7 +6984,7 @@ function renderRaidSchedule() {
                 card.className = `rotation-card-item ${themeClass} ${highlightClass} spawn-animation`;
                 card.setAttribute('data-scroll-target', `raid-schedule-${safeLower(raid.name).replace(/\s+/g, '-')}`);
 
-                let imgUrl = getPokemonImageUrl(raid.name, matchedPoke);
+                let imgUrl = getRaidCostumeImage(costumeInfo) || getPokemonImageUrl(raid.name, matchedPoke);
                 if (!imgUrl) {
                     imgUrl = raid.image || (matchedPoke ? matchedPoke.img : '') || `${POKE_SPRITE_BASE_URL}/1.png`;
                 }
