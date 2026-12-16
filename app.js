@@ -6772,8 +6772,10 @@ function getRaidCostumeInfo(name) {
     while (tokens.length && /^(super|mega|primal|shadow|alolan|galarian|hisuian|paldean)$/i.test(tokens[0])) lead.push(tokens.shift());
     for (let i = special ? tokens.length : tokens.length - 1; i >= 1; i--) {
         const base = tokens.slice(0, i).join(' ');
-        const poke = findPokemonByName([...lead, base].join(' ')) || findPokemonByName(base);
-        if (!poke) continue;
+        // Exact dex name only: the fuzzy findPokemonByName also accepts "Blastoise Copy"
+        const exact = pokemonDatabase.find(p => p.name && safeLower(p.name) === safeLower(base));
+        if (!exact) continue;
+        const poke = findPokemonByName([...lead, base].join(' ')) || exact;
         const rest = tokens.slice(i).filter(t => !RAID_KNOWN_FORM_WORDS.has(t.toLowerCase()));
         if (!rest.length && !special) return null;
         const label = rest.filter(t => !/^costume$/i.test(t))
