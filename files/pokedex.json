@@ -239768,13 +239768,13 @@
                         "id": "BISHARP_KINGAMBIT_EVOLUTION_QUEST",
                         "type": "QUEST_COMPLETE_BATTLE",
                         "names": {
-                            "English": "Defeat 1 Dark- or Steel-type Raid Bosses",
-                            "German": "Besiege 1 Raid-Bosse vom Typ Unlicht oder Stahl.",
-                            "French": "Remporte un combat contre 1 Boss de Raids de type Ténèbres ou Acier",
-                            "Italian": "Sconfiggi 1 boss dei raid di tipo Buio o Acciaio",
-                            "Japanese": "あくタイプかはがねタイプのボスポケモン1匹に勝つ",
-                            "Korean": "악타입 또는 강철타입의 보스 포켓몬 1마리에게 이긴다",
-                            "Spanish": "Derrota a 1 jefes de incursión de tipo Siniestro o Acero"
+                            "English": "Defeat 15 Dark- or Steel-type Raid Bosses",
+                            "German": "Besiege 15 Raid-Bosse vom Typ Unlicht oder Stahl.",
+                            "French": "Remporte un combat contre 15 Boss de Raids de type Ténèbres ou Acier",
+                            "Italian": "Sconfiggi 15 boss dei raid di tipo Buio o Acciaio",
+                            "Japanese": "あくタイプかはがねタイプのボスポケモン15匹に勝つ",
+                            "Korean": "악타입 또는 강철타입의 보스 포켓몬 15마리에게 이긴다",
+                            "Spanish": "Derrota a 15 jefes de incursión de tipo Siniestro o Acero"
                         }
                     }
                 ]
