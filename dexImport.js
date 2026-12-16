@@ -1,7 +1,7 @@
 // "Import from recording": reads a screen recording of the in-game Pokédex in the browser (the video
 // never leaves the device), shows per generation what was read next to the game's own counter and the
 // user's dex, and on confirmation marks the new ones caught. The reading is dexScanCore.js.
-import { createScan, FPS, GENS } from './dexScanCore.js';
+import { createScan, fpsFor, GENS } from './dexScanCore.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -100,6 +100,7 @@ export function initDexImport(button, opts) {
 			});
 			const W = video.videoWidth, H = video.videoHeight, duration = video.duration;
 			if (!W || !H || !isFinite(duration)) throw new Error("Couldn't read the video's size or length.");
+			const FPS = fpsFor(duration);
 			const total = Math.max(1, Math.floor(duration * FPS));
 
 			showProgress('Starting the text readers (the first time this downloads ~10 MB)…');

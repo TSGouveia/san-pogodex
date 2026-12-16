@@ -9,8 +9,9 @@
 // layout is measured in the video, the rest is the game's own proportions in cell widths ("cw", the
 // distance between two columns), the same on every phone the game scales its UI to.
 
-export const FPS = 12;			// frames read per second of video: each row must be read in several frames even
-					// on a fast scroll (6 fps lost rows above ~10 rows/s; 12 fps holds to ~20)
+// Frames read per second of video, from its length: each row must be read in several frames, and a
+// short recording of the same dex was scrolled faster (6 fps lost rows above ~10 rows/s, 12 holds ~20).
+export const fpsFor = duration => (duration < 30 ? 12 : 6);
 export const OCR_WIDTH = 720;		// frames are shrunk to this width for reading the numbers
 const UI = {
 	rowPitch: 1.343,	// row height (used until the video shows two numbers a row apart)
