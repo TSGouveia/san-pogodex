@@ -67,11 +67,31 @@ export function initDexImport(button, opts) {
 		body().innerHTML = `
 			<h2><i class="fa-solid fa-circle-question"></i> Which Pokédex is this recording?</h2>
 			<p class="di-note"><b>${esc(file.name)}</b></p>
+			<div class="di-preview hidden"><canvas></canvas></div>
 			<p class="di-ask">Pick the filter that was on in the game's Pokédex when you recorded. The Pokémon read from the video will be marked in <b>that</b> dex here.</p>
 			<div class="di-types">${TYPES.map(([v, l]) => `<button class="di-type-btn ${v === dexType ? 'current' : ''}" data-t="${v}">${esc(l)}${v === dexType ? '<small>dex open now</small>' : ''}</button>`).join('')}</div>
 			<div class="di-actions"><button class="bulk-btn reset-all di-back">Choose another video</button></div>`;
 		body().querySelectorAll('.di-type-btn').forEach(b => b.onclick = () => { dexType = b.dataset.t; scanFile(file); });
 		body().querySelector('.di-back').onclick = () => showStart();
+		showPreview(file, body().querySelector('.di-preview'));
+	}
+
+	// the recording's first frame, to help tell which dex filter was on
+	function showPreview(file, box) {
+		const url = URL.createObjectURL(file);
+		const video = document.createElement('video');
+		video.muted = true; video.playsInline = true; video.preload = 'auto';
+		const done = () => { URL.revokeObjectURL(url); video.removeAttribute('src'); video.load(); };
+		video.onloadeddata = () => { video.currentTime = Math.min(0.1, video.duration || 0); };
+		video.onseeked = () => {
+			const c = box.querySelector('canvas');
+			c.width = video.videoWidth; c.height = video.videoHeight;
+			c.getContext('2d').drawImage(video, 0, 0);
+			if (box.isConnected) box.classList.remove('hidden');
+			done();
+		};
+		video.onerror = done;
+		video.src = url;
 	}
 
 	function showProgress(title, done, total) {
