@@ -6766,17 +6766,20 @@ function getRaidCostumeInfo(name) {
     // Only an exact dex name counts as normal (findPokemonByName is fuzzy and also matches "Blastoise Copy 2019")
     if (pokemonDatabase.some(p => p.name && safeLower(p.name) === safeLower(name))) return null;
     const tokens = name.replace(/[()_]/g, ' ').split(/\s+/).filter(Boolean);
+    let special = null; // Armored / Clone prefixes become the badge instead of part of the name
+    while (tokens.length && /^(armored|clone|copy)$/i.test(tokens[0])) special = tokens.shift();
     const lead = [];
     while (tokens.length && /^(super|mega|primal|shadow|alolan|galarian|hisuian|paldean)$/i.test(tokens[0])) lead.push(tokens.shift());
-    for (let i = tokens.length - 1; i >= 1; i--) {
+    for (let i = special ? tokens.length : tokens.length - 1; i >= 1; i--) {
         const base = tokens.slice(0, i).join(' ');
         const poke = findPokemonByName([...lead, base].join(' ')) || findPokemonByName(base);
         if (!poke) continue;
         const rest = tokens.slice(i).filter(t => !RAID_KNOWN_FORM_WORDS.has(t.toLowerCase()));
-        if (!rest.length) return null;
+        if (/^armored$/i.test(special || '')) return { poke, baseName: [...lead, base].join(' '), label: 'Armored', isForm: true };
+        if (!rest.length && !special) return null;
         // GO's short form codes (e.g. MEWTWO_A = Armored Mewtwo) are forms, not costumes
         if (/^mewtwo$/i.test(base) && rest.length === 1 && /^a$/i.test(rest[0])) {
-            return { poke, baseName: [...lead, 'Armored', base].join(' '), label: 'Armored', isForm: true };
+            return { poke, baseName: [...lead, base].join(' '), label: 'Armored', isForm: true };
         }
         const label = rest.filter(t => !/^costume$/i.test(t))
             .map(t => t.charAt(0).toUpperCase() + t.slice(1).toLowerCase()).join(' ');
