@@ -5377,3 +5377,29 @@ img[src*="sprites/pokemon"] {
     color: #f9a8d4; background: rgba(236, 72, 153, 0.14); border: 1px solid rgba(236, 72, 153, 0.4);
     padding: 2px 8px; border-radius: 10px; margin: 2px 0 4px; width: fit-content;
 }
+
+/* Shadow / purified dex: a purple smoke behind the sprite and a flame mark, or a cyan glow and a sparkle */
+[data-dex="shadow"] .pokemon-card:not(.missing) .card-img-wrapper::before,
+[data-dex="purified"] .pokemon-card:not(.missing) .card-img-wrapper::before {
+    content: ''; position: absolute; inset: 6% 4% 0; z-index: -1; border-radius: 50%; filter: blur(7px); pointer-events: none;
+}
+[data-dex="shadow"] .pokemon-card:not(.missing) .card-img-wrapper::before {
+    background: radial-gradient(ellipse at 50% 70%, rgba(124, 58, 237, .75), rgba(91, 33, 182, .35) 55%, transparent 72%);
+    animation: shadow-smoke 3.5s ease-in-out infinite alternate;
+}
+[data-dex="purified"] .pokemon-card:not(.missing) .card-img-wrapper::before {
+    background: radial-gradient(circle at 50% 55%, rgba(103, 232, 249, .55), rgba(45, 212, 191, .22) 55%, transparent 72%);
+}
+[data-dex="shadow"] .pokemon-card:not(.missing) .card-img-wrapper::after,
+[data-dex="purified"] .pokemon-card:not(.missing) .card-img-wrapper::after {
+    content: ''; position: absolute; left: -6px; bottom: 0; width: 26px; height: 26px; z-index: 2; pointer-events: none;
+    background: center / contain no-repeat;
+}
+[data-dex="shadow"] .pokemon-card:not(.missing) .card-img-wrapper::after {
+    background-image: url("/marks/shadow.svg");
+}
+[data-dex="purified"] .pokemon-card:not(.missing) .card-img-wrapper::after {
+    background-image: url("/marks/purified.svg");
+}
+@keyframes shadow-smoke { from { transform: scale(.94) translateY(2px); opacity: .85; } to { transform: scale(1.06) translateY(-2px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { [data-dex="shadow"] .card-img-wrapper::before { animation: none !important; } }

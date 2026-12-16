@@ -913,6 +913,8 @@ function resetAllGridFilters() {
     renderPokedex(true);
     renderMissingSummary();
     renderCandiesPane();
+    renderActiveRotations();
+    renderMegaEnergyPane();
     renderToDoPane();
     updateDashboardStats();
     updateRegionStatsBadge();
@@ -3278,6 +3280,7 @@ function getFilteredAndSortedPokemon() {
 
 // Render Pokedex Grid Cards
 function renderPokedex(forceClear = false) {
+    if (pokedexGrid) pokedexGrid.dataset.dex = currentDexType;	// shadow / purified mark behind the sprites (styles.css)
     const list = getFilteredAndSortedPokemon();
 
     if (forceClear) {

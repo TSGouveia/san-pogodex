@@ -31,6 +31,7 @@ const SILHOUETTE_MIN = 3;	// % of darker pixels that makes a shape (silhouette o
 const SPRITE_MIN = 0.3;		// % of non-background pixels above the number that means "has a sprite"
 const WHITE_MAX = 25;		// % of pure white in a sprite box above which it is the header card, not a cell
 const CARD_CONC = 90;		// darker pixels this flat: a silhouette or the header card over the box, never a sprite
+const BIG_SHAPE = 30, FULL_BOX = 70, SHAPE_CONC = 75;	// darker pixels over this % of the box (under FULL_BOX: a big sprite fills it) and this flat: a silhouette
 const SPRITE_SURE = 2.5;	// ... and that means it even where the number's place says otherwise or is unknown
 
 // in-game Pokédex regions: the first number of each grid
@@ -65,14 +66,14 @@ function silhouette(d, W, x0, x1, y0, y1) {
 			lum.push(0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]);
 		}
 	}
-	if (!lum.length) return { pct: 0, conc: 0 };
+	if (!lum.length) return { pct: 0, conc: 0, drop: 0 };
 	// the background is the box's lighter tones (a big silhouette, e.g. Venusaur, can fill more than
 	// half the box, so the median would be the silhouette itself)
 	const bgTone = [...lum].sort((a, b) => a - b)[Math.floor(lum.length * 0.9)];
 	const dark = lum.filter(v => v < bgTone - 18).sort((a, b) => a - b);
 	const mid = dark.length ? dark[dark.length >> 1] : 0;
 	const conc = dark.length ? (100 * dark.filter(v => Math.abs(v - mid) <= 6).length) / dark.length : 0;
-	return { pct: (100 * dark.length) / lum.length, conc };
+	return { pct: (100 * dark.length) / lum.length, conc, drop: bgTone - mid };
 }
 
 const isCyan = (r, g, b) => g - r >= 20 && b >= g - 12 && 0.3 * r + 0.59 * g + 0.11 * b >= 120;
@@ -338,12 +339,13 @@ export function createScan({ debug = [], log = () => {}, gaps = false } = {}) {
 			// neither a sprite nor a shape may be a sprite that hasn't loaded yet: no vote
 			// the number in the middle of its cell: nothing above it, whatever small thing floats over the
 			// box (the scroll bar's dot, the item pop-ups); place unknown: only a clear sprite counts
-			c.status = c.top == null && c.sil.pct >= 20 && c.sil.conc >= CARD_CONC ? null	// the header card over the box (no cell edge found, one flat tone)
+			c.status = c.sil.pct >= BIG_SHAPE && c.sil.pct < FULL_BOX && c.sil.conc >= SHAPE_CONC ? 'seen'	// a big shape of one tone in the cells' own hue: the filtered dexes' pale silhouette
+				: c.top == null && c.sil.pct >= 20 && c.sil.conc >= CARD_CONC ? null	// the header card over the box (no cell edge found, one flat tone)
 				: byPlace === false ? (c.top == null && c.pct >= SPRITE_SURE ? 'caught' : 'missing')
 				: c.pct >= (byPlace ? SPRITE_MIN : SPRITE_SURE) ? 'caught'
 				: c.sil.pct >= SILHOUETTE_MIN ? (c.sil.conc >= FLAT_CONC ? 'seen' : byPlace ? 'caught' : null)
 				: null;
-			if (debug.includes(c.n)) log(`[debug] #${c.n} y0=${c.y0.toFixed(0)} cw=${cw.toFixed(0)} sprite=${c.pct.toFixed(1)}% sil=${c.sil.pct.toFixed(1)}% conc=${c.sil.conc.toFixed(0)}% top=${c.top?.toFixed(2)} place=${byPlace} -> ${c.status}`);
+			if (debug.includes(c.n)) log(`[debug] #${c.n} y0=${c.y0.toFixed(0)} cw=${cw.toFixed(0)} sprite=${c.pct.toFixed(1)}% sil=${c.sil.pct.toFixed(1)}% conc=${c.sil.conc.toFixed(0)}% drop=${c.sil.drop.toFixed(0)} top=${c.top?.toFixed(2)} place=${byPlace} -> ${c.status}`);
 		}
 		return { cells: out, header };
 	}
