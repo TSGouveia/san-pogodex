@@ -5253,7 +5253,8 @@ function renderActiveRotations() {
                 card.setAttribute('data-scroll-target', `raid-${raidName.replace(/\s+/g, '-')}-${safeLower(tier).replace(/[^a-z0-9]/g, '')}`);
                 
                 // Try to get official artwork; only fall back to PoGo-style leekduck icon as last resort
-                let imgUrl = getRaidCostumeImage(costumeInfo) || getPokemonImageUrl(raid.name, matchedPoke);
+                const costumeImg = getRaidCostumeImage(costumeInfo);
+                let imgUrl = costumeImg || getPokemonImageUrl(raid.name, matchedPoke);
                 if (!imgUrl) {
                     // If we have a base form, use its official artwork
                     imgUrl = baseFormPoke ? baseFormPoke.img : (raid.image || '');
@@ -5379,6 +5380,7 @@ function renderActiveRotations() {
                     </div>
                 `;
 
+                if (costumeImg) trimSpriteInto(card.querySelector('.rotation-card-img'), costumeImg);
                 const clickTarget = targetPoke;
                 if (clickTarget) {
                     card.style.cursor = 'pointer';
@@ -6798,6 +6800,39 @@ function getRaidCostumeImage(info) {
     return asset ? asset.image : null;
 }
 
+// GO icons have lots of transparent padding: crop to the visible pixels so they match the official artwork size
+const trimmedSpriteCache = new Map();
+function trimSpriteInto(imgEl, url) {
+    if (!imgEl || !url) return;
+    const apply = data => { if (data && imgEl.isConnected !== false) imgEl.src = data; };
+    if (trimmedSpriteCache.has(url)) { Promise.resolve(trimmedSpriteCache.get(url)).then(apply); return; }
+    const job = new Promise(resolve => {
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        im.onload = () => {
+            try {
+                const w = im.naturalWidth, h = im.naturalHeight;
+                const c = document.createElement('canvas'); c.width = w; c.height = h;
+                const ctx = c.getContext('2d'); ctx.drawImage(im, 0, 0);
+                const px = ctx.getImageData(0, 0, w, h).data;
+                let x0 = w, y0 = h, x1 = -1, y1 = -1;
+                for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+                    if (px[(y * w + x) * 4 + 3] > 10) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+                }
+                if (x1 < 0) return resolve(null);
+                const pad = 2, cw = x1 - x0 + 1 + pad * 2, ch = y1 - y0 + 1 + pad * 2;
+                const out = document.createElement('canvas'); out.width = cw; out.height = ch;
+                out.getContext('2d').drawImage(c, x0, y0, x1 - x0 + 1, y1 - y0 + 1, pad, pad, x1 - x0 + 1, y1 - y0 + 1);
+                resolve(out.toDataURL('image/png'));
+            } catch (e) { resolve(null); } // CORS-tainted canvas: keep the original
+        };
+        im.onerror = () => resolve(null);
+        im.src = url;
+    });
+    trimmedSpriteCache.set(url, job);
+    job.then(apply);
+}
+
 function renderRaidSchedule() {
     const container = document.getElementById('raid-schedule-container');
     if (!container) return;
@@ -6984,7 +7019,8 @@ function renderRaidSchedule() {
                 card.className = `rotation-card-item ${themeClass} ${highlightClass} spawn-animation`;
                 card.setAttribute('data-scroll-target', `raid-schedule-${safeLower(raid.name).replace(/\s+/g, '-')}`);
 
-                let imgUrl = getRaidCostumeImage(costumeInfo) || getPokemonImageUrl(raid.name, matchedPoke);
+                const costumeImg = getRaidCostumeImage(costumeInfo);
+                let imgUrl = costumeImg || getPokemonImageUrl(raid.name, matchedPoke);
                 if (!imgUrl) {
                     imgUrl = raid.image || (matchedPoke ? matchedPoke.img : '') || `${POKE_SPRITE_BASE_URL}/1.png`;
                 }
@@ -7087,6 +7123,7 @@ function renderRaidSchedule() {
                     </div>
                 `;
 
+                if (costumeImg) trimSpriteInto(card.querySelector('.rotation-card-img'), costumeImg);
                 const clickTarget = targetPoke;
                 if (clickTarget) {
                     card.style.cursor = 'pointer';
