@@ -184306,8 +184306,55 @@
         },
         "regionForms": [],
         "evolutions": [],
-        "hasMegaEvolution": false,
-        "megaEvolutions": [],
+        "hasMegaEvolution": true,
+        "megaEvolutions": {
+            "FROSLASS_MEGA": {
+                "id": "FROSLASS_MEGA",
+                "names": {
+                    "English": "Mega Froslass",
+                    "German": "Mega-Frosdedje",
+                    "French": "Méga-Momartik",
+                    "Italian": "MegaFroslass",
+                    "Japanese": "メガユキメノコ",
+                    "Korean": "메가눈여아",
+                    "Spanish": "Mega-Froslass"
+                },
+                "stats": {
+                    "stamina": 172,
+                    "attack": 289,
+                    "defense": 194
+                },
+                "primaryType": {
+                    "type": "POKEMON_TYPE_ICE",
+                    "names": {
+                        "English": "Ice",
+                        "German": "Eis",
+                        "French": "Glace",
+                        "Italian": "Ghiaccio",
+                        "Japanese": "こおり",
+                        "Korean": "얼음",
+                        "Spanish": "Hielo"
+                    }
+                },
+                "secondaryType": {
+                    "type": "POKEMON_TYPE_GHOST",
+                    "names": {
+                        "English": "Ghost",
+                        "German": "Geist",
+                        "French": "Spectre",
+                        "Italian": "Spettro",
+                        "Japanese": "ゴースト",
+                        "Korean": "고스트",
+                        "Spanish": "Fantasma"
+                    }
+                },
+                "energyCost": 300,
+                "assets": {
+                    "image": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm478.icon.png",
+                    "shinyImage": "https://raw.githubusercontent.com/pokemon-go-api/assets/main/Pokemon/pm478.s.icon.png"
+                }
+            }
+        },
         "hasGigantamaxEvolution": false,
         "assetForms": [
             {
