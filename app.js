@@ -5370,7 +5370,7 @@ function renderActiveRotations() {
                     <img class="rotation-card-img" src="${imgUrl}" alt="${raid.name}" onerror="if(this.src !== '${raid.image || ''}' && '${raid.image || ''}') { this.src='${raid.image || ''}'; } else if(${targetPoke ? `'${POKE_SPRITE_BACKUP_URL}/${targetPoke.id}.png'` : 'null'}) { this.src='${POKE_SPRITE_BACKUP_URL}/${targetPoke ? targetPoke.id : ''}.png'; } this.onerror=null;">
                     <div class="rotation-card-details-wrapper">
                         <span class="rotation-card-name">${costumeInfo ? costumeInfo.baseName : raid.name}</span>
-                        ${costumeInfo ? `<span class="raid-costume-badge" title="${raid.name}"><i class="fa-solid fa-hat-wizard"></i> ${costumeInfo.isForm ? costumeInfo.label : 'Costume'}</span>` : ''}
+                        ${costumeInfo ? `<span class="raid-costume-badge" title="${raid.name}"><i class="fa-solid fa-hat-wizard"></i> Costume</span>` : ''}
                         ${raidDatesHtml(raid)}
                         ${cpMeta}
                         ${weatherHtml}
@@ -6766,7 +6766,7 @@ function getRaidCostumeInfo(name) {
     // Only an exact dex name counts as normal (findPokemonByName is fuzzy and also matches "Blastoise Copy 2019")
     if (pokemonDatabase.some(p => p.name && safeLower(p.name) === safeLower(name))) return null;
     const tokens = name.replace(/[()_]/g, ' ').split(/\s+/).filter(Boolean);
-    let special = null; // Armored / Clone prefixes become the badge instead of part of the name
+    let special = null; // Armored / Clone / Copy prefixes are dropped from the name (the card gets the Costume badge)
     while (tokens.length && /^(armored|clone|copy)$/i.test(tokens[0])) special = tokens.shift();
     const lead = [];
     while (tokens.length && /^(super|mega|primal|shadow|alolan|galarian|hisuian|paldean)$/i.test(tokens[0])) lead.push(tokens.shift());
@@ -6775,12 +6775,7 @@ function getRaidCostumeInfo(name) {
         const poke = findPokemonByName([...lead, base].join(' ')) || findPokemonByName(base);
         if (!poke) continue;
         const rest = tokens.slice(i).filter(t => !RAID_KNOWN_FORM_WORDS.has(t.toLowerCase()));
-        if (/^armored$/i.test(special || '')) return { poke, baseName: [...lead, base].join(' '), label: 'Armored', isForm: true };
         if (!rest.length && !special) return null;
-        // GO's short form codes (e.g. MEWTWO_A = Armored Mewtwo) are forms, not costumes
-        if (/^mewtwo$/i.test(base) && rest.length === 1 && /^a$/i.test(rest[0])) {
-            return { poke, baseName: [...lead, base].join(' '), label: 'Armored', isForm: true };
-        }
         const label = rest.filter(t => !/^costume$/i.test(t))
             .map(t => t.charAt(0).toUpperCase() + t.slice(1).toLowerCase()).join(' ');
         return { poke, baseName: [...lead, base].join(' '), label: label || 'Costume' };
@@ -7069,7 +7064,7 @@ function renderRaidSchedule() {
                     <img class="rotation-card-img" src="${imgUrl}" alt="${raid.name}" onerror="if(this.src !== '${raid.image || ''}' && '${raid.image || ''}') { this.src='${raid.image || ''}'; } else if(${targetPoke ? `'${POKE_SPRITE_BACKUP_URL}/${targetPoke.id}.png'` : 'null'}) { this.src='${POKE_SPRITE_BACKUP_URL}/${targetPoke ? targetPoke.id : ''}.png'; } this.onerror=null;">
                     <div class="rotation-card-details-wrapper">
                         <span class="rotation-card-name">${costumeInfo ? costumeInfo.baseName : raid.name}</span>
-                        ${costumeInfo ? `<span class="raid-costume-badge" title="${raid.name}"><i class="fa-solid fa-hat-wizard"></i> ${costumeInfo.isForm ? costumeInfo.label : 'Costume'}</span>` : ''}
+                        ${costumeInfo ? `<span class="raid-costume-badge" title="${raid.name}"><i class="fa-solid fa-hat-wizard"></i> Costume</span>` : ''}
                         ${raidDatesHtml(raid)}
                         ${cpMeta}
                         ${weatherHtml}
