@@ -10050,7 +10050,7 @@ function renderFriendProfileCard(friend, friendData, userProfileData) {
     const friendCode = userProfileData.friendCode || friendData.friendCode || '';
     const cleanCode = (friendCode || '').replace(/\D/g, '');
 
-    const rawTeam = (userProfileData.pogoTeam || userProfileData.team || friendData.pogoTeam || friendData.team || 'instinct').toLowerCase();
+    const rawTeam = (userProfileData.pogoTeam || userProfileData.team || friendData.pogoTeam || friendData.team || 'none').toLowerCase();
 
     const teamThemeMap = {
         instinct: {
@@ -10077,7 +10077,7 @@ function renderFriendProfileCard(friend, friendData, userProfileData) {
     };
 
     const teamInfo = teamThemeMap[rawTeam] || {
-        name: 'Trainer',
+        name: 'No team',
         icon: 'fa-user',
         color: '#94a3b8',
         bg: 'var(--bg-tertiary)',
@@ -12393,7 +12393,7 @@ function renderStatsPane() {
 
     // Team Selection & Dynamic Profile Card Coloring
     const teamBtns = document.querySelectorAll('#team-selector-btns .team-btn');
-    const savedTeam = localStorage.getItem('trainer_pogo_team') || 'instinct';
+    const savedTeam = localStorage.getItem('trainer_pogo_team') || 'none';	// no team until one is picked
     
     const teamThemeStyles = {
         instinct: {
