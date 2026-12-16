@@ -9864,23 +9864,8 @@ async function compareFriendsCollections(friend) {
         statsContainer.innerHTML = '<p style="color: #64748b; font-size: 0.9rem;">Loading comparison stats...</p>';
     }
     
-    // Auto switch to Overview (Categories & Regions) tab
-    const overviewTabBtn = document.querySelector('.comp-tab-btn[data-tab="friend-overview-tab"]');
-    if (overviewTabBtn) {
-        const compTabBtns = document.querySelectorAll('.comp-tab-btn');
-        compTabBtns.forEach(b => b.classList.remove('active'));
-        overviewTabBtn.classList.add('active');
-        
-        const panes = document.querySelectorAll('.comp-pane');
-        panes.forEach(pane => {
-            if (pane.id === 'friend-overview-tab-pane') {
-                pane.classList.remove('hidden');
-            } else {
-                pane.classList.add('hidden');
-            }
-        });
-    }
-    
+    // the tab open stays open when switching friends (Categories the first time, as in the HTML)
+
     try {
         const docRef = doc(db, "users_data", friend.uid);
         const docSnap = await getDoc(docRef);
