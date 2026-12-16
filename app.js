@@ -2196,11 +2196,8 @@ function getBaseListForDexType(dexType = currentDexType) {
             }
         });
         result = expandedResult;
-    } else if (dexType === 'shadow') {
-        result = result.filter(p => p.shadow || (p.obtaining && p.obtaining.some(o => o.method.toLowerCase().includes('shadow'))));
-    } else if (dexType === 'purified') {
-        result = result.filter(p => p.purified || p.shadow || (p.obtaining && p.obtaining.some(o => o.method.toLowerCase().includes('purified') || o.method.toLowerCase().includes('shadow'))));
     }
+    // shadow / purified: every Pokémon, as in the lucky, XXL… dexes
 
     return result;
 }
@@ -3295,8 +3292,8 @@ function renderPokedex(forceClear = false) {
         const emptyTitle = emptyState.querySelector('h3');
         const emptyDesc = emptyState.querySelector('p');
         if (emptyTitle && emptyDesc) {
-            if (['gmax', 'mega', 'shadow', 'purified'].includes(currentDexType)) {
-                const catNames = { gmax: 'Gigantamax', mega: 'Mega / Primal', shadow: 'Shadow', purified: 'Purified' };
+            if (['gmax', 'mega'].includes(currentDexType)) {
+                const catNames = { gmax: 'Gigantamax', mega: 'Mega / Primal' };
                 emptyTitle.textContent = `No ${catNames[currentDexType]} Pokémon available yet`;
                 emptyDesc.textContent = `Pokémon GO hasn't released any ${catNames[currentDexType]} form matching your filters. Check back soon for future events!`;
             } else {
