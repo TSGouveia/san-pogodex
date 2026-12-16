@@ -9,7 +9,8 @@
 // layout is measured in the video, the rest is the game's own proportions in cell widths ("cw", the
 // distance between two columns), the same on every phone the game scales its UI to.
 
-export const FPS = 6;			// frames read per second of video (a fast scroll must not skip a row)
+export const FPS = 12;			// frames read per second of video: each row must be read in several frames even
+					// on a fast scroll (6 fps lost rows above ~10 rows/s; 12 fps holds to ~20)
 export const OCR_WIDTH = 720;		// frames are shrunk to this width for reading the numbers
 const UI = {
 	rowPitch: 1.343,	// row height (used until the video shows two numbers a row apart)
@@ -21,11 +22,15 @@ const UI = {
 	tabBar: 1.75,		// the tab bar and buttons cover the screen's bottom this high
 	place: 0.14,		// how close a number must sit to where a caught / never-seen one would
 	cellMargin: 0.40,	// a line this far left of the number, inside its cell, to find the cell's top
-	middleTop: 0.80,	// cell top nearer than this above the number: the number is in the middle
+	middleTop: 0.80,
+	minTop: 0.50,		// cell top found nearer than this: it was a sprite's edge	// cell top nearer than this above the number: the number is in the middle
 };
 const FLAT_CONC = 60;		// % of the darker pixels in one tone above which they are a flat silhouette
 const SILHOUETTE_MIN = 3;	// % of darker pixels that makes a shape (silhouette or pale blue sprite)
 const SPRITE_MIN = 0.3;		// % of non-background pixels above the number that means "has a sprite"
+const WHITE_MAX = 25;		// % of pure white in a sprite box above which it is the header card, not a cell
+const CARD_CONC = 90;		// darker pixels this flat: a silhouette or the header card over the box, never a sprite
+const SPRITE_SURE = 2.5;	// ... and that means it even where the number's place says otherwise or is unknown
 
 // in-game Pokédex regions: the first number of each grid
 export const REGION_START = [1, 152, 252, 387, 494, 650, 722, 808, 810, 899, 906];
@@ -97,6 +102,16 @@ function spritePct(d, W, x0, x1, y0, y1, bg) {
 			}
 			if (!back) n++;
 		}
+	}
+	return tot ? (100 * n) / tot : 0;
+}
+
+/** % of pure white pixels in the box (the header card; sprites have little of it). */
+function whitePct(d, W, x0, x1, y0, y1) {
+	let n = 0, tot = 0;
+	for (let y = Math.max(0, y0); y < y1; y += 3) for (let x = Math.max(0, x0); x < Math.min(W, x1); x += 3) {
+		const i = (y * W + x) * 4; tot++;
+		if (Math.min(d[i], d[i + 1], d[i + 2]) > 240) n++;
 	}
 	return tot ? (100 * n) / tot : 0;
 }
@@ -279,15 +294,19 @@ export function createScan({ debug = [], log = () => {}, gaps = false } = {}) {
 			const bx1 = Math.round(Math.min(r.x + UI.boxHalf * cw, x0 + 3 * cw + UI.scrollEdge * cw));
 			const by0 = Math.round(r.y0 - UI.boxTop * cw), by1 = Math.round(r.y0 - UI.boxBottom * cw);
 			if (by0 < top || r.y0 > bottom) continue;
+			// the box under the region header's white card ("Recently registered"): no sprite of its own
+			if (whitePct(d, W, bx0, bx1, by0, by1) > WHITE_MAX) continue;
 			out.push({ n: r.n, y0: r.y0, pct: spritePct(d, W, bx0, bx1, by0, by1, bg), sil: silhouette(d, W, bx0, bx1, by0, by1),
 				top: cellTop(d, W, r.x - UI.cellMargin * cw, r.y0, cw) });
+			// nearer than a middle number's cell top: the edge of a big sprite, not the cell's
+			if (out.at(-1).top != null && out.at(-1).top < UI.minTop) out.at(-1).top = null;
 		}
 
 		// rows' phase from cells with an unmistakable sprite, per region (each region is its own grid)
 		const mod = y => ((y % pitch) + pitch) % pitch;
 		const phases = {};
 		// (gaps: a silhouette too, the filtered dexes' silhouettes being pale, and its number is at the bottom)
-		for (const c of out) if (c.pct >= 5 || (gaps && c.sil.pct >= SILHOUETTE_MIN)) (phases[regionStart(c.n)] ||= []).push(mod(c.y0));
+		for (const c of out) if (c.pct >= 5 || (gaps && c.sil.pct >= SILHOUETTE_MIN && c.sil.conc >= FLAT_CONC)) (phases[regionStart(c.n)] ||= []).push(mod(c.y0));
 		for (const k in phases) phases[k] = median(phases[k]);
 		const lift = UI.lift * cw, near = UI.place * cw;
 		if (gaps) {
@@ -308,15 +327,20 @@ export function createScan({ debug = [], log = () => {}, gaps = false } = {}) {
 		for (const c of out) {
 			const phase = phases[regionStart(c.n)];
 			let byPlace = null;	// true: number at the bottom of its cell; false: in the middle
-			if (phase != null) {
+			// the cell's own edge, where it is found, says it directly; else the row's phase
+			if (c.top != null) byPlace = c.top > UI.middleTop;
+			else if (phase != null) {
 				const off = mod(c.y0 - phase + pitch / 2) - pitch / 2;
 				if (Math.abs(off) < near) byPlace = true;
 				else if (Math.abs(off + lift) < near) byPlace = false;
-			} else if (c.top != null) byPlace = c.top > UI.middleTop;
+			}
 			// neither a sprite nor a shape may be a sprite that hasn't loaded yet: no vote
-			c.status = c.pct >= SPRITE_MIN ? 'caught'
-				: byPlace === false ? 'missing'
-				: c.sil.pct >= SILHOUETTE_MIN ? (c.sil.conc >= FLAT_CONC ? 'seen' : 'caught')
+			// the number in the middle of its cell: nothing above it, whatever small thing floats over the
+			// box (the scroll bar's dot, the item pop-ups); place unknown: only a clear sprite counts
+			c.status = c.top == null && c.sil.pct >= 20 && c.sil.conc >= CARD_CONC ? null	// the header card over the box (no cell edge found, one flat tone)
+				: byPlace === false ? (c.top == null && c.pct >= SPRITE_SURE ? 'caught' : 'missing')
+				: c.pct >= (byPlace ? SPRITE_MIN : SPRITE_SURE) ? 'caught'
+				: c.sil.pct >= SILHOUETTE_MIN ? (c.sil.conc >= FLAT_CONC ? 'seen' : byPlace ? 'caught' : null)
 				: null;
 			if (debug.includes(c.n)) log(`[debug] #${c.n} y0=${c.y0.toFixed(0)} cw=${cw.toFixed(0)} sprite=${c.pct.toFixed(1)}% sil=${c.sil.pct.toFixed(1)}% conc=${c.sil.conc.toFixed(0)}% top=${c.top?.toFixed(2)} place=${byPlace} -> ${c.status}`);
 		}
@@ -351,7 +375,7 @@ export function createScan({ debug = [], log = () => {}, gaps = false } = {}) {
 		/** The result. exists(n): whether dex number n is a Pokémon (unread ones are listed only then). */
 		result(exists = () => true) {
 			const statusOf = v => (!v.caught && !v.seen && !v.missing ? 'unread'
-				: v.caught > v.seen && v.caught >= v.missing ? 'caught' : v.seen >= v.missing ? 'seen' : 'missing');
+				: v.caught > v.seen && v.caught > v.missing ? 'caught' : v.seen >= v.missing ? 'seen' : 'missing');
 			const generations = [...GENS].sort((a, b) => a.from - b.from).map(g => {
 				const r = { gen: g.gen, name: g.name, caught: [], seen: [], missing: [], unread: [] };
 				for (let n = g.from; n <= g.to; n++) {
