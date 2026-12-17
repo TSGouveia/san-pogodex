@@ -1,134 +1,5 @@
 [
     {
-        "eventID": "mega-gengar-in-mega-raids-december-2026",
-        "title": "Mega Gengar in Mega Raids",
-        "type": "",
-        "category": "current",
-        "image": "https://cdn.leekduck.com/assets/img/events/mega-default.jpg",
-        "link": "https://leekduck.com/events/mega-gengar-in-mega-raids-december-2026/",
-        "start": "2026-12-09T06:00:00",
-        "end": "2026-12-15T22:00:00",
-        "extraData": {
-            "description": [
-                "Mega Gengar will be in Mega Raids from December 9, 2026 at 6 am to December 15, 2026 at 10 pm local time.",
-                "Raid bosses change at 6:00 a.m. local time."
-            ],
-            "schedule": [
-                {
-                    "label": "Starts",
-                    "date": "Wednesday, December 9, 2026",
-                    "time": "6:00 AM"
-                },
-                {
-                    "label": "Ends",
-                    "date": "Tuesday, December 15, 2026",
-                    "time": "10:00 PM"
-                }
-            ],
-            "raids": [
-                {
-                    "name": "Mega Gengar",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_094_51.png",
-                    "shiny_available": true
-                }
-            ],
-            "shinies": [
-                "Gengar",
-                "Mega Gengar"
-            ]
-        }
-    },
-    {
-        "eventID": "pokemon-champions-celebration-5-star-raid-battles-december-2026",
-        "title": "Pokémon Champions Celebration 5-star Raid Battles",
-        "type": "",
-        "category": "current",
-        "image": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
-        "link": "https://leekduck.com/events/pokemon-champions-celebration-5-star-raid-battles-december-2026/",
-        "start": "2026-12-09T06:00:00",
-        "end": "2026-12-15T22:00:00",
-        "extraData": {
-            "description": [
-                "As part of the Pokémon Champions Celebration Event , Latias, Latios, Heatran, Cobalion, Terrakion, Virizion, Regieleki, and Regidrago will have scheduled appearances in five-star raid battles from December 9, 2026 to December 15, 2026. They are part of the Seasonal rotation; the daily schedule has not been announced yet.",
-                "The Special Background will only be available for the duration of the Pokémon Champions Celebration Event, which ends on December 14 at 8:00 p.m. local time.",
-                "Raid bosses change at 6:00 a.m. local time."
-            ],
-            "schedule": [
-                {
-                    "label": "Starts",
-                    "date": "Wednesday, December 9, 2026",
-                    "time": "6:00 AM"
-                },
-                {
-                    "label": "Ends",
-                    "date": "Tuesday, December 15, 2026",
-                    "time": "10:00 PM"
-                }
-            ],
-            "raids": [
-                {
-                    "name": "Latias",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_380_00.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Latios",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_381_00.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Heatran",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_485_00.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Cobalion",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_638_00.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Terrakion",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_639_00.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Virizion",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_640_00.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Regieleki",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm894.icon.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Regidrago",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm895.icon.png",
-                    "shiny_available": true
-                }
-            ],
-            "shinies": [
-                "Latias",
-                "Latios",
-                "Heatran",
-                "Cobalion",
-                "Terrakion",
-                "Virizion",
-                "Regieleki",
-                "Regidrago"
-            ]
-        }
-    },
-    {
         "eventID": "raidhour20261216",
         "title": "Ho-Oh Raid Hour",
         "type": "",
@@ -165,9 +36,8 @@
         "category": "current",
         "image": "https://cdn.leekduck.com/assets/img/events/minior-showers-2026.jpg",
         "link": "https://leekduck.com/events/minior-showers-geminids-2026/",
-        "start": "2026-12-11T17:00:00.000",
-        "end": "2026-12-16T23:59:00.000",
-        "eventType": "event",
+        "start": "2026-12-11T17:00:00",
+        "end": "2026-12-16T23:59:00",
         "extraData": {
             "description": [
                 "Explore by starlight during the Geminids meteor shower for a chance to encounter Minior in Pokémon GO!",
@@ -1766,18 +1636,18 @@
         "bonus": "2× Transfer Candy"
     },
     {
-        "eventID": "super-mega-raid-day-january-2027",
-        "title": "Super Mega Raid Day",
+        "eventID": "froslass-super-mega-raid-day-2027",
+        "title": "Froslass Super Mega Raid Day",
         "type": "",
         "category": "current",
-        "image": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
-        "link": "https://leekduck.com/events/super-mega-raid-day-january-2027/",
+        "image": "https://cdn.leekduck.com/assets/img/events/froslass-super-mega-raid-day-2027.jpg",
+        "link": "https://leekduck.com/events/froslass-super-mega-raid-day-2027/",
         "start": "2027-01-09T14:00:00.000",
         "end": "2027-01-09T17:00:00.000",
         "eventType": "raid-day",
         "extraData": {
             "description": [
-                "The Super Mega Raid Day event will take place on January 9, 2027 from 2 pm to 5 pm. Stay tuned for more details."
+                "A chilling spectral presence arrives! Mega Froslass makes its Pokémon GO debut during Froslass Super Mega Raid Day on Saturday, January 9, 2027, from 2:00 p.m. to 5:00 p.m. local time!"
             ],
             "schedule": [
                 {
@@ -1785,7 +1655,67 @@
                     "date": "Saturday, January 9, 2027",
                     "time": "2:00 PM – 5:00 PM"
                 }
-            ]
+            ],
+            "bonuses": [
+                "Remote Raid limit increased to 20 from Friday, January 8, at 4:00 p.m. to Saturday, January 9, 2027, at 8:00 p.m. PST",
+                "Receive up to six free Raid Passes from spinning Gym Photo Discs",
+                "Froslass caught from Super Mega Raids will have Mega Level 1 unlocked",
+                "Increased chance of encountering Shiny Froslass from Super Mega Raids"
+            ],
+            "bonusItems": [
+                {
+                    "text": "Remote Raid limit increased to 20 from Friday, January 8, at 4:00 p.m. to Saturday, January 9, 2027, at 8:00 p.m. PST",
+                    "icon": "remoteraidpass"
+                },
+                {
+                    "text": "Receive up to six free Raid Passes from spinning Gym Photo Discs",
+                    "icon": "freeraidpass"
+                },
+                {
+                    "text": "Froslass caught from Super Mega Raids will have Mega Level 1 unlocked",
+                    "icon": "megaevolution"
+                },
+                {
+                    "text": "Increased chance of encountering Shiny Froslass from Super Mega Raids",
+                    "icon": "none"
+                }
+            ],
+            "ticketBonuses": [
+                {
+                    "text": "Receive up to 14 Raid Passes from spinning Gym Photo Discs",
+                    "icon": "freeraidpass"
+                },
+                {
+                    "text": "Increased chance to get Rare Candy XL from Raid Battles",
+                    "icon": "rarecandyxl"
+                },
+                {
+                    "text": "An additional 5,000 XP from Super Mega Raids",
+                    "icon": "xp"
+                },
+                {
+                    "text": "An additional 5,000 Stardust from Super Mega Raids",
+                    "icon": "stardust"
+                }
+            ],
+            "raids": [
+                {
+                    "name": "Froslass",
+                    "tier": "",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_478_00.png",
+                    "shiny_available": true
+                }
+            ],
+            "shinies": [
+                "Froslass"
+            ],
+            "research": [
+                {
+                    "title": "Froslass Super Mega Raid Day",
+                    "price": ""
+                }
+            ],
+            "ticketPrice": "US$4.99"
         }
     },
     {

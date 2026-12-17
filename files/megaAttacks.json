@@ -971,6 +971,24 @@
         "hasAttack": false,
         "isAttackNA": true
     },
+    "478": {
+        "dex": 478,
+        "name": "Mega Froslass",
+        "suffix": null,
+        "formStateId": "478",
+        "attack": "N/A",
+        "hasAttack": false,
+        "isAttackNA": true
+    },
+    "MEGA_FROSLASS": {
+        "dex": 478,
+        "name": "Mega Froslass",
+        "suffix": null,
+        "formStateId": "478",
+        "attack": "N/A",
+        "hasAttack": false,
+        "isAttackNA": true
+    },
     "531": {
         "dex": 531,
         "name": "Mega Audino",
