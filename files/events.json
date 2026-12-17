@@ -1,288 +1,13 @@
 [
     {
-        "eventID": "pokemon-champions-celebration-event-2026",
-        "title": "Pokémon Champions Celebration Event 2026",
-        "type": "",
-        "category": "current",
-        "image": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-08-pokemon-champions-celebration-event-2026/pokemon-champions-celebration-event-2026.jpg",
-        "link": "https://leekduck.com/events/pokemon-champions-celebration-event-2026/",
-        "start": "2026-12-08T10:00:00",
-        "end": "2026-12-14T20:00:00",
-        "extraData": {
-            "description": [
-                "Celebrate Pokémon Champions in Pokémon GO with the Pokémon Champions Celebration Event! Look for event-themed wild encounters, raids featuring Pokémon with a Special Background, an event GO Pass, and gifts for sending Pokémon from Pokémon HOME to visit Pokémon Champions ."
-            ],
-            "schedule": [
-                {
-                    "label": "Starts",
-                    "date": "Tuesday, December 8, 2026",
-                    "time": "10:00 AM"
-                },
-                {
-                    "label": "Ends",
-                    "date": "Monday, December 14, 2026",
-                    "time": "8:00 PM"
-                }
-            ],
-            "bonuses": [
-                "Increased chance to encounter Kecleon at PokéStops",
-                "7× GO Transporter Energy gained per hour to send a Pokémon from Pokémon GO to Pokémon HOME",
-                "2× Candy for catching Pokémon*",
-                "3,000 additional XP from completing Raid Battles",
-                "GO Pass Deluxe: Receive up to two free Raid Passes per day from spinning Gym Photo Discs"
-            ],
-            "bonusItems": [
-                {
-                    "text": "Increased chance to encounter Kecleon at PokéStops",
-                    "icon": "pokestop"
-                },
-                {
-                    "text": "7× GO Transporter Energy gained per hour to send a Pokémon from Pokémon GO to Pokémon HOME",
-                    "icon": "pokemon_home_transporter"
-                },
-                {
-                    "text": "2× Candy for catching Pokémon*",
-                    "icon": "candy"
-                },
-                {
-                    "text": "3,000 additional XP from completing Raid Battles",
-                    "icon": "xp"
-                },
-                {
-                    "text": "GO Pass Deluxe: Receive up to two free Raid Passes per day from spinning Gym Photo Discs",
-                    "icon": "freeraidpass"
-                }
-            ],
-            "spawns": [
-                {
-                    "name": "Charmander",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_004_00.png",
-                    "shiny_available": true,
-                    "day": 0,
-                    "rare": false
-                },
-                {
-                    "name": "Porygon",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_137_00.png",
-                    "shiny_available": true,
-                    "day": 0,
-                    "rare": false
-                },
-                {
-                    "name": "Mudkip",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_258_00.png",
-                    "shiny_available": true,
-                    "day": 0,
-                    "rare": false
-                },
-                {
-                    "name": "Bagon",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_371_00.png",
-                    "shiny_available": true,
-                    "day": 0,
-                    "rare": false
-                },
-                {
-                    "name": "Starly",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_396_00.png",
-                    "shiny_available": true,
-                    "day": 0,
-                    "rare": false
-                },
-                {
-                    "name": "Cottonee",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_546_00.png",
-                    "shiny_available": true,
-                    "day": 0,
-                    "rare": false
-                },
-                {
-                    "name": "Wimpod",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm767.icon.png",
-                    "shiny_available": true,
-                    "day": 0,
-                    "rare": false
-                },
-                {
-                    "name": "Grookey",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm810.icon.png",
-                    "shiny_available": true,
-                    "day": 0,
-                    "rare": false
-                },
-                {
-                    "name": "Flamigo",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm973.icon.png",
-                    "shiny_available": true,
-                    "day": 0,
-                    "rare": false
-                },
-                {
-                    "name": "Grumpig",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_326_00.png",
-                    "shiny_available": true,
-                    "day": 0,
-                    "rare": true
-                },
-                {
-                    "name": "Flygon",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_330_00.png",
-                    "shiny_available": true,
-                    "day": 0,
-                    "rare": true
-                },
-                {
-                    "name": "Absol",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_359_00.png",
-                    "shiny_available": true,
-                    "day": 0,
-                    "rare": true
-                },
-                {
-                    "name": "Gible",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_443_00.png",
-                    "shiny_available": true,
-                    "day": 0,
-                    "rare": true
-                }
-            ],
-            "raids": [
-                {
-                    "name": "Bagon",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_371_00.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Litten",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm725.icon.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Frigibax",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm996.icon.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Raichu",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_026_00.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Garchomp",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_445_00.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Rillaboom",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm812.icon.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Latias",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_380_00.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Latios",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_381_00.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Heatran",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_485_00.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Cobalion",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_638_00.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Terrakion",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_639_00.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Virizion",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_640_00.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Regieleki",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm894.icon.png",
-                    "shiny_available": true
-                },
-                {
-                    "name": "Regidrago",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm895.icon.png",
-                    "shiny_available": true
-                }
-            ],
-            "research": [
-                {
-                    "title": "Field Research",
-                    "price": ""
-                }
-            ]
-        }
-    },
-    {
-        "eventID": "max-mondays-2026-12-14",
-        "title": "Dynamax Eevee during Max Monday",
-        "type": "",
-        "category": "current",
-        "image": "https://cdn.leekduck.com/assets/img/events/max-battles-kanto.jpg",
-        "link": "https://leekduck.com/events/max-mondays-2026-12-14/",
-        "start": "2026-12-14T06:00:00",
-        "end": "2026-12-14T21:00:00",
-        "extraData": {
-            "description": [
-                "Dynamax Eevee may appear in Max Battles from December 14, 2026 through December 20, 2026 .",
-                "These Dynamax Pokémon may appear in Max Battles throughout Daydream Destinations. Max Battles will be available from 6:00 a.m. to 9:00 p.m. local time on Mondays.",
-                "On December 14, 2026 , the featured Dynamax Pokémon is Eevee ."
-            ],
-            "schedule": [
-                {
-                    "label": "Event Time",
-                    "date": "Monday, December 14, 2026",
-                    "time": "6:00 AM – 9:00 PM"
-                }
-            ],
-            "spawns": [
-                {
-                    "name": "Eevee",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop_dmax/pokemon_icon_133_00.png",
-                    "shiny_available": true,
-                    "day": 0,
-                    "rare": false
-                }
-            ]
-        }
-    },
-    {
         "eventID": "gbl-daydream-destinations_great-league-mega-edition_mountain-cup-great-league-edition",
         "title": "Great League: Mega Edition and Mountain Cup: Great League Edition | Daydream Destinations",
         "type": "",
         "category": "current",
         "image": "https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg",
         "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_mountain-cup-great-league-edition/",
-        "start": "2026-12-08T13:00:00.000-0800",
-        "end": "2026-12-15T13:00:00.000-0800",
-        "eventType": "go-battle-league"
+        "start": "",
+        "end": "2026-12-15T21:00:00+00:00"
     },
     {
         "eventID": "mega-gengar-in-mega-raids-december-2026",
@@ -291,9 +16,8 @@
         "category": "current",
         "image": "https://cdn.leekduck.com/assets/img/events/mega-default.jpg",
         "link": "https://leekduck.com/events/mega-gengar-in-mega-raids-december-2026/",
-        "start": "2026-12-09T06:00:00.000",
-        "end": "2026-12-15T22:00:00.000",
-        "eventType": "raid-battles",
+        "start": "2026-12-09T06:00:00",
+        "end": "2026-12-15T22:00:00",
         "extraData": {
             "description": [
                 "Mega Gengar will be in Mega Raids from December 9, 2026 at 6 am to December 15, 2026 at 10 pm local time.",
@@ -332,9 +56,8 @@
         "category": "current",
         "image": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
         "link": "https://leekduck.com/events/pokemon-champions-celebration-5-star-raid-battles-december-2026/",
-        "start": "2026-12-09T06:00:00.000",
-        "end": "2026-12-15T22:00:00.000",
-        "eventType": "raid-battles",
+        "start": "2026-12-09T06:00:00",
+        "end": "2026-12-15T22:00:00",
         "extraData": {
             "description": [
                 "As part of the Pokémon Champions Celebration Event , Latias, Latios, Heatran, Cobalion, Terrakion, Virizion, Regieleki, and Regidrago will have scheduled appearances in five-star raid battles from December 9, 2026 to December 15, 2026. They are part of the Seasonal rotation; the daily schedule has not been announced yet.",
