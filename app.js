@@ -1927,6 +1927,13 @@ function buildPokebattlerMaxUrl(bossName) {
     }
 }
 
+function isReleasingSoon(p, nowMs = Date.now()) {
+    if (p.releasingSoon) return true;
+    if (!p.releaseDate) return false;
+    const t = new Date(p.releaseDate).getTime();
+    return !isNaN(t) && t > nowMs;
+}
+
 function syncUpcomingReleaseDates() {
     if (!pokemonDatabase || pokemonDatabase.length === 0 || !liveEvents) return;
     const now = new Date();
@@ -12445,11 +12452,13 @@ function renderStatsPane() {
     let transfCount = 0;
     let fullyMissingCount = 0;
     let releasingSoonCount = 0;
+    const statsNowMs = Date.now();
     let unreleasedCount = 0;
 
     pokemonDatabase.forEach(p => {
         if (p.unreleased) unreleasedCount++;
-        if (p.releaseDate) releasingSoonCount++;
+        // Only Pokémon still to come: a release date ahead, or flagged by syncUpcomingReleaseDates
+        if (isReleasingSoon(p, statsNowMs)) releasingSoonCount++;
 
         const isCaught = caughtPokemon.has(p.id) || caughtPokemon.has(Number(p.id));
         const isTransf = isPokemonTransferred(p);
