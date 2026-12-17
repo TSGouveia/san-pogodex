@@ -181,7 +181,9 @@ function updateModalPokemonImageDisplay(artworkId) {
     }
 }
 
-let pokeApiIdMapping = {};
+// PokeAPI name -> id ("froslass-mega" -> "10285"), from the full /pokemon list; cached so it is ready before the
+// background refresh lands. Covers every Mega / Primal / form PokeAPI knows, including future ones.
+let pokeApiIdMapping = (() => { try { return JSON.parse(localStorage.getItem('pokeapi_id_mapping') || '{}') || {}; } catch (e) { return {}; } })();
 
 function getRegionalFormPokeApiId(name) {
     if (!name) return null;
@@ -258,6 +260,7 @@ function getRegionalFormPokeApiId(name) {
 }
 
 function getMegaPokeApiIdFallback(key) {
+    if (key && pokeApiIdMapping[key]) return pokeApiIdMapping[key];
     const fallbacks = {
         // Gen 1
         "venusaur-mega": "10033",
@@ -1071,14 +1074,21 @@ function getWeatherBoost(types) {
 
 async function triggerBackgroundPokeApiFetch() {
     try {
-        const pokeApiRes = await fetch('https://pokeapi.co/api/v2/pokemon?limit=1500');
+        const pokeApiRes = await fetch('https://pokeapi.co/api/v2/pokemon?limit=100000');
         if (pokeApiRes && pokeApiRes.ok) {
             const pokeApiData = await pokeApiRes.json();
+            const hadMegas = Object.keys(pokeApiIdMapping).filter(k => /-(mega|primal)/.test(k)).length;
             pokeApiData.results.forEach(item => {
                 const name = item.name;
                 const id = item.url.split('/').filter(Boolean).pop();
                 pokeApiIdMapping[name] = id;
             });
+            try { localStorage.setItem('pokeapi_id_mapping', JSON.stringify(pokeApiIdMapping)); } catch (e) { }
+            // New Mega art ids (first visit, or a Mega PokeAPI just added): redraw the Mega Energy pane
+            const nowMegas = Object.keys(pokeApiIdMapping).filter(k => /-(mega|primal)/.test(k)).length;
+            if (nowMegas !== hadMegas && typeof currentBuddyWalkSubTab !== 'undefined' && currentBuddyWalkSubTab === 'mega-energy' && typeof renderMegaEnergyPane === 'function') {
+                renderMegaEnergyPane();
+            }
         }
     } catch (err) {
         console.warn("Failed to fetch PokeAPI in background:", err);
@@ -9325,7 +9335,7 @@ function renderMegaEnergyPane() {
                             <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.65rem; opacity: 0.4; margin-left: 3px;"></i>
                         </h3>
                         <div class="family-buddy-dist" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 3px;">
-                            <span>Buddy: ${data.buddyDist} km</span>
+                            <span style="flex-basis: 100%;">Buddy: ${data.buddyDist} km</span>
                             <div class="types-container" style="display: inline-flex; gap: 4px; width: auto; justify-content: flex-start;">
                                 ${(data.types || []).map(t => `<span class="type-badge type-${t}" style="font-size: 0.6rem; padding: 2px 6px; border-radius: 4px;">${t}</span>`).join('')}${megaBoostTypes(data.name, data.types).filter(t => !(data.types || []).map(x => safeLower(x)).includes(t)).map(t => `<span class="type-badge type-${t}" title="Bonus type" style="font-size: 0.6rem; padding: 2px 6px; border-radius: 4px; opacity: 0.75; border: 1px dashed rgba(255,255,255,0.6);">+${t}</span>`).join('')}
                             </div>
