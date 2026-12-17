@@ -18,12 +18,14 @@
   html.embed .stage { padding:0; }
 
   /* ---------- Poster frame (1080 x 1920) ---------- */
-  .poster { --h1:#7c3aed; --h2:#c2185b; --ac:#fde68a; width:1080px; height:1920px; position:relative; overflow:hidden; color:#eef1f6;
+  .poster { --h1:#7c3aed; --h2:#c2185b; --ac:#fde68a; --bg1:color-mix(in srgb, var(--h1) 24%, #0c0b12); width:1080px; height:1920px; position:relative; overflow:hidden; color:#eef1f6;
     display:flex; flex-direction:column;
     background:
       radial-gradient(760px 640px at 0% 18%, color-mix(in srgb, var(--h1) 36%, transparent), transparent 65%),
       radial-gradient(820px 720px at 100% 62%, color-mix(in srgb, var(--h2) 28%, transparent), transparent 65%),
-      linear-gradient(180deg, #14111d, #0a0a10); }
+      linear-gradient(180deg, var(--bg1), #09090f 85%); }
+  /* themed pattern (snowflakes, leaves, confetti...) behind everything */
+  .poster > .decor { position:absolute; inset:0; pointer-events:none; opacity:.16; background-size:300px 300px; background-repeat:repeat; }
   .poster::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.45;
     background-image:
       radial-gradient(1.6px 1.6px at 23px 41px, #fff, transparent),
@@ -45,13 +47,31 @@
   .p-sub { position:relative; display:flex; flex-wrap:wrap; gap:10px; font-size:22px; font-weight:800; }
   .p-sub span { background:rgba(0,0,0,.22); padding:6px 14px; border-radius:10px; }
 
+  /* header with the event's own art (LeekDuck banner) fading into the poster */
+  .p-head.art { padding:0; background:none; }
+  .p-head.art::before, .p-head.art::after { display:none; }
+  .hd-art { position:relative; height:var(--arth, 470px); overflow:hidden; }
+  .hd-art img { width:100%; height:100%; object-fit:cover; object-position:center 38%; display:block; }
+  .hd-art::after { content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(0,0,0,0) 40%, color-mix(in srgb, var(--bg1) 70%, transparent) 72%, var(--bg1) 100%); }
+  .p-head.art .hd-in { position:relative; margin-top:-112px; padding:0 46px 22px; }
+  .p-head.art .p-eyebrow { background:linear-gradient(90deg, var(--h1), var(--h2)); box-shadow:0 4px 14px rgba(0,0,0,.35); }
+  .p-head.art .p-title { margin-right:0; text-shadow:0 4px 22px rgba(0,0,0,.65), 0 2px 0 rgba(0,0,0,.25); }
+  .p-head.art .p-sub span { background:color-mix(in srgb, var(--h1) 30%, rgba(0,0,0,.45)); box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--ac) 35%, transparent); }
+  .p-head.art .glyph { top:26px; right:30px; width:112px; height:112px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:62px;
+    background:radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--h1) 70%, #000), color-mix(in srgb, var(--h2) 60%, #000)); box-shadow:0 0 0 4px color-mix(in srgb, var(--ac) 70%, transparent), 0 8px 24px rgba(0,0,0,.5); }
+  .p-head.art .glyph img { width:70px; height:70px; border-radius:50%; }
+  .p-head .glyph.types { display:flex; gap:8px; } .p-head:not(.art) .glyph.types img { width:104px; height:104px; border-radius:50%; box-shadow:0 0 0 4px rgba(255,255,255,.55); }
+  .p-head.two-types .p-title { margin-right:250px; }
+
   .p-wrap { flex:1; min-height:0; overflow:hidden; position:relative; }
   .p-body { padding:28px 34px 12px; display:flex; flex-direction:column; gap:26px; width:1080px; transform-origin:top left; }
   .p-body.spread { justify-content:space-evenly; }
   .p-foot { flex-shrink:0; display:flex; justify-content:space-between; align-items:center; padding:16px 38px 24px; font-size:17px; font-weight:800; color:rgba(255,255,255,.55); }
   .p-foot b { color:#fff; }
 
-  .sec-t { display:flex; align-items:center; gap:12px; font-size:17px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.7); margin-bottom:12px; }
+  .sec-t { display:flex; align-items:center; gap:12px; font-size:18px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; color:color-mix(in srgb, var(--ac) 80%, #fff); margin-bottom:12px; }
+  .sec-t::before { content:""; flex-shrink:0; width:8px; height:24px; border-radius:4px; background:linear-gradient(180deg, var(--ac), var(--h2)); }
   .sec-t::after { content:""; flex:1; height:2px; border-radius:2px; background:rgba(255,255,255,.09); }
   .sec-t .chip { letter-spacing:.04em; text-transform:none; font-size:15px; color:#14111b; background:var(--ac); padding:3px 10px; border-radius:8px; }
 
@@ -65,6 +85,12 @@
   .mon .art { position:relative; width:100%; aspect-ratio:1; border-radius:50%;
     background:radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--t) 55%, transparent) 0%, color-mix(in srgb, var(--t) 12%, transparent) 62%, transparent 72%); }
   .mon .art img.pm { position:absolute; inset:2%; width:96%; height:96%; object-fit:contain; filter:drop-shadow(0 8px 8px rgba(0,0,0,.5)); }
+  /* one featured Pokémon: light rays + a dashed ring in the event colours */
+  .hero .mon .art { isolation:isolate; }
+  .hero .mon .art::before { content:""; position:absolute; inset:-70px; z-index:-1; border-radius:50%;
+    background:repeating-conic-gradient(from 8deg, color-mix(in srgb, var(--ac) 22%, transparent) 0 5deg, transparent 5deg 15deg);
+    -webkit-mask:radial-gradient(circle, #000 30%, transparent 70%); mask:radial-gradient(circle, #000 30%, transparent 70%); }
+  .hero .mon .art::after { content:""; position:absolute; inset:-16px; z-index:-1; border-radius:50%; border:4px dashed color-mix(in srgb, var(--ac) 45%, transparent); }
   .mon .shiny { position:absolute; right:4%; top:4%; font-size:calc(var(--w, 180px) * .15); filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
   .mon .nm { font-size:calc(var(--w, 180px) * .125 + 6px); font-weight:900; line-height:1.1; margin-top:2px; text-shadow:0 2px 0 rgba(0,0,0,.3); }
   .mon .ty { display:flex; justify-content:center; gap:4px; margin-top:5px; }
@@ -199,6 +225,113 @@ const THEMES = {
   'Event':               { h1:'#4f46e5', h2:'#c026d3', ac:'#c7d2fe', glyph:'🎉' },
 };
 const theme = k => THEMES[k] || THEMES.Event;
+
+// ---------- Each event its own look: season/theme from the title, else the featured Pokémon's types, else the banner's colours ----------
+const SEASONS = [
+  [/lunar new year|spring festival/i,                 { h1:'#b91c1c', h2:'#ca8a04', ac:'#fde68a', glyph:'🏮', decor:'confetti' }],
+  [/new year/i,                                       { h1:'#b45309', h2:'#6d28d9', ac:'#fde68a', glyph:'🎆', decor:'confetti' }],
+  [/hallowe|spooky|haunt|harvest festival/i,          { h1:'#ea580c', h2:'#6d28d9', ac:'#fdba74', glyph:'🎃', decor:'bats' }],
+  [/love|valentine|lovely|sweet/i,                    { h1:'#e11d48', h2:'#c026d3', ac:'#fbcfe8', glyph:'💖', decor:'hearts' }],
+  [/holiday|winter|christmas|snow|frost|ice\b|december/i, { h1:'#1d4ed8', h2:'#0891b2', ac:'#bae6fd', glyph:'❄️', decor:'snow' }],
+  [/meteor|minior|geminid|comet|space|cosmic|ultra (beast|space|unlock|wormhole)|eclipse|\bmoon\b|\bstars?\b|shower/i, { h1:'#4338ca', h2:'#0f766e', ac:'#c7d2fe', glyph:'☄️', decor:'stars' }],
+  [/summer|beach|water festival|vacation|sun\b|ocean|sea\b/i, { h1:'#0e7490', h2:'#d97706', ac:'#a5f3fc', glyph:'🏖️', decor:'drops' }],
+  [/spring|bloom|flower|blossom|easter|egg-?stravaganza|garden/i, { h1:'#15803d', h2:'#db2777', ac:'#bbf7d0', glyph:'🌸', decor:'leaves' }],
+  [/fashion|style|runway/i,                           { h1:'#db2777', h2:'#9333ea', ac:'#f9a8d4', glyph:'👗', decor:'hearts' }],
+  [/fossil|ancient|dig\b|museum/i,                    { h1:'#92400e', h2:'#57534e', ac:'#fcd34d', glyph:'🦴', decor:'stars' }],
+  [/festival of lights|diwali|lights/i,               { h1:'#d97706', h2:'#be185d', ac:'#fde68a', glyph:'🪔', decor:'stars' }],
+  [/marathon|sport|athlet|run\b/i,                    { h1:'#0f766e', h2:'#2563eb', ac:'#99f6e4', glyph:'🏃', decor:'confetti' }],
+  [/go fest|gofest|anniversary|celebrat|party/i,     { h1:'#7c3aed', h2:'#db2777', ac:'#fde68a', glyph:'🎉', decor:'confetti' }],
+  [/daydream|dream|path/i,                            { h1:'#6d28d9', h2:'#0891b2', ac:'#ddd6fe', glyph:'✨', decor:'stars' }],
+];
+const TYPE_DECOR = { grass:'leaves', bug:'leaves', flying:'leaves', fire:'flames', water:'drops', electric:'bolts', ice:'snow', fairy:'hearts',
+  psychic:'stars', dragon:'stars', ghost:'bats', dark:'bats', poison:'bubbles', fighting:'stars', normal:'stars', rock:'stars', ground:'stars', steel:'stars' };
+
+// small colour helpers (hex <-> hsl)
+function hexToHsl(hex){
+  const n = parseInt(String(hex).replace('#', ''), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+  if (mx === mn) return [0, 0, l];
+  const d = mx - mn, s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn);
+  const h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h / 6, s, l];
+}
+function hslHex(h, s, l){
+  const f = n => { const k = (n + h * 12) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); };
+  return '#' + f(0) + f(8) + f(4);
+}
+const vivid = (hex, l = .42) => { const [h, s] = hexToHsl(hex); return hslHex(h, Math.max(s, .62), l); };
+const pastel = hex => { const [h, s] = hexToHsl(hex); return hslHex(h, Math.max(s, .75), .8); };
+
+// two strongest hues of the banner (it is inlined as a data URL, so the canvas can read it)
+async function bannerPalette(dataUrl){
+  if (!dataUrl) return null;
+  try {
+    const img = new Image(); img.src = dataUrl; await img.decode();
+    const W = 64, H = 36, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d'); g.drawImage(img, 0, 0, W, H);
+    const px = g.getImageData(0, 0, W, H).data, bins = Array.from({ length: 12 }, () => ({ w: 0, h: 0, s: 0 }));
+    for (let i = 0; i < px.length; i += 4) {
+      const hex = '#' + [px[i], px[i + 1], px[i + 2]].map(v => v.toString(16).padStart(2, '0')).join('');
+      const [h, s, l] = hexToHsl(hex);
+      if (s < .3 || l < .18 || l > .82) continue;
+      const w = s * (1 - Math.abs(l - .5) * 1.6), b = bins[Math.floor(h * 12) % 12];
+      b.w += w; b.h += h * w; b.s += s * w;
+    }
+    const top = bins.map((b, i) => ({ ...b, i })).filter(b => b.w > 0).sort((a, b) => b.w - a.w);
+    if (!top.length || top[0].w < 4) return null;
+    const a = top[0], b2 = top.find(b => Math.min(Math.abs(b.i - a.i), 12 - Math.abs(b.i - a.i)) >= 2 && b.w > a.w * .15);
+    const hA = a.h / a.w, hB = b2 ? b2.h / b2.w : (hA + .1) % 1;
+    return { h1: hslHex(hA, .68, .42), h2: hslHex(hB, .66, .44), ac: hslHex(hA, .85, .8) };
+  } catch { return null; }
+}
+
+// the one Pokémon an event is about (Community Day, Spotlight Hour, Hatch Day, Max Monday, single-boss Raid Hour)
+function soloOf(ev){
+  const days = (ev.days || []).filter(d => d.pokemon.length);
+  if (days.length === 1 && days[0].pokemon.length === 1) return days[0].pokemon[0];
+  if (!days.length && (ev.raids || []).length === 1) return ev.raids[0];
+  return null;
+}
+
+// LeekDuck's shared art (raidhour.jpg, pokemonspotlighthour.jpg, cd-default.jpg...) says nothing about this event
+const genericBanner = ev => /\/assets\/img\/events\/[^/]+\.(jpe?g|png|webp)(\?|$)/i.test(ev.banner || '');
+
+async function eventTheme(ev){
+  const base = theme(ev.kind);
+  const season = SEASONS.find(([re]) => re.test(ev.title || ''));
+  if (season) return { ...base, ...season[1], why: 'season' };
+  const solo = soloOf(ev);
+  const ts = solo && (solo.types || []).filter(Boolean);
+  if (ts && ts.length) {
+    const c1 = tcol(ts[0]), c2 = ts[1] ? tcol(ts[1]) : null;
+    const [h1] = hexToHsl(c1);
+    return { ...base, h1: vivid(c1, .4), h2: c2 ? vivid(c2, .45) : hslHex((h1 + .08) % 1, .7, .32), ac: pastel(c1), decor: TYPE_DECOR[ts[0]] || 'stars', types: ts, why: 'types' };
+  }
+  const pal = genericBanner(ev) ? null : await bannerPalette(ev.bannerData);
+  if (pal) return { ...base, ...pal, decor: RAIDY.test(ev.kind) ? 'stars' : 'confetti', why: 'banner' };
+  return { ...base, decor: 'stars', why: 'kind' };
+}
+
+// repeating SVG tile with the theme's motif
+const MOTIF = {
+  snow:   c => `<g stroke="${c}" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M0-13V13M-11.3-6.5 11.3 6.5M-11.3 6.5 11.3-6.5M0-13l-3.5-3.5M0-13l3.5-3.5M0 13l-3.5 3.5M0 13l3.5 3.5"/></g>`,
+  stars:  c => `<path fill="${c}" d="M0-13C1.6-3.2 3.2-1.6 13 0 3.2 1.6 1.6 3.2 0 13-1.6 3.2-3.2 1.6-13 0-3.2-1.6-1.6-3.2 0-13Z"/>`,
+  leaves: c => `<path fill="${c}" d="M0-13C9-6 9 6 0 13-9 6-9-6 0-13Z"/><path stroke="#000" stroke-opacity=".35" stroke-width="1.4" d="M0-11V11"/>`,
+  flames: c => `<path fill="${c}" d="M0-14C6-6 10 1 7 8 5 12-5 12-7 8-10 1-4-3 0-14Z"/>`,
+  drops:  c => `<path fill="${c}" d="M0-13C5-5 8 0 8 4A8 8 0 0 1-8 4C-8 0-5-5 0-13Z"/>`,
+  bolts:  c => `<path fill="${c}" d="M3-14-7 2H0L-3 14 8-3H1Z"/>`,
+  hearts: c => `<path fill="${c}" d="M0 11C-13 2-11-10-3-9-1-9 0-7 0-6 0-7 1-9 3-9 11-10 13 2 0 11Z"/>`,
+  bubbles:c => `<circle r="8" fill="none" stroke="${c}" stroke-width="2.4"/><circle r="2.2" cx="-3" cy="-3" fill="${c}"/>`,
+  bats:   c => `<path fill="${c}" d="M0-3C2-6 4-6 5-4 8-7 12-6 15-2 11-3 9-1 9 2 7 0 5 0 4 2 3 0 1 0 0 3-1 0-3 0-4 2-5 0-7 0-9 2-9-1-11-3-15-2-12-6-8-7-5-4-4-6-2-6 0-3Z"/>`,
+  confetti: (c, i, pal) => `<rect x="-5" y="-9" width="10" height="18" rx="2" fill="${pal[i % pal.length]}"/>`,
+};
+const SPOTS = [[38,46,1.5,15],[160,30,.9,-20],[250,118,1.25,40],[98,140,.8,0],[30,228,1.15,-35],[178,214,1.6,10],[262,262,.75,60],[120,282,.95,-50],[214,58,.7,75]];
+function decorUrl(th, opacity = 1){
+  const m = MOTIF[th.decor] || MOTIF.stars, pal = [th.ac, th.h1, th.h2];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" opacity="${opacity}">${SPOTS.map(([x, y, k, r], i) =>
+    `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${m(th.ac, i, pal)}</g>`).join('')}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
 const RAIDY = /raid|max monday|max battle/i;
 const CATCHY = /raid hour|raid day|max monday|max battle/i;
 
@@ -354,7 +487,7 @@ function heroHTML(ev, x){
 
 function featuredHTML(ev){
   const days = (ev.days || []).filter(d => d.pokemon.length);
-  if (!days.length) return ev.bannerData && !(ev.raids || []).length ? `<img class="banner" src="${ev.bannerData}" alt="">` : '';
+  if (!days.length) return '';
   const total = days.reduce((n, d) => n + d.pokemon.length, 0);
   if (days.length === 1 && total === 1 && !RAIDY.test(ev.kind)) return heroHTML(ev, days[0].pokemon[0]);
   if (days.length === 1 && total === 1 && /max/i.test(ev.kind)) return heroHTML(ev, days[0].pokemon[0]);
@@ -433,19 +566,25 @@ function researchHTML(ev){
 
 async function render(){
   const ev = EV;
-  const th = theme(ev.kind);
   const poster = $('poster');
-  poster.style.setProperty('--h1', th.h1); poster.style.setProperty('--h2', th.h2); poster.style.setProperty('--ac', th.ac);
   await inlineAll(ev);
   await attachRaidInfo(ev);
+  const th = await eventTheme(ev);
+  poster.style.setProperty('--h1', th.h1); poster.style.setProperty('--h2', th.h2); poster.style.setProperty('--ac', th.ac);
+  const art = !!ev.bannerData && !genericBanner(ev);
+  const glyph = th.why === 'types' && Object.keys(ICONS).length
+    ? `<span class="glyph types">${th.types.slice(0, art ? 1 : 2).map(t => icon(TYPE_ICON(t), t)).join('')}</span>`
+    : `<span class="glyph">${th.glyph}</span>`;
   const title = ev.headline || ev.title;
   const sub = [ev.dateText, ev.time, ev.loc ? '📍 ' + ev.loc : ''].filter(Boolean);
   const hasMain = (ev.days || []).some(d => d.pokemon.length) || (ev.raids || []).length;
   poster.innerHTML = `
-    <div class="p-head"><span class="glyph">${th.glyph}</span>
+    <div class="decor"></div>
+    <div class="p-head${art ? ' art' : ''}">${art ? `<div class="hd-art"><img src="${ev.bannerData}" alt=""></div>` : ''}${glyph}
+      <div class="hd-in">
       <span class="p-eyebrow">Pokémon GO · ${esc(ev.kind)}</span>
       <div class="p-title${title.length > 34 ? ' xlong' : title.length > 20 ? ' long' : ''}">${esc(title)}</div>
-      <div class="p-sub">${sub.map(s => `<span>${esc(s)}</span>`).join('')}</div></div>
+      <div class="p-sub">${sub.map(s => `<span>${esc(s)}</span>`).join('')}</div></div></div>
     <div class="p-wrap"><div class="p-body" id="pbody">
       ${!hasMain && ev.description ? `<div class="desc">${esc(ev.description)}</div>` : ''}
       ${RAIDY.test(ev.kind) && !/max monday/i.test(ev.kind) ? raidsHTML(ev) + featuredHTML(ev) : featuredHTML(ev) + raidsHTML(ev)}
@@ -455,6 +594,10 @@ async function render(){
       ${researchHTML(ev)}
     </div></div>
     <div class="p-foot"><b>${esc(footCredit())}</b><span>${esc(ev.dateText || '')}</span></div>`;
+  poster.querySelector('.decor').style.backgroundImage = decorUrl(th);
+  const head = poster.querySelector('.p-head');
+  if (!art) head.style.background = `${decorUrl({ ...th, ac: '#ffffff' }, .14)} 0 0 / 300px 300px repeat, linear-gradient(120deg, ${th.h1}, ${th.h2})`;
+  if (th.why === 'types' && !art && (th.types || []).length > 1) head.classList.add('two-types');
   await fitBody();
 }
 
@@ -462,6 +605,13 @@ async function render(){
 async function fitBody(){
   await Promise.all([...$('poster').querySelectorAll('img')].map(i => i.decode ? i.decode().catch(() => {}) : null));
   const box = $('poster').querySelector('.p-wrap'), fit = $('pbody');
+  const head = $('poster').querySelector('.p-head.art');
+  if (head) {
+    head.style.setProperty('--arth', '470px');
+    fit.style.transform = ''; fit.style.width = '1080px'; fit.style.minHeight = '';
+    const need = fit.scrollHeight - box.clientHeight;
+    if (need > 0) head.style.setProperty('--arth', Math.max(260, 470 - need) + 'px');
+  }
   const avail = box.clientHeight;
   fit.style.transform = ''; fit.style.width = '1080px'; fit.style.minHeight = ''; fit.classList.remove('spread');
   let s = Math.min(1, avail / fit.scrollHeight);
@@ -487,7 +637,9 @@ async function getFontCSS(){
 function fitText(root){
   root.querySelectorAll('.mon .nm, .boss .bn, .mg .n, .mv .p, .p-title').forEach(el => {
     const base = parseFloat(getComputedStyle(el).fontSize);
-    const over = () => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
+    // the title has line-height 1, so g/y descenders always "overflow" vertically: only its width counts
+    const wide = el.classList.contains('p-title');
+    const over = () => el.scrollWidth > el.clientWidth + 1 || (!wide && el.scrollHeight > el.clientHeight + 1);
     for (let fs = base; over() && fs > base * .55; fs -= .5) el.style.fontSize = (fs - .5) + 'px';
   });
 }
