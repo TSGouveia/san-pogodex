@@ -2042,6 +2042,7 @@ function formatPokemon(p) {
         releaseDate: p.releaseDate || null,
         mega: Boolean(p.hasMegaEvolution || (p.megaEvolutions && (Array.isArray(p.megaEvolutions) ? p.megaEvolutions.length > 0 : Object.keys(p.megaEvolutions).length > 0)) || (p.assetForms && p.assetForms.some(f => f.form === "MEGA"))),
         gmax: Boolean(p.hasGigantamaxEvolution || (p.assetForms && p.assetForms.some(f => f.form === "GIGANTAMAX"))),
+        shadowAvailable: p.shadowAvailable,
         combatPower: p.combatPower || calculateClientSideCombatPower(p.stats),
         quickMoves: p.quickMoves || {},
         cinematicMoves: p.cinematicMoves || {}
@@ -2199,7 +2200,11 @@ function getBaseListForDexType(dexType = currentDexType) {
         });
         result = expandedResult;
     }
-    // shadow / purified: every Pokémon, as in the lucky, XXL… dexes
+    // shadow / purified: only species with an obtainable Shadow form (scraper flag);
+    // older data without the flag keeps the whole dex
+    if ((dexType === 'shadow' || dexType === 'purified') && result.some(p => p.shadowAvailable !== undefined)) {
+        result = result.filter(p => p.shadowAvailable);
+    }
 
     return result;
 }
@@ -9951,7 +9956,9 @@ function renderFriendOverviewDetails(friendCaughtSet, friendCategories = {}) {
         if (cat.key === 'normal') {
             count = pokemonDatabase.filter(has(friendCaughtSet)).length;
         } else {
-            count = pokemonDatabase.filter(has(new Set(friendCategories[cat.key] || []))).length;
+            const pool = (cat.key === 'shadow' || cat.key === 'purified') ? getBaseListForDexType(cat.key) : pokemonDatabase;
+            total = pool.length;
+            count = pool.filter(has(new Set(friendCategories[cat.key] || []))).length;
         }
 
         const pct = total > 0 ? Math.round((count / total) * 100) : 0;
@@ -12496,6 +12503,7 @@ function renderStatsPane() {
         let targetTotal = totalAll;
         if (cat.key === 'gmax') targetTotal = pokemonDatabase.filter(p => p.gmax).length || 0;
         if (cat.key === 'mega') targetTotal = pokemonDatabase.filter(p => p.mega).length || 0;
+        if (cat.key === 'shadow' || cat.key === 'purified') targetTotal = getBaseListForDexType(cat.key).length || 0;
 
         const count = targetTotal > 0 ? Array.from(set).filter(id => {
             const p = pokemonDatabase.find(poke => poke.id === id || Number(poke.id) === Number(id));

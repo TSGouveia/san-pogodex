@@ -235,6 +235,45 @@ def scrape_released_gmax_from_fandom():
         print(f"  -> Could not scrape Gigantamax list: {e}")
         return set()
 
+def scrape_shadow_dex_numbers():
+    """Dex numbers with at least one obtainable Shadow form.
+
+    Bulbapedia's 'List of Shadow Pokémon in Pokémon GO' (rows carry the dex number,
+    the 'Unobtainable' section — Giovanni/Leader-only — is cut off). Falls back to the
+    Fandom 'List of Shadow Pokémon by release date' (names) if Bulbapedia fails.
+    Returns (set_of_dex_numbers, set_of_lowercase_names).
+    """
+    print("Scraping available Shadow Pokémon...")
+    try:
+        res = requests.get(
+            "https://bulbapedia.bulbagarden.net/w/index.php?title=List_of_Shadow_Pok%C3%A9mon_in_Pok%C3%A9mon_GO&action=raw",
+            headers=HEADERS, timeout=20)
+        res.raise_for_status()
+        text = re.split(r"==+\s*Unobtainable", res.text)[0]
+        text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)  # commented-out (future) rows
+        nums = {int(m.group(1)) for m in re.finditer(r"\{\{lop/shadow/GO\|(\d{4})", text)}
+        if len(nums) > 100:
+            print(f"  -> Bulbapedia: {len(nums)} species with an obtainable Shadow form.")
+            return nums, set()
+    except Exception as e:
+        print(f"  -> Bulbapedia shadow list failed: {e}")
+    try:
+        res = requests.get(
+            "https://pokemongo.fandom.com/api.php",
+            params={"action": "parse", "page": "List of Shadow Pokémon by release date", "prop": "wikitext",
+                    "format": "json", "formatversion": "2", "redirects": "1"},
+            headers=HEADERS, timeout=20)
+        res.raise_for_status()
+        wikitext = res.json().get("parse", {}).get("wikitext", "") or ""
+        names = {m.group(1).strip().lower()
+                 for m in re.finditer(r"\{\{PS?\|([^|}]+)\|[^}]*shadow=t", wikitext)}
+        if len(names) > 100:
+            print(f"  -> Fandom: {len(names)} species with a Shadow form.")
+            return set(), names
+    except Exception as e:
+        print(f"  -> Fandom shadow list failed: {e}")
+    return set(), set()
+
 def scrape_pokedex():
     print("Scraping Raw Pokédex Data...")
     try:
@@ -343,6 +382,15 @@ def scrape_pokedex():
             print(f"  -> Gigantamax from Fandom ({len(gmax_ids)}): {', '.join(gmax_ids)}")
         else:
             print("  -> Keeping pokemon-go-api Gigantamax flags (Fandom unavailable)")
+
+        # Shadow / purified dexes only count species with an obtainable Shadow form
+        shadow_nums, shadow_names = scrape_shadow_dex_numbers()
+        if shadow_nums or shadow_names:
+            for entry in pokedex_data:
+                eng = (entry.get("names", {}).get("English") or "").lower()
+                entry["shadowAvailable"] = entry.get("dexNr") in shadow_nums or eng in shadow_names
+        else:
+            print("  -> No Shadow list available; app falls back to the whole dex")
 
         # Tag entries with unreleased boolean, releaseDate, and calculate standard CP benchmarks
         unreleased_flagged_count = 0
