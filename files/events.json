@@ -953,7 +953,7 @@
         "category": "current",
         "image": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-11-17-duolingo-timed-research-2026/duolingo-timed-research-2026.jpg",
         "link": "https://leekduck.com/events/duolingo-timed-research-2026/",
-        "start": "2026-11-17T10:00:00.000",
+        "start": "2026-11-17T10:00:00.000+0900",
         "end": "2026-12-31T23:59:00.000",
         "eventType": "timed-research",
         "extraData": {
@@ -2130,6 +2130,80 @@
                 {
                     "title": "Special Research",
                     "price": "US$1.99"
+                }
+            ]
+        }
+    },
+    {
+        "eventID": "gigantamax-inteleon-max-battle-day-makeup",
+        "title": "[Makeup] Gigantamax Inteleon Max Battle Day",
+        "type": "",
+        "category": "current",
+        "image": "https://cdn.leekduck.com/assets/img/events/article-images/2027/2027-01-17-gigantamax-inteleon-max-battle-day-makeup/gigantamax-inteleon-max-battle-day-makeup.jpg",
+        "link": "https://leekduck.com/events/gigantamax-inteleon-max-battle-day-makeup/",
+        "start": "2027-01-17T14:00:00.000",
+        "end": "2027-01-17T17:00:00.000",
+        "eventType": "max-battles",
+        "extraData": {
+            "description": [
+                "Gigantamax Inteleon returns on Sunday, January 17, 2027, from 2:00 p.m. to 5:00 p.m. local time . This makeup event is only available in time zones from GMT+8 through GMT+14 .",
+                "Pokémon GO announced this makeup event after technical issues affected Trainers during the December 5 Max Battle Day ."
+            ],
+            "schedule": [
+                {
+                    "label": "Event Time",
+                    "date": "Sunday, January 17, 2027",
+                    "time": "2:00 PM – 5:00 PM"
+                }
+            ],
+            "bonuses": [
+                "Collect up to 1,600 Max Particles",
+                "All Power Spots will host Gigantamax Battles",
+                "Power Spots will refresh more frequently",
+                "More Power Spots will be active",
+                "8× Max Particles from Power Spots",
+                "Up to three Special Trades for the day",
+                "2× Max Particles from exploring",
+                "1/4 the usual walking distance to earn Max Particles"
+            ],
+            "bonusItems": [
+                {
+                    "text": "Collect up to 1,600 Max Particles",
+                    "icon": "maxparticles"
+                },
+                {
+                    "text": "All Power Spots will host Gigantamax Battles",
+                    "icon": "powerspot"
+                },
+                {
+                    "text": "Power Spots will refresh more frequently",
+                    "icon": "powerspot"
+                },
+                {
+                    "text": "More Power Spots will be active",
+                    "icon": "powerspot"
+                },
+                {
+                    "text": "8× Max Particles from Power Spots",
+                    "icon": "maxparticle"
+                },
+                {
+                    "text": "Up to three Special Trades for the day",
+                    "icon": "trade"
+                },
+                {
+                    "text": "2× Max Particles from exploring",
+                    "icon": "maxparticle"
+                },
+                {
+                    "text": "1/4 the usual walking distance to earn Max Particles",
+                    "icon": "maxparticle"
+                }
+            ],
+            "research": [
+                {
+                    "title": "Event Ticket",
+                    "price": ""
                 }
             ]
         }
