@@ -1,56 +1,5 @@
 [
     {
-        "eventID": "minior-showers-geminids-2026",
-        "title": "Minior Showers: Geminids 2026",
-        "type": "",
-        "category": "current",
-        "image": "https://cdn.leekduck.com/assets/img/events/minior-showers-2026.jpg",
-        "link": "https://leekduck.com/events/minior-showers-geminids-2026/",
-        "start": "2026-12-11T17:00:00",
-        "end": "2026-12-16T23:59:00",
-        "extraData": {
-            "description": [
-                "Explore by starlight during the Geminids meteor shower for a chance to encounter Minior in Pokémon GO!",
-                "This Minior Shower runs from December 11, 2026 at 5:00 p.m. to December 16, 2026 at 11:59 p.m. local time ."
-            ],
-            "schedule": [
-                {
-                    "label": "Starts",
-                    "date": "Friday, December 11, 2026",
-                    "time": "5:00 PM"
-                },
-                {
-                    "label": "Ends",
-                    "date": "Wednesday, December 16, 2026",
-                    "time": "11:59 PM"
-                }
-            ],
-            "bonuses": [
-                "Increased Stardust for catching Minior",
-                "Increased chance to encounter Minior from 5:00 p.m. to 9:00 p.m. local time each day"
-            ],
-            "bonusItems": [
-                {
-                    "text": "Increased Stardust for catching Minior",
-                    "icon": "stardust"
-                },
-                {
-                    "text": "Increased chance to encounter Minior from 5:00 p.m. to 9:00 p.m. local time each day",
-                    "icon": "wildgrass"
-                }
-            ],
-            "spawns": [
-                {
-                    "name": "Minior (Meteor Form)",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_000_uk_n_00000000_f_n.png",
-                    "shiny_available": false,
-                    "day": 0,
-                    "rare": false
-                }
-            ]
-        }
-    },
-    {
         "eventID": "pokemonspotlighthour2026-12-17",
         "title": "Bergmite Spotlight Hour",
         "type": "",
@@ -2699,6 +2648,89 @@
                 {
                     "title": "Timed Research Details",
                     "price": ""
+                }
+            ]
+        }
+    },
+    {
+        "eventID": "go-pass-january-2027",
+        "title": "GO Pass: January",
+        "type": "",
+        "category": "current",
+        "image": "https://cdn.leekduck.com/assets/img/events/article-images/2027/2027-01-05-go-pass-january-2027/go-pass-january-2027.jpg",
+        "link": "https://leekduck.com/events/go-pass-january-2027/",
+        "start": "2027-01-05T10:00:00.000",
+        "end": "2027-02-02T10:00:00.000",
+        "eventType": "go-pass",
+        "extraData": {
+            "description": [
+                "Reshiram and the Lucky Trinket ring in the new year on GO Pass: January!",
+                "The GO Pass and GO Pass Deluxe for January will be available from January 5, 2027 at 10:00 am to February 2, 2027 at 10:00 am local time."
+            ],
+            "schedule": [
+                {
+                    "label": "Starts",
+                    "date": "Tuesday, January 5, 2027",
+                    "time": "10:00 AM"
+                },
+                {
+                    "label": "Ends",
+                    "date": "Tuesday, February 2, 2027",
+                    "time": "10:00 AM"
+                }
+            ],
+            "bonuses": [
+                "Increased XP from increasing Friendship levels",
+                "2× Friendship bonus damage in raids",
+                "Open up to 40 Gifts per day",
+                "Receive up to 125 Gifts per day from spinning PokéStop and Gym Photo Discs",
+                "Hold 10 more Gifts in your Item Bag",
+                "2× Daily Adventure Incense duration",
+                "Increased XP and Stardust from hatching Eggs",
+                "Open up to 50 Gifts per day",
+                "Receive up to 150 Gifts per day from spinning PokéStop and Gym Photo Discs",
+                "Hold up to 20 more Gifts in your Item Bag"
+            ],
+            "bonusItems": [
+                {
+                    "text": "Increased XP from increasing Friendship levels",
+                    "icon": "friendship"
+                },
+                {
+                    "text": "2× Friendship bonus damage in raids",
+                    "icon": "friendship"
+                },
+                {
+                    "text": "Open up to 40 Gifts per day",
+                    "icon": "friendgift"
+                },
+                {
+                    "text": "Receive up to 125 Gifts per day from spinning PokéStop and Gym Photo Discs",
+                    "icon": "friendgift"
+                },
+                {
+                    "text": "Hold 10 more Gifts in your Item Bag",
+                    "icon": "friendgift"
+                },
+                {
+                    "text": "2× Daily Adventure Incense duration",
+                    "icon": "dailyincense"
+                },
+                {
+                    "text": "Increased XP and Stardust from hatching Eggs",
+                    "icon": "stardust2xhatch"
+                },
+                {
+                    "text": "Open up to 50 Gifts per day",
+                    "icon": "friendgift"
+                },
+                {
+                    "text": "Receive up to 150 Gifts per day from spinning PokéStop and Gym Photo Discs",
+                    "icon": "friendgift"
+                },
+                {
+                    "text": "Hold up to 20 more Gifts in your Item Bag",
+                    "icon": "friendgift"
                 }
             ]
         }
