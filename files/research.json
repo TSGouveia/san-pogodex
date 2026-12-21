@@ -1,5 +1,167 @@
 [
     {
+        "category": "Winter Holiday 2026 Tasks",
+        "task": "Catch 10 Ice-type Pokémon",
+        "rewards": [
+            {
+                "name": "Swinub",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm220.icon.png",
+                "shiny": true,
+                "min_cp": "288",
+                "max_cp": "317",
+                "combatPower": {
+                    "normal": {
+                        "min": 288,
+                        "max": 317
+                    }
+                }
+            },
+            {
+                "name": "Galarian Darumaka",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm554.fGALARIAN.icon.png",
+                "shiny": true,
+                "min_cp": "576",
+                "max_cp": "618",
+                "combatPower": {
+                    "normal": {
+                        "min": 576,
+                        "max": 618
+                    }
+                }
+            },
+            {
+                "name": "Cubchoo",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm613.icon.png",
+                "shiny": true,
+                "min_cp": "422",
+                "max_cp": "458",
+                "combatPower": {
+                    "normal": {
+                        "min": 422,
+                        "max": 458
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "category": "Winter Holiday 2026 Tasks",
+        "task": "Spin 10 PokéStops or Gyms",
+        "rewards": [
+            {
+                "name": "Alolan Sandshrew",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm27.fALOLA.icon.png",
+                "shiny": true,
+                "min_cp": "516",
+                "max_cp": "554",
+                "combatPower": {
+                    "normal": {
+                        "min": 503,
+                        "max": 540
+                    }
+                }
+            },
+            {
+                "name": "Alolan Vulpix",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm37.fALOLA.icon.png",
+                "shiny": true,
+                "min_cp": "347",
+                "max_cp": "378",
+                "combatPower": {
+                    "normal": {
+                        "min": 347,
+                        "max": 378
+                    }
+                }
+            },
+            {
+                "name": "Cetoddle",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm974.icon.png",
+                "shiny": true,
+                "min_cp": "516",
+                "max_cp": "557",
+                "combatPower": {
+                    "normal": {
+                        "min": 516,
+                        "max": 557
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "category": "Winter Holiday 2026 Tasks",
+        "task": "Send 5 Gifts to friends",
+        "rewards": [
+            {
+                "name": "Delibird",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm225.icon.png",
+                "shiny": true,
+                "min_cp": "433",
+                "max_cp": "469",
+                "combatPower": {
+                    "normal": {
+                        "min": 433,
+                        "max": 469
+                    }
+                }
+            },
+            {
+                "name": "Delibird wearing a holiday ribbon",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm225.fWINTER_2020.icon.png",
+                "shiny": true,
+                "min_cp": "433",
+                "max_cp": "469",
+                "combatPower": null
+            }
+        ]
+    },
+    {
+        "category": "Winter Holiday 2026 Tasks",
+        "task": "Win a raid",
+        "rewards": [
+            {
+                "name": "Galarian Mr. Mime",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm122.fGALARIAN.icon.png",
+                "shiny": true,
+                "min_cp": "838",
+                "max_cp": "886",
+                "combatPower": {
+                    "normal": {
+                        "min": 904,
+                        "max": 954
+                    }
+                }
+            },
+            {
+                "name": "Lapras",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm131.icon.png",
+                "shiny": true,
+                "min_cp": "1076",
+                "max_cp": "1131",
+                "combatPower": {
+                    "normal": {
+                        "min": 1076,
+                        "max": 1131
+                    }
+                }
+            },
+            {
+                "name": "Sneasel",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm215.icon.png",
+                "shiny": true,
+                "min_cp": "831",
+                "max_cp": "879",
+                "combatPower": {
+                    "normal": {
+                        "min": 831,
+                        "max": 879
+                    }
+                }
+            }
+        ]
+    },
+    {
         "category": "Catching Tasks",
         "task": "Catch 7 Pokémon",
         "rewards": [

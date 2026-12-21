@@ -1,100 +1,5 @@
 [
     {
-        "eventID": "clone-special-raid-day-2026",
-        "title": "Clone Special Raid Day",
-        "type": "",
-        "category": "current",
-        "image": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-19-clone-special-raid-day-2026/clone-special-raid-day-2026.jpg",
-        "link": "https://leekduck.com/events/clone-special-raid-day-2026/",
-        "start": "2026-12-19T00:00:00",
-        "end": "2026-12-19T23:59:00",
-        "extraData": {
-            "description": [
-                "Armored Mewtwo and Clone Pokémon return during Clone Special Raid Day on December 19, 2026! This all-day event features Clone Pokémon in raids and Armored Mewtwo from 2:00 p.m. to 5:00 p.m. local time."
-            ],
-            "schedule": [
-                {
-                    "label": "Event Time",
-                    "date": "Saturday, December 19, 2026",
-                    "time": "12:00 AM – 11:59 PM"
-                }
-            ],
-            "bonuses": [
-                "Remote Raid limit increased to 20 from Friday, December 18, at 2:00 a.m. to Sunday, December 20, 2026, at 1:59 a.m. PST",
-                "Receive up to six free Raid Passes from spinning Gym Photo Discs from 12:00 a.m. to 11:59 p.m. local time"
-            ],
-            "bonusItems": [
-                {
-                    "text": "Remote Raid limit increased to 20 from Friday, December 18, at 2:00 a.m. to Sunday, December 20, 2026, at 1:59 a.m. PST",
-                    "icon": "remoteraidpass"
-                },
-                {
-                    "text": "Receive up to six free Raid Passes from spinning Gym Photo Discs from 12:00 a.m. to 11:59 p.m. local time",
-                    "icon": "freeraidpass"
-                }
-            ],
-            "ticketBonuses": [
-                {
-                    "text": "Receive up to 14 Raid Passes from spinning Gym Photo Discs",
-                    "icon": "freeraidpass"
-                },
-                {
-                    "text": "Increased chance to get Rare Candy XL from Raid Battles",
-                    "icon": "rarecandyxl"
-                },
-                {
-                    "text": "50% more XP from Raid Battles",
-                    "icon": "xp"
-                },
-                {
-                    "text": "2× Stardust from Raid Battles",
-                    "icon": "stardust2x"
-                }
-            ],
-            "raids": [
-                {
-                    "name": "Pikachu",
-                    "tier": "1",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_pm0025_00_pgo_copy2019.png",
-                    "shiny_available": false
-                },
-                {
-                    "name": "Venusaur",
-                    "tier": "3",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_pm0003_00_pgo_copy2019.png",
-                    "shiny_available": false
-                },
-                {
-                    "name": "Charizard",
-                    "tier": "3",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_pm0006_00_pgo_copy2019.png",
-                    "shiny_available": false
-                },
-                {
-                    "name": "Blastoise",
-                    "tier": "3",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_pm0009_00_pgo_copy2019.png",
-                    "shiny_available": false
-                },
-                {
-                    "name": "Armored Mewtwo",
-                    "tier": "5",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_pm0150_00_pgo_a.png",
-                    "shiny_available": false
-                }
-            ],
-            "moves": [
-                {
-                    "pokemon": "Armored Mewtwo",
-                    "move": "Psystrike",
-                    "kind": "Charged",
-                    "from": ""
-                }
-            ],
-            "ticketPrice": "US$4.99"
-        }
-    },
-    {
         "eventID": "choose-your-path-daydream-destinations-2026-12-15",
         "title": "Choose Your Path: Daydream Destinations (December 15, 2026)",
         "type": "",
@@ -501,6 +406,27 @@
                     "rare": false
                 },
                 {
+                    "name": "Snorunt",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_361_00.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": false
+                },
+                {
+                    "name": "Snover",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_459_00.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": false
+                },
+                {
+                    "name": "Galarian Darumaka",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_554_31.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": false
+                },
+                {
                     "name": "Vanillite",
                     "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_582_00.png",
                     "shiny_available": true,
@@ -515,18 +441,25 @@
                     "rare": false
                 },
                 {
-                    "name": "Winter Attire Tangela",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-22-winter-holiday-2026/winter-attire-tangela-temp.png",
-                    "shiny_available": false,
+                    "name": "Bergmite",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm712.icon.png",
+                    "shiny_available": true,
                     "day": 0,
                     "rare": false
                 },
                 {
-                    "name": "Winter Attire Paldean Wooper",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-22-winter-holiday-2026/winter-attire-paldean-wooper-temp.png",
-                    "shiny_available": false,
+                    "name": "Winter Attire Tangela",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm114.fWINTER_2026_01.icon.png",
+                    "shiny_available": true,
                     "day": 0,
-                    "rare": false
+                    "rare": true
+                },
+                {
+                    "name": "Winter Attire Paldean Wooper",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm194.fPALDEA_WINTER_2026_01.icon.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": true
                 }
             ],
             "raids": [
@@ -557,7 +490,7 @@
                 {
                     "name": "Winter Attire Tangrowth",
                     "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-22-winter-holiday-2026/winter-attire-tangrowth-temp.png",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm465.fWINTER_2026_01.icon.png",
                     "shiny_available": false
                 },
                 {
@@ -569,7 +502,13 @@
                 {
                     "name": "Winter Attire Clodsire",
                     "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-22-winter-holiday-2026/winter-attire-clodsire-temp.png",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm980.fWINTER_2026_01.icon.png",
+                    "shiny_available": false
+                },
+                {
+                    "name": "Mega Glalie",
+                    "tier": "",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm362.fMEGA.icon.png",
                     "shiny_available": false
                 }
             ],
@@ -2305,18 +2244,18 @@
         "bonus": "2× Evolution XP"
     },
     {
-        "eventID": "max-battle-day-january-2027",
-        "title": "Max Battle Day",
+        "eventID": "gigantamax-toxtricity-max-battle-day-2027",
+        "title": "Gigantamax Toxtricity Max Battle Day",
         "type": "",
         "category": "current",
-        "image": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
-        "link": "https://leekduck.com/events/max-battle-day-january-2027/",
+        "image": "https://cdn.leekduck.com/assets/img/events/article-images/2027/2027-01-23-gigantamax-toxtricity-max-battle-day-2027/gigantamax-toxtricity-max-battle-day.jpg",
+        "link": "https://leekduck.com/events/gigantamax-toxtricity-max-battle-day-2027/",
         "start": "2027-01-23T14:00:00.000",
         "end": "2027-01-23T17:00:00.000",
         "eventType": "max-battles",
         "extraData": {
             "description": [
-                "The Max Battle Day event will take place on January 23, 2027 from 2 pm to 5 pm. Stay tuned for more details."
+                "The Gigantamax Toxtricity Max Battle Day event will take place on January 23, 2027 from 2 pm to 5 pm local time."
             ],
             "schedule": [
                 {
@@ -2324,7 +2263,82 @@
                     "date": "Saturday, January 23, 2027",
                     "time": "2:00 PM – 5:00 PM"
                 }
-            ]
+            ],
+            "bonuses": [
+                "Max Particle collection limit increased to 1,600",
+                "All Power Spots will host Gigantamax Battles",
+                "Power Spots will refresh more frequently",
+                "Additional Power Spots will be active",
+                "8× Max Particles from Power Spots",
+                "Up to three Special Trades for the day",
+                "From January 22 at 4:00 p.m. to January 23 at 8:00 p.m. PST (GMT −8), the daily Remote Raid limit will increase from 10 to 20",
+                "2× Max Particles from exploring*",
+                "1/4 Adventuring distance to receive Max Particles**"
+            ],
+            "bonusItems": [
+                {
+                    "text": "Max Particle collection limit increased to 1,600",
+                    "icon": "maxparticles"
+                },
+                {
+                    "text": "All Power Spots will host Gigantamax Battles",
+                    "icon": "powerspot"
+                },
+                {
+                    "text": "Power Spots will refresh more frequently",
+                    "icon": "powerspot"
+                },
+                {
+                    "text": "Additional Power Spots will be active",
+                    "icon": "powerspot"
+                },
+                {
+                    "text": "8× Max Particles from Power Spots",
+                    "icon": "maxparticle"
+                },
+                {
+                    "text": "Up to three Special Trades for the day",
+                    "icon": "trade"
+                },
+                {
+                    "text": "From January 22 at 4:00 p.m. to January 23 at 8:00 p.m. PST (GMT −8), the daily Remote Raid limit will increase from 10 to 20",
+                    "icon": "remoteraidpass"
+                },
+                {
+                    "text": "2× Max Particles from exploring*",
+                    "icon": "maxparticle"
+                },
+                {
+                    "text": "1/4 Adventuring distance to receive Max Particles**",
+                    "icon": "maxparticle"
+                }
+            ],
+            "ticketBonuses": [
+                {
+                    "text": "2× XP from Max Battles",
+                    "icon": "xp"
+                }
+            ],
+            "bonusNotes": [
+                "*Trainers can collect Max Particles via the Nearby menu each day by exploring. Adventure Sync can help make sure your distance counts! Keep an eye on the Nearby menu for the icon that shows when Max Particles are ready to collect.",
+                "**For these bonuses to apply, Trainers must first collect all Max Particles available in the Nearby menu."
+            ],
+            "spawns": [
+                {
+                    "name": "Gigantamax Toxtricity",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm849.fGIGANTAMAX.icon.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": false
+                }
+            ],
+            "research": [
+                {
+                    "title": "Gigantamax Toxtricity Max Battle Day",
+                    "price": "US$4.99"
+                }
+            ],
+            "ticketPrice": "US$4.99"
         }
     },
     {
