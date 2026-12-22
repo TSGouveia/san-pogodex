@@ -159,12 +159,27 @@ async function getFontCSS(){
   urls.forEach((u, i) => { css = css.split(u).join(datas[i]); });
   return fontCSS = css;
 }
+// Every poster is 9:16. It is laid out at the width where its content fills that shape, then scaled to 1080x1920:
+// little content = narrower (bigger on the image) with large art, a lot = wider with more columns (@container rules).
+// Header and footer keep their size (--k). Returns the layout width, a multiple of 9 so the height is whole.
+function fitFrame(node){
+  const set = W => { node.style.width = W + 'px'; node.style.setProperty('--k', W / 1080); return node.offsetHeight <= W / 9 * 16; };
+  node.classList.remove('fit', 'tall'); node.style.height = 'auto';
+  set(1080);
+  const tall = node.offsetHeight < 1080 * 1.45;
+  node.classList.toggle('tall', tall);
+  let W = tall ? 900 : 999;
+  while (!set(W) && W < 3600) W += 18;
+  node.style.height = W / 9 * 16 + 'px';
+  node.classList.add('fit');
+  return W;
+}
 // JPEG: a poster is 4 to 14 MB as PNG and about 1 MB like this
 async function makeImage(pixelRatio = 2){
   await document.fonts.ready;
-  const node = $('poster');
+  const node = $('poster'), W = fitFrame(node);
   if (typeof fitText === 'function') fitText(node);
-  const opts = { quality: .93, pixelRatio, width: 1080, height: node.offsetHeight };
+  const opts = { quality: .93, pixelRatio, width: W, height: W / 9 * 16, canvasWidth: 1080, canvasHeight: 1920 };
   try { opts.fontEmbedCSS = await getFontCSS(); } catch {}
   await htmlToImage.toJpeg(node, opts).catch(() => {}); // the first pass only warms up fonts and images
   return htmlToImage.toJpeg(node, opts);

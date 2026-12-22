@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
-<link rel="stylesheet" href="ig-common.css?v=1">
-<script src="ig-common.js?v=1"></script>
+<link rel="stylesheet" href="ig-common.css?v=2">
+<script src="ig-common.js?v=2"></script>
 <style>
   /* ---------- Several-day events: bars over the days ---------- */
   .gantt { padding:12px 16px 16px; }
@@ -45,6 +45,14 @@
   .me { z-index:1; min-height:52px; padding:2px 5px 9px; display:flex; flex-direction:column; gap:8px; }
   .mev { --c:#60a5fa; text-align:center; } .mev .sp { display:flex; justify-content:center; flex-wrap:wrap; } .mev .sp img { width:var(--w, 88px); height:var(--w, 88px); object-fit:contain; margin:-3px -5px; filter:drop-shadow(0 4px 4px rgba(0,0,0,.42)); }
   .mev .k { display:inline-block; font-size:13px; font-weight:900; text-transform:uppercase; letter-spacing:.02em; line-height:1.1; color:#111827; background:var(--c); padding:2px 7px 3px; border-radius:5px; margin-top:3px; } .mev .n { font-size:17px; font-weight:900; line-height:1.12; margin-top:3px; overflow-wrap:break-word; } .mev .t { font-size:14px; font-weight:700; color:rgba(255,255,255,.75); }
+
+  /* ---------- 9:16: more columns when there is a lot ---------- */
+  .fit .mon { flex:1; } .fit .mon .mw:not(:first-child) { flex:1 1 auto; grid-template-rows:repeat(calc(var(--rows, 2) - 1), min-content) 1fr; }
+  .fit .wk { flex:1; } .fit .wday { flex:1 1 auto; } .fit .wev { flex:1; }
+  @container (min-width:1330px) {
+    .mb { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); } .mbr { grid-template-columns:60px minmax(0, 1fr) 74px 98px 112px; gap:9px; } .mbr > img { width:60px; height:60px; } .mbn b { font-size:20px; } .wev .mbr .num b { font-size:23px; } .wev .mbr .num b i { font-size:13px; margin-right:3px; } .wev .mbr .num small { font-size:13px; gap:4px; } .wev .mbr .num small img { height:16px; } .wev .mbr .weak { --s:22px; gap:6px; }
+    .rb { grid-template-columns:repeat(3, minmax(0, 1fr)) !important; } .rmg { grid-template-columns:repeat(5, minmax(0, 1fr)) !important; }
+  }
 
   /* ---------- Raid bosses ---------- */
   .rb { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; margin-top:12px; } .rb > :last-child:nth-child(odd) { grid-column:1 / -1; }

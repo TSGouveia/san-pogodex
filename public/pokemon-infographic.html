@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
-<link rel="stylesheet" href="ig-common.css?v=1">
-<script src="ig-common.js?v=1"></script>
+<link rel="stylesheet" href="ig-common.css?v=2">
+<script src="ig-common.js?v=2"></script>
 <style>
   .hero { display:grid; grid-template-columns:minmax(0, 1.16fr) minmax(0, 1fr); gap:20px; min-height:440px; }
   .hi { padding:18px 22px 20px; border-left:14px solid var(--rib); border-radius:6px 14px 14px 6px; display:flex; flex-direction:column; justify-content:center; gap:15px; }
@@ -33,6 +33,7 @@
   .mrow { display:grid; grid-template-columns:92px minmax(0, 1fr); gap:10px; margin-top:12px; align-items:start; } .mrow > span { font-size:19px; font-weight:700; font-style:italic; color:rgba(255,255,255,.72); padding-top:7px; }
   .chips { display:flex; flex-wrap:wrap; gap:9px; } .chip { --t:#888; display:inline-flex; align-items:center; gap:8px; border-radius:99px; padding:5px 16px 6px 6px; font-size:19px; font-weight:700; background:linear-gradient(90deg, color-mix(in srgb, var(--t) 55%, rgba(8,14,26,.3)), rgba(255,255,255,.08)); } .chip .tys { --s:26px; } .chip .tys img { box-shadow:none; }
   .chip small { font-size:14px; font-weight:900; } .chip.plain { padding:6px 17px 7px; background:rgba(255,255,255,.12); }
+  .fit > .hero { flex-grow:1; } .tall .hero { grid-template-columns:none; grid-template-rows:minmax(560px, 1fr) auto; } .tall .ha { order:-1; } .tall .ha .main { height:96%; } .tall .ha .shy { width:240px; } .tall .ha .shy img { width:230px; height:210px; }
   /* Evolution tree */
   .evo { margin-top:12px; display:flex; justify-content:center; }
   .et { display:flex; align-items:center; justify-content:center; }

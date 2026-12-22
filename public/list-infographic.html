@@ -7,11 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
-<link rel="stylesheet" href="ig-common.css?v=1">
-<script src="ig-common.js?v=1"></script>
+<link rel="stylesheet" href="ig-common.css?v=2">
+<script src="ig-common.js?v=2"></script>
 <style>
   .tg { display:grid; gap:12px; margin-top:12px; grid-template-columns:repeat(var(--c), minmax(0, 1fr)); }
-  .tg .tile { width:100%; height:auto; aspect-ratio:1 / 1.2; }
+  .tg .tile { width:100%; height:auto; min-height:var(--th, 150px); }
   .tg .tile b { font-size:var(--fs, 18px); white-space:nowrap; overflow:hidden; }
   .tg .tile img { height:74%; }
   .tg .tile .rt { position:absolute; left:6px; top:6px; background:rgba(0,0,0,.5); border-radius:99px; padding:2px 10px 3px; font-size:var(--rs, 16px); font-weight:900; font-style:normal; }
@@ -20,9 +20,14 @@
   .egg { display:grid; grid-template-columns:136px minmax(0, 1fr); gap:16px; padding:14px 16px; align-items:center; }
   .ek { text-align:center; } .ek svg { width:78px; height:96px; display:block; margin:0 auto 6px; filter:drop-shadow(0 5px 7px rgba(0,0,0,.4)); }
   .ek b { display:block; font-size:30px; font-weight:900; line-height:1; } .ek span { display:block; font-size:16px; font-weight:700; font-style:italic; color:rgba(255,255,255,.8); margin-top:5px; line-height:1.15; }
-  .egg .tg { margin-top:0; gap:10px; } .egg .tile { aspect-ratio:1 / 1.3; } .egg .tile img { height:64%; }
+  .egg .tg { margin-top:0; gap:10px; } .egg .tile img { height:64%; }
   .egg .tile b { bottom:27px; } .egg .tile .cp { position:absolute; left:0; right:0; bottom:7px; text-align:center; font-size:15px; font-weight:700; color:#9be1ff; }
   .egg .tile .rr { position:absolute; left:6px; top:6px; font-size:13px; font-weight:900; background:#b45309; border-radius:99px; padding:1px 8px 2px; }
+
+  /* ---------- 9:16: more columns when there is a lot ---------- */
+  .fit > .egg { flex:1 0 auto; align-items:stretch; } .ek { align-self:center; } .egg .tg { grid-template-columns:repeat(auto-fill, minmax(116px, 1fr)); grid-auto-rows:1fr; --th:152px; }
+  .fit > .sec:has(.tg) { flex:var(--g, 1) 0 auto; display:flex; flex-direction:column; } .sec > .tg { flex:1; grid-auto-rows:1fr; }
+  @container (min-width:1200px) { .grs { grid-template-columns:repeat(3, minmax(0, 1fr)) !important; } }
 
   /* ---------- Rocket ---------- */
   .ld { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
@@ -55,8 +60,8 @@ function spawnsHTML(d){
   const pct = v => `${v >= 1 ? v.toFixed(1) : v.toFixed(2)}%`;
   const rate = x => `<span class="rt">${pct(x.rate)}</span>`, big = d.list.slice(0, 10), rest = d.list.slice(10);
   const share = l => Math.round(l.reduce((n, x) => n + x.rate, 0));
-  return `<div class="pn sec"><span class="cap">Most common <small>${share(big)}% of all wild spawns</small></span><div class="tg" style="--c:5;--fs:21px;--rs:19px">${big.map(x => tile(x, rate(x))).join('')}</div></div>
-    ${rest.length ? `<div class="pn sec"><span class="cap">Also around <small>another ${share(rest)}%</small></span><div class="tg" style="--c:7;--fs:16px;--rs:14px">${rest.map(x => tile(x, rate(x))).join('')}</div></div>` : ''}
+  return `<div class="pn sec"><span class="cap">Most common <small>${share(big)}% of all wild spawns</small></span><div class="tg" style="--c:5;--fs:21px;--rs:19px;--th:205px">${big.map(x => tile(x, rate(x))).join('')}</div></div>
+    ${rest.length ? `<div class="pn sec"><span class="cap">Also around <small>another ${share(rest)}%</small></span><div class="tg" style="--c:7;--fs:16px;--rs:14px;--th:146px">${rest.map(x => tile(x, rate(x))).join('')}</div></div>` : ''}
     ${d.megas.length ? `<div class="pn sec"><span class="cap">Best Megas for extra Candy <small>share of today's spawns that get the bonus</small></span><div class="cards" style="--c:3">${d.megas.map(m => `
       <div class="cd" style="--t:${tcol(m.types[0])}">${pic(m)}<div class="ct"><div class="cn">${esc(m.name)}</div><div class="cs"><b>${Math.round(m.share)}%</b>${tys(m.types)}</div></div></div>`).join('')}</div></div>` : ''}`;
 }
