@@ -1,6 +1,5 @@
 import os
 import json
-import requests
 import datetime
 import sys
 
@@ -20,11 +19,7 @@ from scrapers.scrape_mega_attacks import scrape_mega_attacks
 from scrapers.scrape_pvp import scrape_pvp
 from scrapers.scrape_pvp_rankings import scrape_pvp_rankings
 from scrapers.scrape_pve_rankings import scrape_pve_rankings
-from scrapers.cp_utils import load_pokedex_map, get_pokedex_stats, get_cp_for_level
-
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-}
+from scrapers.scrape_spawns import scrape_spawns
 
 def ensure_files_dir():
     paths = [
@@ -49,41 +44,6 @@ def save_json(filename, data):
         min_filepath = filepath.replace(".json", ".min.json")
         with open(min_filepath, "w", encoding="utf-8") as f:
             json.dump(data, f, separators=(",", ":"), ensure_ascii=False)
-
-def scrape_spawns():
-    print("Scraping Wild Spawns from shungo.app...")
-    url = "https://shungo.app/api/shungo/data/spawns"
-    poke_map = load_pokedex_map()
-    try:
-        r = requests.get(url, headers=HEADERS, timeout=15)
-        if r.status_code == 200:
-            data = r.json()
-            items = data.get("result", []) if isinstance(data, dict) else (data if isinstance(data, list) else [])
-            spawns = []
-            for item in items:
-                if isinstance(item, list) and len(item) >= 4:
-                    dex_nr = item[0]
-                    spawn_obj = {
-                        "dexNr": dex_nr,
-                        "internalFormId": item[1],
-                        "spawnRate": item[2],
-                        "canBeShiny": bool(item[3])
-                    }
-                    stats = get_pokedex_stats(poke_map, dex_nr)
-                    if stats:
-                        cp_norm = get_cp_for_level(stats["atk"], stats["def"], stats["sta"], level=30, min_iv=0)
-                        spawn_obj["combatPower"] = {"normal": cp_norm}
-                    spawns.append(spawn_obj)
-            print(f"Successfully scraped {len(spawns)} wild spawns with CP calculations!")
-            return spawns
-        else:
-            print(f"Failed to fetch spawns: {r.status_code}")
-            return []
-    except Exception as e:
-        print(f"Error scraping spawns: {e}")
-        return []
-
-
 
 def main():
     print("=== STARTING SCRAPEDDUCK MAIN ORCHESTRATOR ===")
@@ -130,9 +90,10 @@ def main():
     buddy_distances = scrape_buddy_distances()
     save_json("buddyDistances.json", buddy_distances)
 
-    # 10. Scrape Wild Spawns
+    # 10. Scrape Wild Spawns (today's, from SnackNap); on failure keep the previous data
     spawns = scrape_spawns()
-    save_json("spawns.json", spawns)
+    if spawns:
+        save_json("spawns.json", spawns)
 
     # 11. Scrape Mega Attacks
     mega_attacks = scrape_mega_attacks()
