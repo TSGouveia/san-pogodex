@@ -1856,7 +1856,11 @@ function buildPokebattlerMaxUrl(bossName) {
                         spawnRate: spawnRate,
                         shiny: canBeShiny,
                         pokemon: matchedPoke || null,
-                        name: matchedPoke ? matchedPoke.name : `Pokémon #${dexNr}`
+                        // Forms with other types (Galarian Darumaka) are separate entries with their own name / types / art
+                        name: item.name || (matchedPoke ? matchedPoke.name : `Pokémon #${dexNr}`),
+                        types: Array.isArray(item.types) ? item.types : (matchedPoke ? matchedPoke.types : null),
+                        formImg: item.types ? (item.asset_url || null) : null,
+                        key: item.types ? `${dexNr}-${item.types.join('-')}` : String(dexNr)
                     });
                 } else if (Array.isArray(item) && item.length >= 4) {
                     const dexNr = item[0];
@@ -1871,7 +1875,10 @@ function buildPokebattlerMaxUrl(bossName) {
                         spawnRate: spawnRate,
                         shiny: canBeShiny,
                         pokemon: matchedPoke || null,
-                        name: matchedPoke ? matchedPoke.name : `Pokémon #${dexNr}`
+                        name: matchedPoke ? matchedPoke.name : `Pokémon #${dexNr}`,
+                        types: matchedPoke ? matchedPoke.types : null,
+                        formImg: null,
+                        key: String(dexNr)
                     });
                 }
             });
@@ -4423,8 +4430,7 @@ function loadObtainingTab(poke) {
     });
 
     // 6. Dynamic Active Rotation Check: Wild Spawns (Only show if spawnRate >= 0.5%)
-    const activeSpawn = liveSpawns.find(s => Number(s.dexNr) === Number(poke.id) || (s.name && s.name.toLowerCase() === poke.name.toLowerCase()));
-    if (activeSpawn && activeSpawn.spawnRate >= 0.5) {
+    liveSpawns.filter(s => Number(s.dexNr) === Number(poke.id) && s.spawnRate >= 0.5).forEach(activeSpawn => {
         const isHighChance = activeSpawn.spawnRate >= 1.0;
         const spawnCard = document.createElement('div');
         spawnCard.className = 'obtain-card active-rotation-link';
@@ -4444,7 +4450,7 @@ function loadObtainingTab(poke) {
             </div>
             <div class="obtain-card-content" style="flex-grow: 1;">
                 <h4 style="color: ${isHighChance ? '#4ade80' : '#f5a623'}; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-                    Wild Spawn ${badgeHtml}
+                    Wild Spawn${activeSpawn.name !== poke.name ? `: ${activeSpawn.name}` : ''} ${badgeHtml}
                 </h4>
                 <p>${descText}</p>
             </div>
@@ -4458,10 +4464,10 @@ function loadObtainingTab(poke) {
             if (rotationsTabBtn) rotationsTabBtn.click();
             const spawnsSubnavBtn = document.querySelector('.subnav-btn[data-target="rotations-spawns-section"]');
             if (spawnsSubnavBtn) spawnsSubnavBtn.click();
-            jumpToRotationTarget(`spawn-${activeSpawn.dexNr}`);
+            jumpToRotationTarget(`spawn-${activeSpawn.key}`);
         });
         container.appendChild(spawnCard);
-    }
+    });
 
     poke.obtaining.forEach(opt => {
         // Skip adding static placeholders if we already have the active card to prevent duplication
@@ -5001,12 +5007,12 @@ function renderEventRecommendedMegas(featuredPokes, dayLabel = '') {
 }
 
 function renderRecommendedMegas() {
-    const spawns = liveSpawns.filter(s => s.pokemon && Array.isArray(s.pokemon.types));
+    const spawns = liveSpawns.filter(s => s.pokemon && Array.isArray(s.types));
     const totalRate = spawns.reduce((sum, s) => sum + (s.spawnRate || 0), 0);
     if (!spawns.length || totalRate <= 0) return '';
 
     const scored = collectReleasedMegaForms().map(m => {
-        const matched = spawns.filter(s => s.pokemon.types.some(t => m.boostTypes.includes(safeLower(t))));
+        const matched = spawns.filter(s => s.types.some(t => m.boostTypes.includes(safeLower(t))));
         const rate = matched.reduce((sum, s) => sum + (s.spawnRate || 0), 0);
         // Tie-breaker: boosted spawns you still need candy / catches for
         const needRate = matched.filter(s => isPokemonMissing(s.pokemon) || familyNeedsCandies(s.pokemon) || needsCandies(s.pokemon))
@@ -5021,9 +5027,9 @@ function renderRecommendedMegas() {
 
     const cards = top.map((m, i) => {
         const typeBadges = m.types.map(t => `<span class="type-badge type-${t}" style="font-size:0.6rem; padding:1px 6px;">${t}</span>`).join(' ') + m.boostTypes.filter(t => !m.types.includes(t)).map(t => `<span class="type-badge type-${t}" title="Bonus type" style="font-size:0.6rem; padding:1px 6px; opacity:0.75; border:1px dashed rgba(255,255,255,0.6);">+${t}</span>`).join(' ');
-        const boostedDex = [...new Set(m.matched.map(s => String(s.dexNr)))].join(',');
+        const boostedKeys = [...new Set(m.matched.map(s => s.key))].join(',');
         return `
-            <div class="recommended-mega-card" data-dex="${m.basePoke.id}" data-boosted="${boostedDex}"
+            <div class="recommended-mega-card" data-dex="${m.basePoke.id}" data-boosted="${boostedKeys}"
                  style="display:flex; align-items:center; gap:0.6rem; padding:0.6rem 0.75rem; border-radius:12px; cursor:pointer;
                         background:rgba(255,255,255,0.04);
                         border:1px solid rgba(255,255,255,0.08);">
@@ -5085,11 +5091,13 @@ function renderWildSpawns() {
         let imgUrl = '';
         imgUrl = poke ? getActivePokemonImageUrl(poke) : ((currentDexType === "shiny") ? `${POKE_SPRITE_SHINY_BASE_URL}/${s.dexNr}.png` : `${POKE_SPRITE_BASE_URL}/${s.dexNr}.png`);
 
+        if (s.formImg) imgUrl = (currentDexType === 'shiny') ? s.formImg.replace('/official-artwork/', '/official-artwork/shiny/') : s.formImg;
+
         const rateVal = (typeof s.spawnRate === 'number') ? s.spawnRate.toFixed(2) : (parseFloat(s.spawnRate) || 0).toFixed(2);
         const rateBadge = `<div><i class="fa-solid fa-location-dot" style="font-size:0.65rem; opacity:0.7;"></i> <span>Spawn Rate: <strong style="color: var(--accent-color);">${rateVal}%</strong></span></div>`;
 
         html += `
-            <div class="spawn-card rotation-card-item theme-blue ${highlightClass} spawn-animation" data-dex="${s.dexNr}" data-scroll-target="spawn-${s.dexNr}">
+            <div class="spawn-card rotation-card-item theme-blue ${highlightClass} spawn-animation" data-dex="${s.dexNr}" data-spawn-key="${s.key}" data-scroll-target="spawn-${s.key}">
                 ${s.shiny ? shinySparkleSvg : ''}
                 <div class="rotation-badges">
                     ${isTransferred ? '<span class="transferred-rotation-badge"><i class="fa-solid fa-arrows-spin"></i> Transferred</span>' : (isMissing ? '<span class="missing-rotation-badge"><i class="fa-solid fa-crosshairs"></i> Missing</span>' : '')}
@@ -5118,7 +5126,7 @@ function renderWildSpawns() {
             const boosted = new Set(wasSelected ? [] : card.dataset.boosted.split(','));
             if (!wasSelected) { card.classList.add('selected'); card.style.outline = '2px solid #ec4899'; }
             grid.querySelectorAll('.spawn-card').forEach(sc => {
-                const hit = boosted.has(sc.dataset.dex);
+                const hit = boosted.has(sc.dataset.spawnKey);
                 sc.style.opacity = wasSelected || hit ? '' : '0.3';
                 sc.style.boxShadow = !wasSelected && hit ? '0 0 0 2px #ec4899' : '';
             });
@@ -12865,7 +12873,7 @@ function renderToDoPane() {
                     const isTransf = (currentDexType === 'normal') && isPokemonTransferred(matched);
                     const isMiss = isMissingInActiveCategory(matched) && !isTransf;
                     const isCandy = familyNeedsCandies(matched, { caught: activeSet }) || needsCandies(matched, { caught: activeSet });
-                    const key = `spawn-${s.dexNr}`;
+                    const key = `spawn-${s.key}`;
                     const formattedRate = rate.toFixed(1) + '%';
 
                     if (isTransf) {
