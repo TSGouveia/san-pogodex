@@ -1155,7 +1155,6 @@ function findPokemonByName(name) {
 }
 
 function normalizeRocketLineups(rawRocket) {
-    console.log("🔍 [DEBUG] Raw Rocket Data received:", rawRocket);
     if (!rawRocket) return {};
     if (!Array.isArray(rawRocket)) {
         return typeof rawRocket === 'object' ? rawRocket : {};
@@ -1205,7 +1204,6 @@ function normalizeRocketLineups(rawRocket) {
 
         map[name] = slots;
     });
-    console.log("🔍 [DEBUG] Normalized Rocket Map:", map);
     return map;
 }
 
@@ -1390,7 +1388,6 @@ async function loadPokedex() {
 
         // Fetch scraped data directly from GitHub CDN (data branch)
         const dbScrapedData = await loadScrapedDataFromCdn();
-        console.log("🔍 [DEBUG] Scraped data from GitHub CDN:", dbScrapedData);
 
         const isNonEmpty = (val) => {
             if (!val) return false;
@@ -1408,13 +1405,13 @@ async function loadPokedex() {
             throw new Error("Could not connect to CDN data storage.");
         }
 
-        if (isNonEmpty(dbScrapedData.eggs)) { rawEggs = dbScrapedData.eggs; console.log("🔍 [DEBUG] rawEggs loaded:", rawEggs); }
+        if (isNonEmpty(dbScrapedData.eggs)) { rawEggs = dbScrapedData.eggs; }
         if (isNonEmpty(dbScrapedData.raids)) rawRaids = dbScrapedData.raids;
         if (isNonEmpty(dbScrapedData.research)) rawResearch = dbScrapedData.research;
-        if (isNonEmpty(dbScrapedData.rocketLineups)) { liveRocket = normalizeRocketLineups(dbScrapedData.rocketLineups); console.log("🔍 [DEBUG] liveRocket loaded:", liveRocket); }
+        if (isNonEmpty(dbScrapedData.rocketLineups)) { liveRocket = normalizeRocketLineups(dbScrapedData.rocketLineups); }
         if (isNonEmpty(dbScrapedData.promoCodes)) { rawPromoCodes = dbScrapedData.promoCodes; updatePromoCodesBadge(); }
         if (isNonEmpty(dbScrapedData.events)) rawEvents = dbScrapedData.events;
-        if (isNonEmpty(dbScrapedData.partyChallenges)) { partyRewardsData = dbScrapedData.partyChallenges; console.log("🔍 [DEBUG] partyRewardsData loaded:", partyRewardsData); }
+        if (isNonEmpty(dbScrapedData.partyChallenges)) { partyRewardsData = dbScrapedData.partyChallenges; }
         if (isNonEmpty(dbScrapedData.buddyDistances)) buddyDistances = dbScrapedData.buddyDistances;
         if (isNonEmpty(dbScrapedData.megaAttacks)) megaAttacksDatabase = dbScrapedData.megaAttacks;
         if (isNonEmpty(dbScrapedData.pvp)) rawPvpSeason = dbScrapedData.pvp;
@@ -1525,7 +1522,6 @@ async function loadPokedex() {
                 });
             });
         }
-        console.log("🔍 [DEBUG] Parsed liveEggs count:", liveEggs.length);
 
 function buildPokebattlerRaidUrl(bossName, tier = null) {
     if (!bossName) return 'https://www.pokebattler.com/raids';
@@ -1641,7 +1637,8 @@ function buildPokebattlerMaxUrl(bossName) {
 
             return {
                 idName: matchedPoke ? matchedPoke.idName : cleanName,
-                name: cleanName,
+                // Pokédex spelling when only the punctuation differs ("Ho Oh" -> "Ho-Oh", "Type Null" -> "Type: Null")
+                name: matchedPoke && IG_SQUASH(matchedPoke.name) === IG_SQUASH(cleanName) ? matchedPoke.name : cleanName,
                 tier: tier,
                 image: boss.image || '',
                 cp: boss.combatPower || null,
@@ -3017,6 +3014,9 @@ function setupEventListeners() {
             
             rotationsSubnav.querySelectorAll('.subnav-btn').forEach(btn => btn.classList.remove('active'));
             targetBtn.classList.add('active');
+            // On phones the subnav scrolls sideways: keep the open tab in view (also when a jump opened it)
+            const navBox = rotationsSubnav.getBoundingClientRect(), btnBox = targetBtn.getBoundingClientRect();
+            rotationsSubnav.scrollBy({ left: btnBox.left + btnBox.width / 2 - (navBox.left + navBox.width / 2), behavior: 'smooth' });
             
             const targetSectionId = targetBtn.dataset.target;
             const sections = document.querySelectorAll('#rotations-pane .rotation-section');
@@ -4038,6 +4038,15 @@ function closeModal() {
     activeModalPokemonId = null;
 }
 
+// "lvl5" -> "Tier 5", "shadow_lvl3" -> "Shadow Tier 3", "Mega Raids" -> "Mega Raid"; other tiers are kept
+function getRaidTierLabel(tier) {
+    const t = String(tier || 'Raid');
+    if (/super mega/i.test(t)) return 'Super Mega Raid';
+    if (/mega/i.test(t)) return 'Mega Raid';
+    const label = t.replace(/^shadow[_\s]*/i, '').replace(/^lvl/i, 'Tier ');
+    return /shadow/i.test(t) ? `Shadow ${label}` : label;
+}
+
 function jumpToRotationTarget(targetId) {
     setTimeout(() => {
         const element = document.querySelector(`[data-scroll-target="${targetId}"]`);
@@ -4056,6 +4065,9 @@ function jumpToRotationTarget(targetId) {
 }
 
 function loadObtainingTab(poke) {
+    // Whole-name match: "Mega Mewtwo X" is Mewtwo, not Mew
+    const isThisPokemon = name => { const found = findPokemonByName(name); return Boolean(found) && String(found.id) === String(poke.id); };
+
     const container = document.getElementById('obtaining-methods');
     container.innerHTML = '';
 
@@ -4137,7 +4149,7 @@ function loadObtainingTab(poke) {
     // 1. Dynamic Active Rotation Check: Raids
     const activeRaid = liveRaids.find(r => 
         (r.name && r.name.toLowerCase() === poke.name.toLowerCase()) || 
-        (r.name && r.name.toLowerCase().includes(poke.name.toLowerCase()))
+        isThisPokemon(r.name)
     );
     if (activeRaid) {
         const raidCard = document.createElement('div');
@@ -4146,16 +4158,7 @@ function loadObtainingTab(poke) {
         raidCard.style.border = '1px solid rgba(167, 139, 250, 0.4)';
         raidCard.style.background = 'linear-gradient(135deg, rgba(167, 139, 250, 0.08), var(--bg-tertiary))';
         
-        let tierLabel = activeRaid.tier || 'Raid';
-        if (tierLabel.startsWith('lvl')) {
-            tierLabel = 'Tier ' + tierLabel.substring(3);
-        } else if (tierLabel.toLowerCase().includes('super mega')) {
-            tierLabel = 'Super Mega Raid';
-        } else if (tierLabel.toLowerCase().includes('mega')) {
-            tierLabel = 'Mega Raid';
-        } else if (tierLabel.toLowerCase().includes('shadow')) {
-            tierLabel = 'Shadow ' + tierLabel.replace('shadow_', '').replace('lvl', 'Tier ');
-        }
+        const tierLabel = getRaidTierLabel(activeRaid.tier);
         
         let estBadge = '';
         
@@ -4179,7 +4182,7 @@ function loadObtainingTab(poke) {
             if (rotationsTabBtn) rotationsTabBtn.click();
             const raidsSubnavBtn = document.querySelector('.subnav-btn[data-target="rotations-raids-section"]');
             if (raidsSubnavBtn) raidsSubnavBtn.click();
-            const targetKey = `raid-${poke.name.toLowerCase().replace(/\s+/g, '-')}-${(activeRaid.tier || '').toLowerCase().replace(/[^a-z0-9]/g, '')}`;
+            const targetKey = `raid-${safeLower(activeRaid.name).replace(/\s+/g, '-')}-${(activeRaid.tier || '').toLowerCase().replace(/[^a-z0-9]/g, '')}`;
             jumpToRotationTarget(targetKey);
         });
         container.appendChild(raidCard);
@@ -4187,7 +4190,7 @@ function loadObtainingTab(poke) {
 
     // 1.5 Dynamic Active Rotation Check: Max Battles
     const activeMaxBattle = liveMaxBattles.find(m => 
-        (m.name && m.name.toLowerCase().includes(poke.name.toLowerCase())) ||
+        isThisPokemon(m.name) ||
         (m.idName && poke.idName && m.idName.toLowerCase() === poke.idName.toLowerCase())
     );
     if (activeMaxBattle) {
@@ -4275,7 +4278,7 @@ function loadObtainingTab(poke) {
                 task.rewards.forEach(reward => {
                     const rewardNameLower = (reward.name || '').toLowerCase();
                     const pokeNameLower = (poke.name || '').toLowerCase();
-                    const nameMatches = rewardNameLower === pokeNameLower || rewardNameLower.includes(pokeNameLower);
+                    const nameMatches = isThisPokemon(rewardNameLower);
                     const dexMatches = reward.dex && String(reward.dex) === String(poke.id);
                     if (reward.type === 'encounter' && (nameMatches || dexMatches)) {
                         activeQuests.push(task.text);
@@ -8812,7 +8815,7 @@ function renderCandiesPane() {
                         <h3 class="family-title">
                             ${displayTitle}
                             ${hasReleasingSoon ? `<span class="releasing-soon-badge-tag" style="margin-left: 6px; vertical-align: middle; color: #ff8c66; font-size: 0.85rem;" title="Upcoming Debut: ${family.base.releaseDate || 'Soon'}"><i class="fa-solid fa-hourglass-half"></i></span>` : (hasUnreleasedMember ? `<span class="unreleased-badge-tag" style="margin-left: 6px; vertical-align: middle;" title="Unreleased"><i class="fa-solid fa-lock"></i></span>` : '')}
-                            ${isShinyView && !canPokemonBeShiny(family.base) ? `<span class="no-shiny-available-badge" title="Shiny não disponível no Pokémon GO"><i class="fa-solid fa-lock"></i> Sem Shiny</span>` : ''}
+                            ${isShinyView && !canPokemonBeShiny(family.base) ? `<span class="no-shiny-available-badge" title="Shiny not available in Pokémon GO"><i class="fa-solid fa-lock"></i> No Shiny</span>` : ''}
                             <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.65rem; opacity: 0.4; margin-left: 3px;"></i>
                         </h3>
                         <div class="family-buddy-dist">${buddyDist !== undefined ? `Buddy: ${buddyDist} km/candy` : 'Buddy distance: Unknown'}</div>
@@ -8853,7 +8856,7 @@ function renderCandiesPane() {
                     
                     let stageDisplayName = isBase ? displayTitle : member.name;
                     const stageCanShiny = canPokemonBeShiny(member);
-                    const shinyWarningTag = (isShinyView && !stageCanShiny) ? `<span class="no-shiny-available-badge" style="margin-left: 4px; font-size: 0.58rem; padding: 1px 4px;" title="Shiny não disponível no Pokémon GO"><i class="fa-solid fa-lock"></i> Sem Shiny</span>` : '';
+                    const shinyWarningTag = (isShinyView && !stageCanShiny) ? `<span class="no-shiny-available-badge" style="margin-left: 4px; font-size: 0.58rem; padding: 1px 4px;" title="Shiny not available in Pokémon GO"><i class="fa-solid fa-lock"></i> No Shiny</span>` : '';
 
                     const stageClass = isReleasingSoonMember ? 'releasing-soon-stage' : (isUnreleasedMember ? 'unreleased-stage' : '');
                     const stageIcon = isMemberTransf ? 'fa-right-left' : (isCaught ? 'fa-circle-check' : (isReleasingSoonMember ? 'fa-hourglass-half' : (isUnreleasedMember ? 'fa-lock' : 'fa-circle-xmark')));
@@ -12746,23 +12749,14 @@ function renderToDoPane() {
             const matched = pokemonDatabase.find(p => p.idName && raidIdName && safeLower(p.idName) === raidIdName) || 
                             pokemonDatabase.find(p => p.name && raidName && safeLower(p.name) === raidName);
             if (matched) {
-                let tierLabel = String(raid.tier || 'Raid');
-                if (tierLabel.startsWith('lvl')) {
-                    tierLabel = 'Tier ' + tierLabel.substring(3);
-                } else if (safeLower(tierLabel).includes('super mega')) {
-                    tierLabel = 'Super Mega Raid';
-                } else if (safeLower(tierLabel).includes('mega')) {
-                    tierLabel = 'Mega Raid';
-                } else if (safeLower(tierLabel).includes('shadow')) {
-                    tierLabel = 'Shadow ' + tierLabel.replace('shadow_', '').replace('lvl', 'Tier ');
-                }
+                const tierLabel = getRaidTierLabel(raid.tier);
                 
                 const isTransf = (currentDexType === 'normal') && isPokemonTransferred(matched);
                 const isMissSpecies = isMissingInActiveCategory(matched) && !isTransf;
                 const isMissForm = isMegaOrGmaxFormMissing(raid.name, matched);
                 const isMiss = isMissSpecies;
                 const isCandy = familyNeedsCandies(matched, { caught: activeSet }) || needsCandies(matched, { caught: activeSet });
-                const key = `raid-${safeLower(matched.name).replace(/\s+/g, '-')}-${safeLower(raid.tier).replace(/[^a-z0-9]/g, '')}`;
+                const key = `raid-${raidName.replace(/\s+/g, '-')}-${safeLower(raid.tier).replace(/[^a-z0-9]/g, '')}`;
 
                 if (isTransf) {
                     addPriority(matched, 'Transferred', 'Raid', `Raid Boss (${tierLabel})`, 'rotations-raids-section', key, raid.name);
@@ -13009,7 +13003,10 @@ function renderToDoPane() {
     };
 
     const buildItemHtml = (item) => {
-        const displayName = item.formName || item.poke.name;
+        // Costume raid bosses: base name plus a Costume tag, like on the raid cards
+        const costumeInfo = item.source === 'Raid' ? getRaidCostumeInfo(item.formName) : null;
+        const displayName = costumeInfo ? costumeInfo.baseName : (item.formName || item.poke.name);
+        const costumeTag = costumeInfo ? `<span class="raid-costume-badge" style="margin: 0; align-self: center; font-size: 0.58rem; padding: 1px 6px;" title="${item.formName}"><i class="fa-solid fa-hat-wizard"></i> Costume</span>` : '';
         let imgUrl = getPokemonImageUrl(displayName, item.poke) || item.poke.img;
         if (isShinyView) {
             const pokeApiId = getRegionalFormPokeApiId(displayName) || (Number(item.poke.id) === 999 ? 10263 : item.poke.id);
@@ -13042,7 +13039,7 @@ function renderToDoPane() {
 
         const canShiny = canPokemonBeShiny(item.poke);
         const shinyBadgeHtml = (isShinyView && !canShiny) 
-            ? `<span class="no-shiny-available-badge" style="font-size: 0.58rem; padding: 1px 4px;" title="Shiny não disponível no Pokémon GO"><i class="fa-solid fa-lock"></i> Sem Shiny</span>` 
+            ? `<span class="no-shiny-available-badge" style="font-size: 0.58rem; padding: 1px 4px;" title="Shiny not available in Pokémon GO"><i class="fa-solid fa-lock"></i> No Shiny</span>` 
             : '';
 
         const div = document.createElement('div');
@@ -13054,7 +13051,7 @@ function renderToDoPane() {
                 <img src="${thumb(imgUrl)}" loading="lazy" style="width: 38px; height: 38px; object-fit: contain;" onerror="this.src='${item.poke.img || 'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 opacity=%220.25%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22none%22 stroke=%22%23cbd5e1%22 stroke-width=%228%22/><line x1=%2210%22 y1=%2250%22 x2=%2290%22 y2=%2250%22 stroke=%22%23cbd5e1%22 stroke-width=%228%22/></svg>'}'">
                 <div>
                     <h4 style="font-size: 0.9rem; font-weight: 700; color: var(--text-primary); margin: 0; display: flex; align-items: center; gap: 6px;">
-                        ${displayName} ${shinyBadgeHtml} <span style="font-size: 0.62rem; background: ${badgeColor}; color: ${badgeTextColor}; padding: 1px 5px; border-radius: 4px; font-weight: 800; display: inline-flex; align-items: center; gap: 3px;">${badgeIcon} ${badgeText}</span>
+                        ${displayName} ${costumeTag} ${shinyBadgeHtml} <span style="font-size: 0.62rem; background: ${badgeColor}; color: ${badgeTextColor}; padding: 1px 5px; border-radius: 4px; font-weight: 800; display: inline-flex; align-items: center; gap: 3px;">${badgeIcon} ${badgeText}</span>
                     </h4>
                     <p style="font-size: 0.78rem; color: var(--text-secondary); margin: 2px 0 0 0; line-height: 1.3;">
                         <i class="${iconClass}" style="color: ${color}; margin-right: 4px;"></i> ${item.detail}

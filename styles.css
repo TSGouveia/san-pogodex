@@ -2248,6 +2248,17 @@ input, button, select {
     gap: 1.25rem;
 }
 
+/* Badges sit in the card's top left corner: leave room so they don't cover the sprite and the name.
+   (Phones and the big raid / Max Battle cards already have their own padding.) */
+@media (min-width: 769px) {
+    .rotation-card-item:has(.rotation-badges > span):not(:is(#raids-tiers-container, #raid-schedule-container, #maxbattles-container) *) {
+        padding-top: 2.4rem;
+    }
+}
+
+/* The search and filter bar is empty outside the Pokédex: don't leave a gap for it */
+body[data-view]:not([data-view="grid-pane"]) .control-center { display: none; }
+
 /* Upcoming date blocks wider grid layout */
 .raid-schedule-date-block .rotation-grid-layout,
 #raids-tiers-container .rotation-grid-layout,
