@@ -2280,11 +2280,35 @@ input, button, select {
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* Wild spawns: search and rare spawns button */
+.spawns-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+.spawns-toolbar .search-wrapper { flex: 1 1 260px; }
+.spawns-rare-toggle {
+    padding: 0.7rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: var(--border-radius-md);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+.spawns-rare-toggle:hover, .spawns-rare-toggle.active { border-color: var(--accent-color); color: var(--text-primary); }
+
 /* The long lists (wild spawns, field research): skip cards that are off screen */
 .spawn-card, #active-research-grid .rotation-card-item {
     content-visibility: auto;
     contain-intrinsic-size: auto 122px;
 }
+.candy-family-card { content-visibility: auto; contain-intrinsic-size: auto 260px; }
+.todo-item { content-visibility: auto; contain-intrinsic-size: auto 62px; }
+.jumping-to-card :is(.spawn-card, .rotation-card-item) { content-visibility: visible !important; }
 
 .rotation-card-item:hover {
     transform: translateY(-2px);

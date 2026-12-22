@@ -400,6 +400,23 @@ const POKE_SPRITE_BASE_URL = 'https://raw.githubusercontent.com/PokeAPI/sprites/
 const POKE_SPRITE_BACKUP_URL = 'https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/other/official-artwork';
 const POKE_SPRITE_SHINY_BASE_URL = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny';
 
+// Cards use small WebP copies of the official artwork (public/official-artwork, made by scripts/make_artwork_thumbs.py)
+// instead of the ~130 KB originals. Anything that isn't official artwork is returned unchanged.
+function thumb(url) {
+    const m = String(url || '').startsWith(`${POKE_SPRITE_BASE_URL}/`) && url.match(/\/official-artwork\/((?:shiny\/)?\d+)\.png$/);
+    return m ? `/official-artwork/${m[1]}.webp` : url;
+}
+// No small copy (e.g. a brand new form): load the original. Runs before the image's own onerror fallback.
+document.addEventListener('error', e => {
+    const m = e.target && e.target.tagName === 'IMG' && (e.target.getAttribute('src') || '').match(/^\/official-artwork\/(.+)\.webp$/);
+    if (!m) return;
+    e.stopPropagation();
+    e.target.src = `${POKE_SPRITE_BASE_URL}/${m[1]}.png`;
+}, true);
+
+// Hidden panes are not rendered: opening one renders it with the current data
+const isPaneHidden = id => { const el = document.getElementById(id); return !el || el.classList.contains('hidden'); };
+
 function getActivePokemonImageUrl(pokeOrId, isShiny = null) {
     if (!pokeOrId) return '';
     const poke = (typeof pokeOrId === 'object') ? pokeOrId : pokemonDatabase.find(p => String(p.id) === String(pokeOrId) || Number(p.id) === Number(pokeOrId));
@@ -3452,7 +3469,7 @@ function renderPokedex(forceClear = false) {
             </div>
             
             <div class="card-img-wrapper">
-                <img src="${imgSrc}" alt="${cardTitle}" loading="lazy" onerror="if(this.src !== '${poke.img}') { this.src='${poke.img}'; }">
+                <img src="${thumb(imgSrc)}" alt="${cardTitle}" loading="lazy" onerror="if(this.src !== '${poke.img}') { this.src='${poke.img}'; }">
             </div>
             
             <h3 class="poke-name">${cardTitle}</h3>
@@ -4026,9 +4043,12 @@ function jumpToRotationTarget(targetId) {
         const element = document.querySelector(`[data-scroll-target="${targetId}"]`);
         if (element) {
             element.classList.remove('spawn-animation');
+            // Lay out every card first: off-screen ones only have an estimated height, so the scroll would miss
+            document.body.classList.add('jumping-to-card');
             element.scrollIntoView({ behavior: 'smooth', block: 'center' });
             element.classList.add('jump-highlight');
             setTimeout(() => {
+                document.body.classList.remove('jumping-to-card');
                 element.classList.remove('jump-highlight');
             }, 2500);
         }
@@ -4545,7 +4565,7 @@ function loadEvolutionTab(poke) {
             
             step.innerHTML = `
                 <div class="evo-img-container">
-                    <img src="${stage.img}" alt="${stage.name}">
+                    <img src="${thumb(stage.img)}" alt="${stage.name}">
                 </div>
                 <span class="evo-name">${stage.name}</span>
             `;
@@ -4986,7 +5006,7 @@ function renderEventRecommendedMegas(featuredPokes, dayLabel = '') {
         return `
             <div class="recommended-mega-card" data-boosted="${m.matched.map(p => p.id).join(',')}"
                  style="display:flex; align-items:center; gap:0.5rem; padding:0.5rem 0.6rem; border-radius:10px; cursor:pointer; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
-                <img src="${m.img}" alt="${m.name}" style="width:44px; height:44px; object-fit:contain; flex-shrink:0;" onerror="this.style.opacity=0.3;">
+                <img src="${thumb(m.img)}" alt="${m.name}" style="width:44px; height:44px; object-fit:contain; flex-shrink:0;" onerror="this.style.opacity=0.3;">
                 <div style="min-width:0; flex:1;">
                     <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
                         <strong style="font-size:0.8rem;">${m.name}</strong>
@@ -5033,7 +5053,7 @@ function renderRecommendedMegas() {
                  style="display:flex; align-items:center; gap:0.6rem; padding:0.6rem 0.75rem; border-radius:12px; cursor:pointer;
                         background:rgba(255,255,255,0.04);
                         border:1px solid rgba(255,255,255,0.08);">
-                <img src="${m.img}" alt="${m.name}" style="width:54px; height:54px; object-fit:contain; flex-shrink:0;" onerror="this.style.opacity=0.3;">
+                <img src="${thumb(m.img)}" alt="${m.name}" style="width:54px; height:54px; object-fit:contain; flex-shrink:0;" onerror="this.style.opacity=0.3;">
                 <div style="min-width:0; flex:1;">
                     <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
                         <strong style="font-size:0.85rem;">${m.name}</strong>
@@ -5059,89 +5079,123 @@ function renderRecommendedMegas() {
         </div>`;
 }
 
+// Spawns under this rate (%) are hidden until asked for: hundreds of species that add up to ~2% of all spawns
+const RARE_SPAWN_RATE = 0.05;
+let showRareSpawns = false;
+
+function renderSpawnCard(s) {
+    const poke = s.pokemon;
+    const dexFormatted = '#' + String(s.dexNr).padStart(3, '0');
+    const isTransferred = poke ? isPokemonTransferred(poke) : false;
+    const isMissing = poke ? (!isTransferred && isPokemonMissing(poke)) : false;
+    const isCandyNeeded = poke ? (familyNeedsCandies(poke) || needsCandies(poke)) : false;
+    
+    const highlightClass = isTransferred ? 'transferred-rotation-target' : (isMissing ? 'missing-rotation-target' : (isCandyNeeded ? 'candy-rotation-target' : ''));
+
+    let imgUrl = '';
+    imgUrl = poke ? getActivePokemonImageUrl(poke) : ((currentDexType === "shiny") ? `${POKE_SPRITE_SHINY_BASE_URL}/${s.dexNr}.png` : `${POKE_SPRITE_BASE_URL}/${s.dexNr}.png`);
+
+    if (s.formImg) imgUrl = (currentDexType === 'shiny') ? s.formImg.replace('/official-artwork/', '/official-artwork/shiny/') : s.formImg;
+
+    const rateVal = (typeof s.spawnRate === 'number') ? s.spawnRate.toFixed(2) : (parseFloat(s.spawnRate) || 0).toFixed(2);
+    const rateBadge = `<div><i class="fa-solid fa-location-dot" style="font-size:0.65rem; opacity:0.7;"></i> <span>Spawn Rate: <strong style="color: var(--accent-color);">${rateVal}%</strong></span></div>`;
+
+    return `
+        <div class="spawn-card rotation-card-item theme-blue ${highlightClass} spawn-animation" data-dex="${s.dexNr}" data-spawn-key="${s.key}" data-scroll-target="spawn-${s.key}">
+            ${s.shiny ? shinySparkleSvg : ''}
+            <div class="rotation-badges">
+                ${isTransferred ? '<span class="transferred-rotation-badge"><i class="fa-solid fa-arrows-spin"></i> Transferred</span>' : (isMissing ? '<span class="missing-rotation-badge"><i class="fa-solid fa-crosshairs"></i> Missing</span>' : '')}
+                ${isCandyNeeded && !isTransferred ? '<span class="candy-rotation-badge"><i class="fa-solid fa-candy-cane"></i> Candy</span>' : ''}
+            </div>
+            <img class="rotation-card-img" src="${thumb(imgUrl)}" alt="${s.name}" loading="lazy" onerror="if(!this.dataset.retry){this.dataset.retry='1'; this.src='${POKE_SPRITE_BACKUP_URL}/${s.dexNr}.png';}else{this.style.opacity=0.3;}">
+            <div class="rotation-card-details-wrapper">
+                <span class="rotation-card-name">${s.name}</span>
+                <div class="rotation-cp-details">
+                    ${rateBadge}
+                </div>
+            </div>
+        </div>
+    `;
+}
+
 function renderWildSpawns() {
     const grid = document.getElementById('spawns-grid-container');
-    if (!grid) return;
+    if (!grid || isPaneHidden('rotations-pane') || isPaneHidden('rotations-spawns-section')) return;
 
     if (liveSpawns.length === 0) {
         grid.innerHTML = '<p class="no-rotations" style="color: var(--text-secondary); font-size: 0.9rem; padding: 1rem 0;">Loading wild spawns...</p>';
         return;
     }
 
-    let filtered = liveSpawns;
-
-    if (filtered.length === 0) {
-        grid.innerHTML = '<p class="no-rotations" style="color: var(--text-secondary); font-size: 0.9rem; padding: 1.5rem 0;">No active wild spawns available.</p>';
-        return;
-    }
-
-    let html = renderRecommendedMegas() + `
-        <div class="rotation-grid-layout" style="margin-top: 1rem;">
+    const rareCount = liveSpawns.filter(s => s.spawnRate < RARE_SPAWN_RATE).length;
+    grid.innerHTML = renderRecommendedMegas() + `
+        <div class="spawns-toolbar">
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="spawns-search" placeholder="Search spawns by name, number, or type..." aria-label="Search wild spawns">
+            </div>
+            ${rareCount ? `<button type="button" id="spawns-rare-toggle" class="spawns-rare-toggle"></button>` : ''}
+        </div>
+        <div class="rotation-grid-layout" id="spawns-list" style="margin-top: 1rem;"></div>
     `;
 
-    filtered.forEach(s => {
-        const poke = s.pokemon;
-        const dexFormatted = '#' + String(s.dexNr).padStart(3, '0');
-        const isTransferred = poke ? isPokemonTransferred(poke) : false;
-        const isMissing = poke ? (!isTransferred && isPokemonMissing(poke)) : false;
-        const isCandyNeeded = poke ? (familyNeedsCandies(poke) || needsCandies(poke)) : false;
-        
-        const highlightClass = isTransferred ? 'transferred-rotation-target' : (isMissing ? 'missing-rotation-target' : (isCandyNeeded ? 'candy-rotation-target' : ''));
-
-        let imgUrl = '';
-        imgUrl = poke ? getActivePokemonImageUrl(poke) : ((currentDexType === "shiny") ? `${POKE_SPRITE_SHINY_BASE_URL}/${s.dexNr}.png` : `${POKE_SPRITE_BASE_URL}/${s.dexNr}.png`);
-
-        if (s.formImg) imgUrl = (currentDexType === 'shiny') ? s.formImg.replace('/official-artwork/', '/official-artwork/shiny/') : s.formImg;
-
-        const rateVal = (typeof s.spawnRate === 'number') ? s.spawnRate.toFixed(2) : (parseFloat(s.spawnRate) || 0).toFixed(2);
-        const rateBadge = `<div><i class="fa-solid fa-location-dot" style="font-size:0.65rem; opacity:0.7;"></i> <span>Spawn Rate: <strong style="color: var(--accent-color);">${rateVal}%</strong></span></div>`;
-
-        html += `
-            <div class="spawn-card rotation-card-item theme-blue ${highlightClass} spawn-animation" data-dex="${s.dexNr}" data-spawn-key="${s.key}" data-scroll-target="spawn-${s.key}">
-                ${s.shiny ? shinySparkleSvg : ''}
-                <div class="rotation-badges">
-                    ${isTransferred ? '<span class="transferred-rotation-badge"><i class="fa-solid fa-arrows-spin"></i> Transferred</span>' : (isMissing ? '<span class="missing-rotation-badge"><i class="fa-solid fa-crosshairs"></i> Missing</span>' : '')}
-                    ${isCandyNeeded && !isTransferred ? '<span class="candy-rotation-badge"><i class="fa-solid fa-candy-cane"></i> Candy</span>' : ''}
-                </div>
-                <img class="rotation-card-img" src="${imgUrl}" alt="${s.name}" onerror="if(!this.dataset.retry){this.dataset.retry='1'; this.src='${POKE_SPRITE_BACKUP_URL}/${s.dexNr}.png';}else{this.style.opacity=0.3;}">
-                <div class="rotation-card-details-wrapper">
-                    <span class="rotation-card-name">${s.name}</span>
-                    <div class="rotation-cp-details">
-                        ${rateBadge}
-                    </div>
-                </div>
-            </div>
-        `;
-    });
-
-    html += `</div>`;
-    grid.innerHTML = html;
+    const list = grid.querySelector('#spawns-list');
+    const search = grid.querySelector('#spawns-search');
+    const rareToggle = grid.querySelector('#spawns-rare-toggle');
+    const megaCards = grid.querySelectorAll('.recommended-mega-card');
+    search.value = currentSpawnSearch;
 
     // Selecting a Mega highlights the spawns it boosts and dims the rest; click again to clear
-    const megaCards = grid.querySelectorAll('.recommended-mega-card');
+    const applyMegaHighlight = () => {
+        const selected = grid.querySelector('.recommended-mega-card.selected');
+        const boosted = new Set(selected ? selected.dataset.boosted.split(',') : []);
+        list.querySelectorAll('.spawn-card').forEach(sc => {
+            const hit = boosted.has(sc.dataset.spawnKey);
+            sc.style.opacity = !selected || hit ? '' : '0.3';
+            sc.style.boxShadow = hit ? '0 0 0 2px #ec4899' : '';
+        });
+    };
+
+    const renderList = () => {
+        const q = safeLower(currentSpawnSearch).trim();
+        // A search looks through every spawn, rare ones included
+        const shown = liveSpawns.filter(s => q
+            ? safeLower(s.name).includes(q) || String(s.dexNr).padStart(3, '0').includes(q.replace('#', '')) || (s.types || []).some(t => safeLower(t).includes(q))
+            : showRareSpawns || s.spawnRate >= RARE_SPAWN_RATE);
+        list.innerHTML = shown.map(renderSpawnCard).join('') ||
+            '<p class="no-rotations" style="color: var(--text-secondary); font-size: 0.9rem; padding: 1.5rem 0;">No wild spawns found.</p>';
+        if (rareToggle) {
+            rareToggle.style.display = q ? 'none' : '';
+            rareToggle.classList.toggle('active', showRareSpawns);
+            rareToggle.textContent = `${showRareSpawns ? 'Hide' : 'Show'} ${rareCount} rare (under ${RARE_SPAWN_RATE}%)`;
+        }
+        applyMegaHighlight();
+    };
+
+    let searchTimer = null;
+    search.addEventListener('input', () => {
+        currentSpawnSearch = search.value;
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(renderList, 150);
+    });
+    if (rareToggle) rareToggle.addEventListener('click', () => { showRareSpawns = !showRareSpawns; renderList(); });
+
     megaCards.forEach(card => {
         card.addEventListener('click', () => {
             const wasSelected = card.classList.contains('selected');
             megaCards.forEach(c => { c.classList.remove('selected'); c.style.outline = ''; });
-            const boosted = new Set(wasSelected ? [] : card.dataset.boosted.split(','));
             if (!wasSelected) { card.classList.add('selected'); card.style.outline = '2px solid #ec4899'; }
-            grid.querySelectorAll('.spawn-card').forEach(sc => {
-                const hit = boosted.has(sc.dataset.spawnKey);
-                sc.style.opacity = wasSelected || hit ? '' : '0.3';
-                sc.style.boxShadow = !wasSelected && hit ? '0 0 0 2px #ec4899' : '';
-            });
+            applyMegaHighlight();
         });
     });
 
-    grid.querySelectorAll('.spawn-card').forEach(card => {
-        card.addEventListener('click', () => {
-            const dex = card.dataset.dex;
-            const targetPoke = pokemonDatabase.find(p => Number(p.id) === Number(dex));
-            if (targetPoke) {
-                openModal(targetPoke.id);
-            }
-        });
+    list.addEventListener('click', e => {
+        const card = e.target.closest('.spawn-card');
+        const targetPoke = card && pokemonDatabase.find(p => Number(p.id) === Number(card.dataset.dex));
+        if (targetPoke) openModal(targetPoke.id);
     });
+
+    renderList();
 }
 
 function updateModalCatchBtn(id) {
@@ -5174,6 +5228,11 @@ function updateModalCatchBtn(id) {
 }
 
 function renderActiveRotations() {
+    if (isPaneHidden('rotations-pane')) return;
+    // Only the open section is rendered; the subnav renders a section when it is opened
+    const openSection = (document.querySelector('#rotations-subnav .subnav-btn.active') || { dataset: {} }).dataset.target;
+    const isOpen = name => openSection === `rotations-${name}-section`;
+
     setupRaidsTabListener();
     setupPbFilterListeners();
     const raidsContainer = document.getElementById('raids-tiers-container');
@@ -5183,13 +5242,16 @@ function renderActiveRotations() {
 
     if (!raidsContainer || !eggsContainer || !researchGrid) return;
 
-    // Clear contents
+    // Clear contents (also of the sections that were open before, so they don't pile up in the page)
     raidsContainer.innerHTML = '';
     eggsContainer.innerHTML = '';
     researchGrid.innerHTML = '';
+    if (maxBattlesContainer) maxBattlesContainer.innerHTML = '';
 
     // 1. Group and Render Raids by Tier
-    if (liveRaids.length === 0) {
+    if (!isOpen('raids')) {
+        // not visible
+    } else if (liveRaids.length === 0) {
         raidsContainer.innerHTML = '<p class="no-rotations" style="color: var(--text-secondary); font-size: 0.9rem; padding: 1rem 0;">No active raids found.</p>';
     } else {
         const raidsByTier = {};
@@ -5423,10 +5485,9 @@ function renderActiveRotations() {
         });
     }
 
-    renderRaidSchedule();
+    if (isOpen('raids')) renderRaidSchedule();
 
-    if (maxBattlesContainer) {
-        maxBattlesContainer.innerHTML = '';
+    if (maxBattlesContainer && isOpen('maxbattles')) {
         if (liveMaxBattles.length === 0) {
             maxBattlesContainer.innerHTML = '<p class="no-rotations" style="color: var(--text-secondary); font-size: 0.9rem; padding: 1rem 0;">No active max battles found.</p>';
         } else {
@@ -5560,7 +5621,9 @@ function renderActiveRotations() {
     }
 
     // 2. Group and Render Eggs by Type
-    if (liveEggs.length === 0) {
+    if (!isOpen('eggs')) {
+        // not visible
+    } else if (liveEggs.length === 0) {
         eggsContainer.innerHTML = '<p class="no-rotations" style="color: var(--text-secondary); font-size: 0.9rem; padding: 1rem 0;">No active egg pools found.</p>';
     } else {
         const eggsByType = {};
@@ -5658,7 +5721,7 @@ function renderActiveRotations() {
                         ${isTransferred ? '<span class="transferred-rotation-badge"><i class="fa-solid fa-arrows-spin"></i> Transferred</span>' : (isMissing ? '<span class="missing-rotation-badge"><i class="fa-solid fa-crosshairs"></i> Missing</span>' : '')}
                         ${isCandyNeeded && !isTransferred ? '<span class="candy-rotation-badge"><i class="fa-solid fa-candy-cane"></i> Candy</span>' : ''}
                     </div>
-                    <img class="rotation-card-img" src="${imgUrl}" alt="${egg.name}" ${eggOnerror}>
+                    <img class="rotation-card-img" src="${thumb(imgUrl)}" alt="${egg.name}" loading="lazy" ${eggOnerror}>
                     <span class="rotation-card-name">${egg.name}</span>
                     ${cpMeta}
                 `;
@@ -5710,7 +5773,9 @@ function renderActiveRotations() {
         }
     });
 
-    if (researchEncounters.length === 0) {
+    if (!isOpen('quests')) {
+        // not visible
+    } else if (researchEncounters.length === 0) {
         researchGrid.innerHTML = '<p class="no-rotations" style="color: var(--text-secondary); font-size: 0.9rem; padding: 1rem 0;">No active research rewards found.</p>';
     } else {
         researchGrid.innerHTML = '';
@@ -5783,7 +5848,7 @@ function renderActiveRotations() {
                         ${isTransferred ? '<span class="transferred-rotation-badge"><i class="fa-solid fa-arrows-spin"></i> Transferred</span>' : (isMissing ? '<span class="missing-rotation-badge"><i class="fa-solid fa-crosshairs"></i> Missing</span>' : '')}
                         ${isCandyNeeded && !isTransferred ? '<span class="candy-rotation-badge"><i class="fa-solid fa-candy-cane"></i> Candy</span>' : ''}
                     </div>
-                    <img class="rotation-card-img" src="${imgUrl}" alt="${encounter.fullPokeName}" ${questOnerror}>
+                    <img class="rotation-card-img" src="${thumb(imgUrl)}" alt="${encounter.fullPokeName}" loading="lazy" ${questOnerror}>
                     <span class="rotation-card-name">${encounter.fullPokeName}</span>
                     ${cpMeta}
                 `;
@@ -5802,11 +5867,11 @@ function renderActiveRotations() {
     }
 
     // 5. Render Team GO Rocket Lineups
-    renderRocketLineups();
+    if (isOpen('rocket')) renderRocketLineups();
 
     // 6. Render Party Rewards
     const partyGrid = document.getElementById('party-rewards-grid');
-    if (partyGrid) {
+    if (partyGrid && isOpen('party')) {
         renderPartyRewardsByQuest(partyGrid, partyRewardsData, 'theme-blue');
     }
 
@@ -5853,12 +5918,7 @@ function renderActiveRotations() {
         if (secParty) secParty.classList.add('hidden');
 
         if (visibleBtns.length > 0) {
-            const defaultBtn = visibleBtns[0];
-            defaultBtn.classList.add('active');
-            const targetSec = document.getElementById(defaultBtn.dataset.target);
-            if (targetSec) {
-                targetSec.classList.remove('hidden');
-            }
+            visibleBtns[0].click(); // opens and renders it
         }
     } else {
         // Just make sure active tab section is visible and other sections are hidden
@@ -7230,7 +7290,7 @@ function renderPartyRewardsByQuest(container, data, cardTheme = 'theme-blue') {
                     ${isTransferred ? '<span class="transferred-rotation-badge"><i class="fa-solid fa-arrows-spin"></i> Transferred</span>' : (isMissing ? '<span class="missing-rotation-badge"><i class="fa-solid fa-crosshairs"></i> Missing</span>' : '')}
                     ${isCandyNeeded && !isTransferred ? '<span class="candy-rotation-badge"><i class="fa-solid fa-candy-cane"></i> Candy</span>' : ''}
                 </div>
-                <img class="rotation-card-img" src="${imgUrl}" alt="${rLabel}" onerror="if(this.src !== '${POKE_SPRITE_BASE_URL}/${matchedPoke.id}.png'){this.src='${POKE_SPRITE_BASE_URL}/${matchedPoke.id}.png';}else{this.style.opacity=0.3;}">
+                <img class="rotation-card-img" src="${thumb(imgUrl)}" alt="${rLabel}" onerror="if(this.src !== '${POKE_SPRITE_BASE_URL}/${matchedPoke.id}.png'){this.src='${POKE_SPRITE_BASE_URL}/${matchedPoke.id}.png';}else{this.style.opacity=0.3;}">
                 <span class="rotation-card-name">${rLabel}</span>
                 ${cpMeta}
             `;
@@ -7271,7 +7331,7 @@ function renderRewardsListHelper(container, data, cardTheme) {
                 ${isTransferred ? '<span class="transferred-rotation-badge"><i class="fa-solid fa-arrows-spin"></i> Transferred</span>' : (isMissing ? '<span class="missing-rotation-badge"><i class="fa-solid fa-crosshairs"></i> Missing</span>' : '')}
                 ${isCandyNeeded && !isTransferred ? '<span class="candy-rotation-badge"><i class="fa-solid fa-candy-cane"></i> Candy</span>' : ''}
             </div>
-            <img class="rotation-card-img" src="${imgUrl}" alt="${item.name}" ${imgOnerror}>
+            <img class="rotation-card-img" src="${thumb(imgUrl)}" alt="${item.name}" ${imgOnerror}>
             <span class="rotation-card-name">${item.name}</span>
             <div class="rotation-cp-details" style="margin-top: 4px; font-size: 0.75rem; text-align: center; color: var(--text-secondary);">
                 <span><i class="fa-solid fa-circle-info" style="font-size:0.65rem; opacity:0.7;"></i> ${item.task}</span>
@@ -7458,7 +7518,7 @@ function renderRocketLineups() {
                         }
 
                         pokeCard.innerHTML = `
-                            <img src="${imgUrl}" alt="${displayName}" style="width: 32px; height: 32px; object-fit: contain;" onerror="this.src='${poke.asset_url || ''}'; this.onerror=null;">
+                            <img src="${thumb(imgUrl)}" alt="${displayName}" style="width: 32px; height: 32px; object-fit: contain;" onerror="this.src='${poke.asset_url || ''}'; this.onerror=null;">
                             <div style="display: flex; flex-direction: column; gap: 2px;">
                                 <span style="font-size: 0.8rem; font-weight: 500; color: var(--text-primary); display: flex; align-items: center; gap: 4px;">
                                     ${displayName}${shinyHtml}
@@ -8185,36 +8245,34 @@ if (googleAuthBtn) {
 }
 
 
-// Pokédex entry (and regional form, if any) that evolves into a Pokémon. Scanning the whole Pokédex is slow and
-// this is asked thousands of times per render, so matches are remembered until the data is reloaded.
-const evolutionSourceCache = new Map();
-let evolutionSourceCacheRaw = null;
-let evolutionSourceCacheDb = null;
+// Pokédex entry (and regional form, if any) that evolves into a Pokémon. This is asked thousands of times per
+// render, so all evolutions are indexed once, and again only when the data is reloaded.
+const evolutionSources = new Map();
+let evolutionSourcesRaw = null;
+let evolutionSourcesDb = null;
 
 function findEvolutionSource(idName) {
-    if (evolutionSourceCacheRaw !== rawPokedexData || evolutionSourceCacheDb !== pokemonDatabase) {
-        evolutionSourceCache.clear();
-        evolutionSourceCacheRaw = rawPokedexData;
-        evolutionSourceCacheDb = pokemonDatabase;
-    }
-    const target = idName.toLowerCase();
-    if (evolutionSourceCache.has(target)) return evolutionSourceCache.get(target);
-
-    const evolvesInto = evolutions => (evolutions || []).find(e =>
-        (e.id && e.id.toLowerCase() === target) || (e.formId && e.formId.toLowerCase() === target));
-    let source = null;
-    for (const p of rawPokedexData) {
-        // 1. Base form first (so standard evolutions like Meowth -> Persian match standard Meowth)
-        // 2. Then regional forms (Galarian Meowth -> Perrserker, Galarian Corsola -> Cursola)
-        for (const rf of [null, ...Object.values(p.regionForms || {})]) {
-            const match = evolvesInto(rf ? rf.evolutions : p.evolutions);
-            const parent = match && pokemonDatabase.find(x => x.id === String(p.dexNr));
-            if (parent) { source = { p, rf, match, parent }; break; }
+    if (evolutionSourcesRaw !== rawPokedexData || evolutionSourcesDb !== pokemonDatabase) {
+        evolutionSources.clear();
+        evolutionSourcesRaw = rawPokedexData;
+        evolutionSourcesDb = pokemonDatabase;
+        const byId = new Map(pokemonDatabase.map(x => [x.id, x]));
+        // The first match wins: Pokédex order, base form before regional forms (so Persian comes from the
+        // standard Meowth, and Perrserker from the Galarian one)
+        for (const p of rawPokedexData) {
+            const parent = byId.get(String(p.dexNr));
+            if (!parent) continue;
+            for (const rf of [null, ...Object.values(p.regionForms || {})]) {
+                for (const match of (rf ? rf.evolutions : p.evolutions) || []) {
+                    for (const id of [match.id, match.formId]) {
+                        const key = id && id.toLowerCase();
+                        if (key && !evolutionSources.has(key)) evolutionSources.set(key, { p, rf, match, parent });
+                    }
+                }
+            }
         }
-        if (source) break;
     }
-    evolutionSourceCache.set(target, source);
-    return source;
+    return evolutionSources.get(idName.toLowerCase()) || null;
 }
 
 function getEvolutionParentInfo(poke) {
@@ -8526,6 +8584,7 @@ function isSpecialVersion(member) {
 }
 
 function renderCandiesPane() {
+    if (isPaneHidden('candies-pane')) return;
     const gridReady = document.getElementById('grid-ready-evolve');
     const gridNeedQuest = document.getElementById('grid-need-quest');
     const gridNeed = document.getElementById('grid-need-candies');
@@ -8748,7 +8807,7 @@ function renderCandiesPane() {
         card.innerHTML = `
             <div class="family-header">
                 <div class="family-header-interactive" style="display: flex; align-items: center; gap: 0.75rem; flex-grow: 1; cursor: pointer;" title="View ${displayTitle} details">
-                    <img src="${displayImg}" alt="${displayTitle}" class="family-base-img" onerror="this.src='${family.base.img}'">
+                    <img src="${thumb(displayImg)}" alt="${displayTitle}" loading="lazy" class="family-base-img" onerror="this.src='${family.base.img}'">
                     <div class="family-info">
                         <h3 class="family-title">
                             ${displayTitle}
@@ -9040,6 +9099,7 @@ function updateMegaTypeCoverage(allMegaForms) {
 // MEGA ENERGY & MEGA LEVEL 4 CALCULATOR
 // ==========================================================================
 function renderMegaEnergyPane() {
+    if (isPaneHidden('candies-pane')) return;
     const gridReady = document.getElementById('grid-mega-ready-unlock');
     const gridNeed = document.getElementById('grid-mega-need-energy');
     const gridLevel4Locked = document.getElementById('grid-mega-level4-locked');
@@ -9333,7 +9393,7 @@ function renderMegaEnergyPane() {
         card.innerHTML = `
             <div class="family-header">
                 <div class="family-header-interactive" style="display: flex; align-items: center; gap: 0.75rem; flex-grow: 1; cursor: pointer;" title="View details for ${data.name}">
-                    <img src="${data.img}" alt="${data.name}" class="family-base-img" onerror="this.src='${POKE_SPRITE_BASE_URL}/${data.basePoke.id}.png'">
+                    <img src="${thumb(data.img)}" alt="${data.name}" loading="lazy" class="family-base-img" onerror="this.src='${POKE_SPRITE_BASE_URL}/${data.basePoke.id}.png'">
                     <div class="family-info">
                         <h3 class="family-title">
                             ${data.name.replace(/^Mega\s+/i, '')}
@@ -10452,7 +10512,7 @@ function createTradePokemonCard(poke) {
         card.style.borderColor = 'rgba(255, 255, 255, 0.05)';
     });
     card.innerHTML = `
-        <img src="${poke.img}" alt="${poke.name}" style="width: 54px; height: 54px; object-fit: contain;">
+        <img src="${thumb(poke.img)}" alt="${poke.name}" style="width: 54px; height: 54px; object-fit: contain;">
         <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-primary); text-align: center;">${poke.name}</span>
         <span style="font-size: 0.72rem; color: var(--text-secondary); font-weight: 500;">#${poke.num}</span>
     `;
@@ -11155,7 +11215,7 @@ function openEventModal(ev) {
                 return `
                     <div ${matchedPoke ? `class="clickable-spawn-icon" data-id="${matchedId}"` : ''} title="${titleText}" style="position: relative; width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.02); border-radius: 8px; ${highlightStyle} padding: 4px; cursor: ${matchedPoke ? 'pointer' : 'default'}; transition: transform 0.2s ease;">
                         ${shinySparkle}
-                        <img src="${pokeImgUrl}" alt="${displayName}" style="width: 100%; height: 100%; object-fit: contain;${spawn.rumorTag ? ' opacity: 0.8;' : ''}" onerror="this.style.display='none'">
+                        <img src="${thumb(pokeImgUrl)}" alt="${displayName}" style="width: 100%; height: 100%; object-fit: contain;${spawn.rumorTag ? ' opacity: 0.8;' : ''}" onerror="this.style.display='none'">
                         ${rumorStrip}
                     </div>
                 `;
@@ -11872,7 +11932,7 @@ function renderEventsCalendar(listContainer, now) {
                     padding: 4px 0;
                 `;
                 const imgEl = document.createElement('img');
-                imgEl.src = getActivePokemonImageUrl(poke);
+                imgEl.src = thumb(getActivePokemonImageUrl(poke));
                 imgEl.alt = poke.name;
                 imgEl.title = poke.name;
                 imgEl.style.cssText = `
@@ -12003,7 +12063,7 @@ function renderEventsCalendar(listContainer, now) {
                 if (pokeList.length > 0) {
                     pokeList.forEach(poke => {
                         const imgEl = document.createElement('img');
-                        imgEl.src = getActivePokemonImageUrl(poke);
+                        imgEl.src = thumb(getActivePokemonImageUrl(poke));
                         imgEl.alt = poke.name;
                         imgEl.title = poke.rumorTag ? `${poke.name} (${rumorTagStyle(poke.rumorTag).label} - not confirmed)` : poke.name;
                         imgEl.style.cssText = `
@@ -12621,6 +12681,7 @@ function renderStatsPane() {
 }
 
 function renderToDoPane() {
+    if (isPaneHidden('todo-pane')) return;
     const missingList = document.getElementById('todo-missing-list');
     const candiesList = document.getElementById('todo-candies-list');
     if (!missingList || !candiesList) return;
@@ -12990,7 +13051,7 @@ function renderToDoPane() {
         
         div.innerHTML = `
             <div style="display: flex; align-items: center; gap: 10px;">
-                <img src="${imgUrl}" style="width: 38px; height: 38px; object-fit: contain;" onerror="this.src='${item.poke.img || 'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 opacity=%220.25%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22none%22 stroke=%22%23cbd5e1%22 stroke-width=%228%22/><line x1=%2210%22 y1=%2250%22 x2=%2290%22 y2=%2250%22 stroke=%22%23cbd5e1%22 stroke-width=%228%22/></svg>'}'">
+                <img src="${thumb(imgUrl)}" loading="lazy" style="width: 38px; height: 38px; object-fit: contain;" onerror="this.src='${item.poke.img || 'data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22 opacity=%220.25%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22none%22 stroke=%22%23cbd5e1%22 stroke-width=%228%22/><line x1=%2210%22 y1=%2250%22 x2=%2290%22 y2=%2250%22 stroke=%22%23cbd5e1%22 stroke-width=%228%22/></svg>'}'">
                 <div>
                     <h4 style="font-size: 0.9rem; font-weight: 700; color: var(--text-primary); margin: 0; display: flex; align-items: center; gap: 6px;">
                         ${displayName} ${shinyBadgeHtml} <span style="font-size: 0.62rem; background: ${badgeColor}; color: ${badgeTextColor}; padding: 1px 5px; border-radius: 4px; font-weight: 800; display: inline-flex; align-items: center; gap: 3px;">${badgeIcon} ${badgeText}</span>
@@ -13550,7 +13611,7 @@ function buildPvpPokemonCard(entry, cardTheme, isGuaranteed, rank) {
             ${isTransferred ? '<span class="transferred-rotation-badge"><i class="fa-solid fa-arrows-spin"></i> Transferred</span>' : (isMissing ? '<span class="missing-rotation-badge"><i class="fa-solid fa-crosshairs"></i> Missing</span>' : '')}
             ${isCandyNeeded && !isTransferred ? '<span class="candy-rotation-badge"><i class="fa-solid fa-candy-cane"></i> Candy</span>' : ''}
         </div>
-        <img class="rotation-card-img" src="${imgUrl}" alt="${escapePvpHtml(entry.name)}" loading="lazy" ${onerror}>
+        <img class="rotation-card-img" src="${thumb(imgUrl)}" alt="${escapePvpHtml(entry.name)}" loading="lazy" ${onerror}>
         <div class="rotation-card-details-wrapper">
             <span class="rotation-card-name">${escapePvpHtml(entry.name)}</span>
             ${isGuaranteed ? `<div class="rotation-cp-details"><div><i class="fa-solid fa-gift" style="font-size:0.65rem; color: var(--accent-color);"></i> <strong style="color: var(--accent-color);">Guaranteed 1st</strong></div></div>` : ''}
