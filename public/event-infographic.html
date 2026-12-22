@@ -67,6 +67,8 @@
   .lg-p img { width:100px; height:100px; object-fit:contain; display:block; margin:0 auto 4px; filter:drop-shadow(0 4px 5px rgba(0,0,0,.4)); } .lg-p span { display:block; font-size:18px; font-weight:800; line-height:1.15; } .lg-p i { font-size:16px; color:rgba(255,255,255,.8); }
   .lg .cap { display:block; margin-top:16px; }
 
+  .cd .cn i { font-size:.8em; color:rgba(255,255,255,.7); }
+  .atks { display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:12px; } .atks span { font-size:21px; font-weight:700; } .atks > span { display:inline-flex; align-items:center; gap:9px; }
   .tba { display:flex; align-items:center; gap:30px; padding:34px 36px 36px 46px; } .tba::before { content:""; position:absolute; left:0; top:0; bottom:0; width:14px; border-radius:14px 0 0 14px; background:var(--rib); }
   .tba .q { flex-shrink:0; width:150px; height:150px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:96px; font-weight:900; font-style:italic; background:radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--ac) 45%, transparent), rgba(0,0,0,.3)); box-shadow:0 0 0 3px rgba(255,255,255,.4); }
   .tba b { display:block; font-size:44px; font-weight:900; font-style:italic; line-height:1.1; } .tba span { display:block; font-size:25px; line-height:1.35; margin-top:8px; color:rgba(255,255,255,.88); }
@@ -116,7 +118,7 @@ const THEMES = {
   'GO Battle League':    { h1:'#1e40af', h2:'#7c3aed', ac:'#bfdbfe', glyph:'🏆' },
   'Event':               { h1:'#4f46e5', h2:'#c026d3', ac:'#c7d2fe', glyph:'🎉' },
 };
-const theme = k => THEMES[k] || (/raids$/i.test(k) ? THEMES['5-Star Raids'] : THEMES.Event);
+const theme = k => THEMES[k] || (/gigantamax|max battle/i.test(k) ? THEMES['Max Battle Day'] : /mega raid/i.test(k) ? THEMES['Mega Raids'] : 0) || (/raids?$/i.test(k) ? THEMES['5-Star Raids'] : THEMES.Event);
 
 // ---------- Each event its own look: season/theme from the title, else the featured Pokémon's types, else the banner's colours ----------
 const SEASONS = [
@@ -151,7 +153,7 @@ const genericBanner = ev => /\/assets\/img\/events\/[^/]+\.(jpe?g|png|webp)(\?|$
 
 async function eventTheme(ev){
   const base = theme(ev.kind);
-  const season = SEASONS.find(([re]) => re.test(String(ev.title || '').replace(/\d-star/i, '')));
+  const season = !ev.guide && SEASONS.find(([re]) => re.test(String(ev.title || '').replace(/\d-star/i, '')));
   if (season && !(ev.leagues || []).length) return { ...base, ...season[1], why: 'season' };
   const solo = soloOf(ev);
   const ts = solo && (solo.types || []).filter(Boolean);
@@ -275,7 +277,7 @@ function attackHTML(ev){
 // One Pokémon carries the event
 function starHTML(ev, x, boss){
   const long = x.name.length > 15;
-  const label = boss ? (ev.isMax ? (/^gigantamax/i.test(x.name) ? 'Gigantamax battle' : 'Dynamax battle') : (TIER_LOOK[x.tier] || ['Raid'])[0].replace(/s$/, ' boss')) : 'Featured Pokémon';
+  const label = boss && x.label ? x.label : boss ? (ev.isMax ? (/^gigantamax/i.test(x.name) ? 'Gigantamax battle' : 'Dynamax battle') : (TIER_LOOK[x.tier] || ['Raid'])[0].replace(/s$/, ' boss')) : 'Featured Pokémon';
   const body = [];
   if (boss) {
     body.push(`<div class="nums">${ev.cp && ev.cp.a[1] ? num('100% IV catch', ev.cp.a[1]) : ''}${ev.cp && ev.cp.b && ev.cp.b[1] ? num(`${wx(x.types)} Boosted`, ev.cp.b[1], 'bst') : ''}</div>`);
@@ -300,12 +302,15 @@ function shinyHTML(ev, x, boss){
   return { sh, cp };
 }
 
+function bossAttacksHTML(b){
+  return (b.attacks || []).length ? `<div class="pn sec"><span class="cap">Boss attacks</span><div class="atks">${b.attacks.map(m => `<span>${m.type ? tys([m.type], 28) : ''}${esc(m.name)}</span>`).join('')}</div></div>` : '';
+}
 function countersHTML(b){
   const c = (b.counters || []).filter(x => x.data);
   if (!c.length) return '';
   const f = EST || {}, no = [!f.legendary && 'legendaries', !f.shadow && 'shadows', !f.mega && 'Megas'].filter(Boolean);
-  return `<div class="pn sec"><span class="cap">Top counters${no.length ? `<small>without ${no.join(', ').replace(/, ([^,]*)$/, ' or $1')}</small>` : ''}</span><div class="cards">${c.map(x => `
-    <div class="cd" style="--t:${tcol((x.moves[1] || x.moves[0] || {}).type)}"><img src="${x.data}" alt=""><div class="ct"><div class="cn">${esc(x.name)}</div>${x.moves.map(m => `<div class="cs">${m.type ? tys([m.type]) : ''}${esc(m.name)}</div>`).join('')}</div></div>`).join('')}</div></div>`;
+  return `<div class="pn sec"><span class="cap">Top counters${no.length ? `<small>without ${no.join(', ').replace(/, ([^,]*)$/, ' or $1')}</small>` : ''}</span><div class="cards">${c.map((x, i) => `
+    <div class="cd" style="--t:${tcol((x.moves[1] || x.moves[0] || {}).type)}"><img src="${x.data}" alt=""><div class="ct"><div class="cn">${c.length > 6 ? `<i>#${i + 1}</i> ` : ''}${esc(x.name)}</div>${x.moves.map(m => `<div class="cs">${m.type ? tys([m.type]) : ''}${esc(m.name)}</div>`).join('')}</div></div>`).join('')}</div></div>`;
 }
 
 // where the evolution line ranks well
@@ -432,12 +437,12 @@ async function render(){
   const when = [ev.dateText, ev.time].filter(Boolean).join(', ') + (ev.time && ev.isLocal !== false ? ' local time' : '');
   const kind = /classic/i.test(ev.title) && ev.kind === 'Community Day' ? 'Community Day Classic' : ev.kind;
   const tba = !hasMain && /stay tuned|more details|to be announced/i.test(ev.description || '') && !(ev.bonuses || []).length;
-  const subt = [tba ? 'Save the date' : SUBTITLE[ev.kind] || (ev.isMax || /raid/i.test(ev.kind) ? SUBTITLE['Raid Hour'] : ev.season || 'Everything about the event'), ev.makeup ? 'Makeup date' : '', ev.loc].filter(Boolean).join(' · ');
+  const subt = [tba ? 'Save the date' : SUBTITLE[ev.kind] || (ev.isMax || /raid/i.test(ev.kind) || ev.guide ? SUBTITLE['Raid Hour'] : ev.season || 'Everything about the event'), ev.makeup ? 'Makeup date' : '', ev.loc].filter(Boolean).join(' · ');
   let main;
   if (star) {
     const { sh, cp } = shinyHTML(ev, star, boss), wide = sh && cp;
     const good = worthHTML(ev), megas = good ? megaListHTML(ev) : megasHTML(ev);
-    main = starHTML(ev, star, boss) + (wide ? `<div class="row">${sh}${cp}</div>` : sh + cp) + (boss ? countersHTML(star) : '')
+    main = starHTML(ev, star, boss) + (wide ? `<div class="row">${sh}${cp}</div>` : sh + cp) + (boss ? countersHTML(star) + bossAttacksHTML(star) : '')
       + bonusesHTML(ev) + movesHTML(ev) + (good && megas ? `<div class="row">${good}${megas}</div>` : good + megas);
   } else {
     main = (hasMain ? '' : tba ? `<div class="pn tba"><div class="q">?</div><div><b>${/raid/i.test(ev.kind) ? 'Boss' : 'Pokémon'} to be announced</b><span>The date is set. The rest hasn't been revealed yet.</span></div></div>`
@@ -457,7 +462,7 @@ function fitText(root){
   fitTitle(root);
   shrink(root, '.cd .cn, .cd .cs, .li .lt, .boss .ctr div, .when span');
 }
-const fileName = () => 'pogo-' + String(EV.title || 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.jpg';
+const fileName = () => 'pogo-' + String((EV.guide ? `${EV.headline} counters` : EV.title) || 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.jpg';
 
 // ---------- Standalone preview: raw scraped events (LeekDuck icons, no Pokédex matching) ----------
 function kindOf(title){

@@ -2212,6 +2212,9 @@ input, button, select {
     color: var(--accent-color);
 }
 
+.rotation-section-header .infographic-btn { font-size: 0.82rem; padding: 7px 12px; border-radius: 8px; }
+.rotation-section-header .infographic-btn i { font-size: inherit; color: inherit; }
+
 .rotation-section-header h2 {
     font-size: 1.4rem;
     font-weight: 800;

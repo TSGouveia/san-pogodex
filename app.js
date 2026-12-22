@@ -668,6 +668,7 @@ function raidDatesHtml(raid) {
 let liveMaxBattles = [];
 let liveResearch = [];
 let liveRocket = null;
+let rawRocketLineups = []; // as scraped, with quotes and photos (infographic)
 let liveEvents = [];
 let liveSpawns = [];
 let rawPvpSeason = null; // GO Battle League season (pvp.json)
@@ -1502,7 +1503,7 @@ async function loadPokedex() {
         if (isNonEmpty(dbScrapedData.eggs)) { rawEggs = dbScrapedData.eggs; }
         if (isNonEmpty(dbScrapedData.raids)) rawRaids = dbScrapedData.raids;
         if (isNonEmpty(dbScrapedData.research)) rawResearch = dbScrapedData.research;
-        if (isNonEmpty(dbScrapedData.rocketLineups)) { liveRocket = normalizeRocketLineups(dbScrapedData.rocketLineups); }
+        if (isNonEmpty(dbScrapedData.rocketLineups)) { rawRocketLineups = dbScrapedData.rocketLineups; liveRocket = normalizeRocketLineups(dbScrapedData.rocketLineups); }
         if (isNonEmpty(dbScrapedData.promoCodes)) { rawPromoCodes = dbScrapedData.promoCodes; updatePromoCodesBadge(); }
         if (isNonEmpty(dbScrapedData.events)) rawEvents = dbScrapedData.events;
         if (isNonEmpty(dbScrapedData.partyChallenges)) { partyRewardsData = dbScrapedData.partyChallenges; }
@@ -5033,12 +5034,13 @@ function renderEventRecommendedMegas(featuredPokes, dayLabel = '') {
         </div>`;
 }
 
-function renderRecommendedMegas() {
+// Released Megas ranked by how much of the current wild spawn pool they boost
+function scoreSpawnMegas() {
     const spawns = liveSpawns.filter(s => s.pokemon && Array.isArray(s.types));
     const totalRate = spawns.reduce((sum, s) => sum + (s.spawnRate || 0), 0);
-    if (!spawns.length || totalRate <= 0) return '';
+    if (!spawns.length || totalRate <= 0) return [];
 
-    const scored = collectReleasedMegaForms().map(m => {
+    return collectReleasedMegaForms().map(m => {
         const matched = spawns.filter(s => s.types.some(t => m.boostTypes.includes(safeLower(t))));
         const rate = matched.reduce((sum, s) => sum + (s.spawnRate || 0), 0);
         // Tie-breaker: boosted spawns you still need candy / catches for
@@ -5047,7 +5049,10 @@ function renderRecommendedMegas() {
         return { ...m, matched, rate, needRate, share: rate / totalRate * 100 };
     }).filter(m => m.rate > 0)
       .sort((a, b) => b.rate - a.rate || b.needRate - a.needRate || Number(b.owned) - Number(a.owned));
+}
 
+function renderRecommendedMegas() {
+    const scored = scoreSpawnMegas();
     if (!scored.length) return '';
 
     const top = scored.slice(0, 5);
@@ -6143,6 +6148,7 @@ function runInfographic(key, src, onReady, tab = null) {
         document.body.appendChild(frame);
         return;
     }
+    igRequest++;
     const modal = ensureInfographicModal();
     const img = modal.querySelector('.infographic-img');
     const loading = modal.querySelector('.infographic-loading');
@@ -6202,7 +6208,9 @@ function runInfographic(key, src, onReady, tab = null) {
     document.body.appendChild(frame);
 }
 
-window.openInfographic = function (tab, boss) {
+window.openInfographic = async function (tab, boss) {
+    if (await openBossInfographic(tab, boss)) return;
+    // Pokebattler has no answer for this boss: the older page also handles bosses outside the current lists
     const modal = ensureInfographicModal();
     modal.querySelector('.infographic-controls').classList.add('hidden');
     // Counters follow the site's Estimator toggles (Legendary / Shadow / Mega)
@@ -6454,11 +6462,11 @@ function igFromPokebattler(id) {
         img: getPokemonImageUrl(formName ? `${formName} ${base.name}` : name.replace(/^Shadow /, ''), base, false) || base.img };
 }
 
-async function igLoadCounters(boss, isMax) {
+async function igLoadCounters(boss, isMax, exact = null, limit = 6) {
     const f = typeof pbEstimatorFilters !== 'undefined' ? pbEstimatorFilters : {};
-    const id = isMax ? buildPokebattlerMaxUrl(boss.name).split('/').pop().replace(/^DYNAMAX_/, '').replace(/^(ALOLAN|GALARIAN|HISUIAN|PALDEAN)_(.+)$/, (m, r, n) => `${n}_${{ A: 'ALOLA', G: 'GALARIAN', H: 'HISUIAN', P: 'PALDEA' }[r[0]]}_FORM`)
+    const id = exact ? exact.id : isMax ? buildPokebattlerMaxUrl(boss.name).split('/').pop().replace(/^DYNAMAX_/, '').replace(/^(ALOLAN|GALARIAN|HISUIAN|PALDEAN)_(.+)$/, (m, r, n) => `${n}_${{ A: 'ALOLA', G: 'GALARIAN', H: 'HISUIAN', P: 'PALDEA' }[r[0]]}_FORM`)
         : buildPokebattlerRaidUrl(boss.name, boss.tier).split('/').pop();
-    const tier = isMax ? (/gigantamax/i.test(boss.name) ? 'RAID_LEVEL_6_MAX' : igIsLegendary(boss.name) ? 'RAID_LEVEL_5_MAX' : 'RAID_LEVEL_1_MAX')
+    const tier = exact ? exact.tier : isMax ? (/gigantamax/i.test(boss.name) ? 'RAID_LEVEL_6_MAX' : igIsLegendary(boss.name) ? 'RAID_LEVEL_5_MAX' : 'RAID_LEVEL_1_MAX')
         : boss.tier === 'mega' ? (boss.superMega ? 'RAID_LEVEL_4_MEGA_ENHANCED' : 'RAID_LEVEL_MEGA') : boss.tier === 'shadow' ? 'RAID_LEVEL_5_SHADOW' : /^[13]$/.test(boss.tier) ? `RAID_LEVEL_${boss.tier}` : 'RAID_LEVEL_5';
     const url = `https://fight.pokebattler.com/raids/defenders/${id}/levels/${tier}/attackers/levels/40/strategies/CINEMATIC_ATTACK_WHEN_POSSIBLE/DEFENSE_RANDOM_MC`
         + `?sort=ESTIMATOR&weatherCondition=NO_WEATHER&dodgeStrategy=DODGE_REACTION_TIME&aggregation=AVERAGE&numParty=1&attackerTypes=POKEMON_TYPE_ALL`
@@ -6469,7 +6477,7 @@ async function igLoadCounters(boss, isMax) {
         if (!res.ok) return;
         const d = await res.json();
         const defs = d.attackers && d.attackers[0] && d.attackers[0].randomMove && d.attackers[0].randomMove.defenders;
-        const move = m => { const k = String(m || '').replace(/_FAST$/, ''); return k && !/NONE$/.test(k) ? { name: pvpMoveName(k), type: igMoveType(pvpMoveName(k)) } : null; };
+        const move = m => { const k = String(m || '').replace(/_FAST$/, ''); return k && !/NONE$/.test(k) ? { name: pvpMoveName(k).replace(/ Plus$/, '+'), type: igMoveType(pvpMoveName(k)) || igMoveType(pvpMoveName(k).replace(/ Plus$/, '')) } : null; };
         const seen = new Set(), list = [];
         (defs || []).map(x => {
             const best = (x.byMove || []).reduce((a, b) => ((b.result && b.result.estimator) || 1e9) < ((a.result && a.result.estimator) || 1e9) ? b : a, (x.byMove || [])[0] || {});
@@ -6483,7 +6491,11 @@ async function igLoadCounters(boss, isMax) {
             list.push({ name: p.name, img: p.img, moves: [move(o.best.move1), move(o.best.move2)].filter(Boolean) });
             if (list.length === 1 && !isMax) boss.est = o.est;
         });
-        boss.counters = list.slice(0, 6);
+        boss.counters = list.slice(0, limit);
+        if (exact) { // the attacks the boss may have
+            const pool = ((d.attackers && d.attackers[0] && d.attackers[0].byMove) || []).flatMap(m => [m.move1, m.move2]);
+            boss.attacks = [...new Set(pool)].map(move).filter(Boolean);
+        }
     } catch (e) { /* the poster still shows the weaknesses */ } finally { clearTimeout(timer); }
 }
 
@@ -6658,21 +6670,126 @@ function buildEventInfographicData(ev) {
     };
 }
 
+// The pop-up with its spinner, before there is anything to show. Returns the number of this request:
+// a slow one must not come back after the pop-up was closed or another poster was asked for
+let igRequest = 0;
+function igShowLoading() {
+    if (infographicFrame) { infographicFrame.remove(); infographicFrame = null; }
+    const modal = ensureInfographicModal(), loading = modal.querySelector('.infographic-loading');
+    modal.querySelector('.infographic-controls').classList.add('hidden');
+    modal.querySelector('.infographic-img').classList.add('hidden');
+    loading.classList.remove('hidden', 'error');
+    loading.querySelector('i').className = 'fa-solid fa-spinner fa-spin';
+    modal.querySelector('.infographic-status').textContent = 'Loading data…';
+    modal.querySelectorAll('.infographic-download').forEach(b => b.classList.add('disabled'));
+    modal.classList.remove('hidden');
+    return ++igRequest;
+}
+
+// Posters of whole lists: today's wild spawns, the Egg pools and the Team GO Rocket line-ups
+function igListData(kind) {
+    if (kind === 'spawns') {
+        const seen = new Set(), list = [];
+        liveSpawns.forEach(s => {
+            if (!s.pokemon || seen.has(s.key)) return;
+            seen.add(s.key);
+            const rate = liveSpawns.reduce((n, x) => n + (x.key === s.key ? x.spawnRate || 0 : 0), 0);
+            list.push({ name: s.name, img: s.formImg || s.pokemon.img, types: s.types || [], shiny: s.shiny, rate });
+        });
+        list.sort((a, b) => b.rate - a.rate);
+        return list.length ? { list: list.slice(0, 38), megas: scoreSpawnMegas().slice(0, 6).map(m => ({ name: m.name, img: m.img, types: m.boostTypes, share: m.share })) } : null;
+    }
+    if (kind === 'eggs') {
+        const POOLS = [['1km', 1], ['2km', 2], ['5km', 5], ['7km', 7, 'Friend Gifts'], ['10km', 10], ['12km', 12, 'Rocket Leaders'], ['adventure5km', 5, 'Adventure Sync'], ['adventure10km', 10, 'Adventure Sync'], ['route', 7, 'Route Gift']];
+        const groups = POOLS.map(([id, km, note]) => {
+            const list = liveEggs.filter(e => e.eggT === id)
+                .map(e => ({ ...igPokemon(e.name), shiny: Boolean(e.shiny), cp: e.cp && e.cp.normal ? e.cp.normal.max : null, rarity: Number(e.rarity) || 1 }))
+                .sort((a, b) => a.rarity - b.rarity);
+            return { km, note: note || '', list, mixed: new Set(list.map(x => x.rarity)).size > 1 };
+        }).filter(g => g.list.length);
+        return groups.length ? { groups } : null;
+    }
+    const slots = r => (r.lineups || []).map(s => ({ catch: Boolean(s.encounter), list: (s.pokemons || []).map(p => igPokemon(p.name, p.image)).filter(Boolean) }));
+    const rows = (Array.isArray(rawRocketLineups) ? rawRocketLineups : []).filter(r => r && r.name);
+    const isGrunt = r => /grunt/i.test(r.name);
+    const leaders = rows.filter(r => !isGrunt(r)).map(r => ({ name: r.name, title: r.title || '', img: r.photo, slots: slots(r) }));
+    const grunts = rows.filter(isGrunt).map(r => {
+        const m = r.name.replace(/\u00a0/g, ' ').match(/^(?:(\w+)-type )?(Decoy )?(Male|Female)? ?Grunt/i) || [];
+        return { type: m[1] ? m[1].toLowerCase() : null, name: m[1] || (m[2] ? 'Decoy' : 'Mixed'), who: m[3] || '', quote: r.quote || '', slots: slots(r) };
+    });
+    return rows.length ? { leaders, grunts } : null;
+}
+
+window.openListInfographic = function (kind) {
+    igShowLoading();
+    const data = igListData(kind);
+    if (!data) {
+        const loading = ensureInfographicModal().querySelector('.infographic-loading');
+        loading.classList.add('error');
+        loading.querySelector('i').className = 'fa-solid fa-triangle-exclamation';
+        loading.querySelector('.infographic-status').textContent = 'There is no data for this right now.';
+        return;
+    }
+    const sig = JSON.stringify(data);
+    let hash = 0;
+    for (let i = 0; i < sig.length; i++) hash = (hash * 31 + sig.charCodeAt(i)) | 0;
+    runInfographic(`list:${kind}:${new Date().toDateString()}:${hash}`, 'list-infographic.html?embed=1',
+        frame => frame.contentWindow.postMessage({ source: 'pogo-site', type: 'list', kind, data }, location.origin));
+};
+
+function showEventPoster(event, key) {
+    const sig = JSON.stringify(event);
+    let hash = 0;
+    for (let i = 0; i < sig.length; i++) hash = (hash * 31 + sig.charCodeAt(i)) | 0;
+    const estFilters = typeof pbEstimatorFilters !== 'undefined' ? pbEstimatorFilters : {};
+    runInfographic(`event:${key}:${hash}`, 'event-infographic.html?embed=1',
+        async frame => {
+            const isRaidy = event.isMax || /raid/i.test(event.kind);
+            if (isRaidy && !event.guide && event.raids.length <= 4) await Promise.all(event.raids.map(b => igLoadCounters(b, event.isMax)));
+            if (frame.contentWindow) frame.contentWindow.postMessage({ source: 'pogo-site', type: 'event', event, estFilters }, location.origin);
+        });
+}
+
+// Raid / Max Battle card: the same poster as an event about one boss, with more counters. false: could not be made
+async function openBossInfographic(tab, id) {
+    const isMax = tab === 'max', bare = String(id || '').replace(/^DYNAMAX_/, '');
+    const request = igShowLoading();
+    const same = url => String(url || '').split('/').pop().replace(/^DYNAMAX_/, '') === bare;
+    const entry = (isMax ? liveMaxBattles : [...liveRaids, ...allRaidBosses]).find(r => r && same(r.pokebattlerUrl));
+    const pb = igFromPokebattler(bare);
+    if (!entry || !pb) return false;
+    const now = Date.now(), cal = isMax ? null : (liveRaidCalendar || []).filter(r => r.pokemonId === bare && new Date(r.end) > now).sort((a, b) => new Date(a.start) - new Date(b.start))[0];
+    const t = String(entry.tier || ''), n = (t.match(/(\d)/) || [])[1] || (isMax ? '1' : '5');
+    const tier = cal ? cal.tier : isMax ? `RAID_LEVEL_${n}_MAX` : /mega|primal/i.test(t) ? 'RAID_LEVEL_MEGA' : `RAID_LEVEL_${n}${/shadow/i.test(t) ? '_SHADOW' : ''}`;
+    const gmax = /GIGANTAMAX|ETERNAMAX/.test(bare);
+    const name = isMax ? (gmax ? pb.name : `Dynamax ${pb.name}`) : pb.name;
+    const kind = isMax ? (gmax ? 'Gigantamax Battle' : 'Max Battle') : /MEGA/.test(tier) ? 'Mega Raid' : `${/SHADOW/.test(tier) ? 'Shadow ' : ''}${n}-Star Raid`;
+
+    const event = buildEventInfographicData({
+        title: `${name} ${isMax ? 'Max Battle Day' : 'Raid Day'}`, start: 'TBA', end: 'TBA', key: `boss:${bare}`,
+        details: { raids: [{ name, tier: n, asset_url: entry.image || entry.img || '', shiny_available: Boolean(entry.canBeShiny || entry.shiny) }] }
+    });
+    const boss = event.raids[0];
+    if (!boss) return false;
+    boss.name = isMax && !gmax ? pb.name : name;
+    if (!event.isMax) boss.label = `${kind} boss`;
+    await igLoadCounters(boss, isMax, { id: bare, tier }, 18);
+    if (request !== igRequest || ensureInfographicModal().classList.contains('hidden')) return true;
+    if (!boss.counters || !boss.counters.length) return false;
+    const day = v => new Date(v).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+    const from = cal && cal.start, to = cal ? cal.end : entry.endDate;
+    Object.assign(event, { headline: boss.name, kind, guide: true, makeup: false, time: '',
+        dateText: from && new Date(from) > now ? `${day(from)} – ${day(to)}` : to && !isTbaDate(to) ? `Until ${day(to)}` : `Updated ${day(now)}` });
+    showEventPoster(event, `boss:${bare}`);
+    return true;
+}
+
 window.openEventInfographic = function (ev) {
     if (!ev) return;
     const modal = ensureInfographicModal();
     modal.querySelector('.infographic-controls').classList.add('hidden');
     const event = buildEventInfographicData(ev);
-    const sig = JSON.stringify(event);
-    let hash = 0;
-    for (let i = 0; i < sig.length; i++) hash = (hash * 31 + sig.charCodeAt(i)) | 0;
-    const estFilters = typeof pbEstimatorFilters !== 'undefined' ? pbEstimatorFilters : {};
-    runInfographic(`event:${ev.key || ev.title}:${hash}`, 'event-infographic.html?embed=1',
-        async frame => {
-            const isRaidy = event.isMax || /raid/i.test(event.kind);
-            if (isRaidy && event.raids.length <= 4) await Promise.all(event.raids.map(b => igLoadCounters(b, event.isMax)));
-            if (frame.contentWindow) frame.contentWindow.postMessage({ source: 'pogo-site', type: 'event', event, estFilters }, location.origin);
-        });
+    showEventPoster(event, ev.key || ev.title);
 };
 
 // ---------- PvP tab (PvPoke rankings, pvpRankings.json from the scraper) ----------
@@ -6947,6 +7064,7 @@ function buildPokemonInfographicData(basePoke, formPoke) {
         legendary: raw ? raw.pokemonClass || null : null,
         buddy,
         releaseDate: basePoke.releaseDate || null,
+        unreleased: Boolean(basePoke.unreleased || basePoke.releasingSoon),
         obtaining: (basePoke.obtaining || []).map(o => String(o.method || '').trim()).filter(Boolean),
         stats: poke.stats || basePoke.stats || null,
         statRanks: (() => {

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoGo Lists Infographic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<link rel="stylesheet" href="ig-common.css?v=1">
+<script src="ig-common.js?v=1"></script>
+<style>
+  .tg { display:grid; gap:12px; margin-top:12px; grid-template-columns:repeat(var(--c), minmax(0, 1fr)); }
+  .tg .tile { width:100%; height:auto; aspect-ratio:1 / 1.2; }
+  .tg .tile b { font-size:var(--fs, 18px); white-space:nowrap; overflow:hidden; }
+  .tg .tile img { height:74%; }
+  .tg .tile .rt { position:absolute; left:6px; top:6px; background:rgba(0,0,0,.5); border-radius:99px; padding:2px 10px 3px; font-size:var(--rs, 16px); font-weight:900; font-style:normal; }
+
+  /* ---------- Eggs ---------- */
+  .egg { display:grid; grid-template-columns:136px minmax(0, 1fr); gap:16px; padding:14px 16px; align-items:center; }
+  .ek { text-align:center; } .ek svg { width:78px; height:96px; display:block; margin:0 auto 6px; filter:drop-shadow(0 5px 7px rgba(0,0,0,.4)); }
+  .ek b { display:block; font-size:30px; font-weight:900; line-height:1; } .ek span { display:block; font-size:16px; font-weight:700; font-style:italic; color:rgba(255,255,255,.8); margin-top:5px; line-height:1.15; }
+  .egg .tg { margin-top:0; gap:10px; } .egg .tile { aspect-ratio:1 / 1.3; } .egg .tile img { height:64%; }
+  .egg .tile b { bottom:27px; } .egg .tile .cp { position:absolute; left:0; right:0; bottom:7px; text-align:center; font-size:15px; font-weight:700; color:#9be1ff; }
+  .egg .tile .rr { position:absolute; left:6px; top:6px; font-size:13px; font-weight:900; background:#b45309; border-radius:99px; padding:1px 8px 2px; }
+
+  /* ---------- Rocket ---------- */
+  .ld { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .lb { padding:14px 14px 16px; } .lh { display:flex; align-items:center; gap:12px; } .lh > img { width:76px; height:76px; border-radius:50%; object-fit:cover; object-position:top; background:rgba(0,0,0,.35); box-shadow:0 0 0 2px rgba(255,255,255,.5); }
+  .lh b { display:block; font-size:32px; font-weight:900; font-style:italic; line-height:1; } .lh span { font-size:17px; font-style:italic; color:rgba(255,255,255,.75); }
+  .sl { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin-top:12px; }
+  .st { border-radius:10px; background:rgba(255,255,255,.07); padding:8px 6px; display:flex; flex-direction:column; justify-content:center; gap:10px; min-width:0; }
+  .st.c { background:color-mix(in srgb, #22c55e 34%, rgba(255,255,255,.05)); box-shadow:inset 0 0 0 2px #4ade80; }
+  .mon { text-align:center; min-width:0; } .mon img { width:74px; height:74px; object-fit:contain; filter:drop-shadow(0 3px 4px rgba(0,0,0,.4)); }
+  .mon b { display:block; font-size:17px; font-weight:900; white-space:nowrap; overflow:hidden; } .mon .weak { --s:22px; gap:6px; margin-top:5px; } .mon .weak img { width:22px; height:22px; box-shadow:none; filter:none; } .mon .weak em { font-size:10px; right:-6px; bottom:-4px; }
+  .st .mon:only-child > img { width:112px; height:112px; } .st .mon:only-child b { font-size:19px; }
+  .lg { display:flex; gap:34px; font-size:20px; font-weight:700; font-style:italic; color:rgba(255,255,255,.85); margin:-4px 0 -4px 4px; }
+  .grs { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+  .gr { --t:#8b93a7; border-radius:12px; padding:10px; background:linear-gradient(100deg, color-mix(in srgb, var(--t) 44%, rgba(8,14,26,.4)), rgba(255,255,255,.05)); min-width:0; }
+  .gh { display:flex; align-items:center; gap:9px; } .gh .tys { --s:32px; } .gh b { font-size:22px; font-weight:900; white-space:nowrap; } .gh .weak { --s:24px; margin-left:auto; gap:6px; } .gh .weak img { box-shadow:none; } .gh small { font-size:15px; font-style:italic; color:rgba(255,255,255,.75); }
+  .gq { font-size:16px; font-style:italic; color:rgba(255,255,255,.85); margin-top:4px; white-space:nowrap; overflow:hidden; }
+  .gr .sl { gap:6px; margin-top:8px; } .gr .st { flex-direction:row; gap:0; padding:4px 2px; } .gr .st { justify-content:center; } .gr .st img { width:33.3%; max-width:50px; height:48px; object-fit:contain; }
+  .key { display:inline-block; width:18px; height:18px; border-radius:5px; vertical-align:-3px; margin:0 6px 0 2px; background:color-mix(in srgb, #22c55e 34%, transparent); box-shadow:inset 0 0 0 2px #4ade80; }
+</style>
+</head>
+<body>
+<div class="stage"><div class="poster" id="poster"></div></div>
+<script>
+const pic = x => x.data ? `<img src="${x.data}" alt="">` : '';
+const tile = (x, extra = '') => `<div class="tile" style="--t:${tcol((x.types || [])[0])}">${pic(x)}${x.shiny ? '<span class="sh">✨</span>' : ''}${extra}<b>${esc(x.name)}</b></div>`;
+const today = () => new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+const stamp = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
+
+function spawnsHTML(d){
+  const pct = v => `${v >= 1 ? v.toFixed(1) : v.toFixed(2)}%`;
+  const rate = x => `<span class="rt">${pct(x.rate)}</span>`, big = d.list.slice(0, 10), rest = d.list.slice(10);
+  const share = l => Math.round(l.reduce((n, x) => n + x.rate, 0));
+  return `<div class="pn sec"><span class="cap">Most common <small>${share(big)}% of all wild spawns</small></span><div class="tg" style="--c:5;--fs:21px;--rs:19px">${big.map(x => tile(x, rate(x))).join('')}</div></div>
+    ${rest.length ? `<div class="pn sec"><span class="cap">Also around <small>another ${share(rest)}%</small></span><div class="tg" style="--c:7;--fs:16px;--rs:14px">${rest.map(x => tile(x, rate(x))).join('')}</div></div>` : ''}
+    ${d.megas.length ? `<div class="pn sec"><span class="cap">Best Megas for extra Candy <small>share of today's spawns that get the bonus</small></span><div class="cards" style="--c:3">${d.megas.map(m => `
+      <div class="cd" style="--t:${tcol(m.types[0])}">${pic(m)}<div class="ct"><div class="cn">${esc(m.name)}</div><div class="cs"><b>${Math.round(m.share)}%</b>${tys(m.types)}</div></div></div>`).join('')}</div></div>` : ''}`;
+}
+
+const EGG = { 1:'#f9a8d4', 2:'#4ade80', 5:'#fb923c', 7:'#fde047', 10:'#a78bfa', 12:'#f87171' };
+const eggSvg = c => `<svg viewBox="0 0 78 96"><path d="M39 2C58 2 75 34 75 58a36 36 0 0 1-72 0C3 34 20 2 39 2Z" fill="#fbf7ee"/><g fill="${c}"><circle cx="27" cy="34" r="8"/><circle cx="54" cy="46" r="10"/><circle cx="24" cy="66" r="11"/><circle cx="53" cy="77" r="7"/></g><path d="M39 2C58 2 75 34 75 58a36 36 0 0 1-72 0C3 34 20 2 39 2Z" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="3"/></svg>`;
+function eggsHTML(d){
+  return d.groups.map(g => { const c = Math.min(7, Math.max(6, g.list.length)); return `<div class="pn egg"><div class="ek">${eggSvg(EGG[g.km] || '#cbd5e1')}<b>${g.km} km</b>${g.note ? `<span>${esc(g.note)}</span>` : ''}</div>
+    <div class="tg" style="--c:${c};--fs:16px">${g.list.map(x => tile(x, `${x.cp ? `<span class="cp">CP ${x.cp}</span>` : ''}${x.rarity > 1 && g.mixed ? '<span class="rr">Rare</span>' : ''}`)).join('')}</div></div>`; }).join('');
+}
+
+function rocketHTML(d){
+  const slots = (x, mon) => `<div class="sl">${x.slots.map(s => `<div class="st${s.catch ? ' c' : ''}">${s.list.map(mon).join('')}</div>`).join('')}</div>`;
+  return `<div class="lg"><span><i class="key"></i>You can catch one from this slot</span><span>Type icons: main weaknesses</span></div>
+    <div class="ld">${d.leaders.map(l => `<div class="pn lb"><div class="lh">${pic(l)}<div><b>${esc(l.name)}</b><span>${esc(l.title)}</span></div></div>
+      ${slots(l, m => `<div class="mon">${pic(m)}<b>${esc(m.name)}</b><span class="weak">${weakHTML(m.types, 5)}</span></div>`)}</div>`).join('')}</div>
+    <div class="pn sec"><span class="cap">Grunts <small>recognise them by what they say</small></span><div class="grs">${d.grunts.map(g => `
+      <div class="gr" style="--t:${tcol(g.type)}"><div class="gh">${g.type ? tys([g.type]) : ''}<b>${esc(g.name)}</b><small>${esc(g.who)}</small>${g.type ? `<span class="weak">${weakHTML([g.type], 5)}</span>` : ''}</div>
+        ${g.quote ? `<div class="gq">“${esc(g.quote)}”</div>` : ''}${slots(g, pic)}</div>`).join('')}</div></div>`;
+}
+
+const LISTS = {
+  spawns: { th: { h1:'#15803d', h2:'#0e7490', ac:'#bbf7d0', rib:'#b45309', decor:'leaves' }, title:'Wild Spawns', sub:'What you find most in the wild today', glyph:'🌿', label:'Wild', body:spawnsHTML, when: () => today() },
+  eggs:   { th: { h1:'#0f766e', h2:'#7c3aed', ac:'#fde68a', rib:'#c2410c', decor:'bubbles' }, title:'Egg Hatches', sub:'Everything in Eggs now, with 100% IV hatch CP', glyph:'🥚', label:'Eggs', body:eggsHTML, when: () => `Updated ${today()}` },
+  rocket: { th: { h1:'#7f1d1d', h2:'#1f2937', ac:'#fca5a5', rib:'#b91c1c', decor:'bolts' }, title:'Team GO Rocket', sub:'Leader and Grunt line-ups, slot by slot', glyph:'🚀', label:'Line-ups', body:rocketHTML, when: () => `Updated ${today()}` }
+};
+const pics = d => [d.list, d.megas, ...(d.groups || []).map(g => g.list), d.leaders, ...[...(d.leaders || []), ...(d.grunts || [])].flatMap(x => x.slots.map(s => s.list))].filter(Boolean).flat();
+
+function fitText(root){ fitTitle(root); shrink(root, '.tile b, .cd .cn, .mon b, .gq'); }
+async function render(kind, d){
+  await Promise.all([loadIcons(), ...pics(d).map(loadArt)]);
+  const L = LISTS[kind];
+  await paint($('poster'), L.th, { title:L.title, sub:L.sub, when:L.when(), glyph:L.glyph, label:L.label, body:L.body(d) });
+  return `pogo-${kind}-${stamp()}.jpg`;
+}
+if (EMBEDDED) embed('list', m => render(m.kind, m.data));
+</script>
+</body>
+</html>

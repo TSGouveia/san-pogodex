@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="styles.css?v=20261222_5">
+    <link rel="stylesheet" href="styles.css?v=20261222_6">
 </head>
 <body data-view="grid-pane">
     <!-- Premium Loader Overlay -->
@@ -356,6 +356,7 @@
                 <div class="rotation-section-header" style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
                     <i class="fa-solid fa-location-dot"></i>
                     <h2>Active Wild Spawns</h2>
+                    <button type="button" class="infographic-btn" onclick="window.openListInfographic('spawns')" title="Generate an infographic of today's wild spawns"><i class="fa-solid fa-image"></i> Infographic</button>
                     <div class="last-updated-badge" style="display: none; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 500; color: #cbd5e1; background: rgba(245, 166, 35, 0.08); border: 1px solid rgba(245, 166, 35, 0.25); padding: 4px 12px; border-radius: 20px; margin-left: auto;">
                         <i class="fa-solid fa-clock-rotate-left" style="font-size: 0.8rem; color: #f5a623;"></i>
                         <span class="last-updated-text"></span>
@@ -433,6 +434,7 @@
                 <div class="rotation-section-header" style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
                     <i class="fa-solid fa-egg"></i>
                     <h2>Egg Hatch Pools</h2>
+                    <button type="button" class="infographic-btn" onclick="window.openListInfographic('eggs')" title="Generate an infographic of the Egg pools"><i class="fa-solid fa-image"></i> Infographic</button>
                     <div class="last-updated-badge" style="display: none; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 500; color: #cbd5e1; background: rgba(245, 166, 35, 0.08); border: 1px solid rgba(245, 166, 35, 0.25); padding: 4px 12px; border-radius: 20px; margin-left: auto;">
                         <i class="fa-solid fa-clock-rotate-left" style="font-size: 0.8rem; color: #f5a623;"></i>
                         <span class="last-updated-text"></span>
@@ -463,6 +465,7 @@
                 <div class="rotation-section-header" style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
                     <i class="fa-solid fa-user-ninja"></i>
                     <h2>Team GO Rocket Lineups</h2>
+                    <button type="button" class="infographic-btn" onclick="window.openListInfographic('rocket')" title="Generate an infographic of the Rocket line-ups"><i class="fa-solid fa-image"></i> Infographic</button>
                     <div class="last-updated-badge" style="display: none; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 500; color: #cbd5e1; background: rgba(245, 166, 35, 0.08); border: 1px solid rgba(245, 166, 35, 0.25); padding: 4px 12px; border-radius: 20px; margin-left: auto;">
                         <i class="fa-solid fa-clock-rotate-left" style="font-size: 0.8rem; color: #f5a623;"></i>
                         <span class="last-updated-text"></span>
@@ -1339,6 +1342,6 @@
     </footer>
 
     <!-- Custom JavaScript -->
-    <script type="module" src="app.js?v=20261222_5"></script>
+    <script type="module" src="app.js?v=20261222_6"></script>
 </body>
 </html>
