@@ -124,8 +124,8 @@
             "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/702.png",
             "pokebattlerUrl": "https://www.pokebattler.com/raids/DEDENNE",
             "pokebattlerSlug": "DEDENNE",
-            "startDate": "2026-12-16T06:00:00.000",
-            "endDate": "2026-12-22T10:00:00.000",
+            "startDate": "2026-12-22T10:00:00.000",
+            "endDate": "2026-12-28T20:00:00.000",
             "guideUrl": null,
             "estimator": 0.08,
             "estimators": {
@@ -1183,6 +1183,168 @@
             ]
         },
         {
+            "name": "Lugia",
+            "tier": "5-Star Raids",
+            "canBeShiny": true,
+            "types": [
+                {
+                    "name": "psychic",
+                    "image": "https://leekduck.com/assets/img/types/psychic.png"
+                },
+                {
+                    "name": "flying",
+                    "image": "https://leekduck.com/assets/img/types/flying.png"
+                }
+            ],
+            "combatPower": {
+                "normal": {
+                    "min": 2028,
+                    "max": 2115
+                },
+                "boosted": {
+                    "min": 2535,
+                    "max": 2645
+                }
+            },
+            "boostedWeather": [
+                {
+                    "name": "windy",
+                    "image": "https://leekduck.com/assets/img/weather/windy.png"
+                }
+            ],
+            "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/249.png",
+            "pokebattlerUrl": "https://www.pokebattler.com/raids/LUGIA",
+            "pokebattlerSlug": "LUGIA",
+            "startDate": "2026-12-23T06:00:00.000",
+            "endDate": "2026-12-29T22:00:00.000",
+            "guideUrl": "https://www.pokebattler.com/raids/guides/LUGIA",
+            "estimator": 3.14,
+            "estimators": {
+                "000": 3.14,
+                "001": 2.53,
+                "010": 2.94,
+                "011": 2.53,
+                "100": 2.41,
+                "101": 2.41,
+                "110": 2.41,
+                "111": 2.41
+            },
+            "estimatedPlayers": 3.14,
+            "verdict": "HARD",
+            "trainersNeeded": 5,
+            "trainerBoxes": [
+                {
+                    "trainers": "1",
+                    "status": "EXTREME",
+                    "ratio": 3.14
+                },
+                {
+                    "trainers": "2",
+                    "status": "EXTREME",
+                    "ratio": 1.57
+                },
+                {
+                    "trainers": "3",
+                    "status": "HARD",
+                    "ratio": 1.05
+                },
+                {
+                    "trainers": "4",
+                    "status": "TIGHT",
+                    "ratio": 0.79
+                },
+                {
+                    "trainers": "5",
+                    "status": "EASY",
+                    "ratio": 0.63
+                },
+                {
+                    "trainers": "6+",
+                    "status": "EASY",
+                    "ratio": 0.52
+                }
+            ]
+        },
+        {
+            "name": "Mega Glalie",
+            "tier": "Mega Raids",
+            "canBeShiny": true,
+            "types": [
+                {
+                    "name": "ice",
+                    "image": "https://leekduck.com/assets/img/types/ice.png"
+                }
+            ],
+            "combatPower": {
+                "normal": {
+                    "min": 1138,
+                    "max": 1203
+                },
+                "boosted": {
+                    "min": 1423,
+                    "max": 1504
+                }
+            },
+            "boostedWeather": [
+                {
+                    "name": "snow",
+                    "image": "https://leekduck.com/assets/img/weather/snow.png"
+                }
+            ],
+            "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10074.png",
+            "pokebattlerUrl": "https://www.pokebattler.com/raids/GLALIE_MEGA",
+            "pokebattlerSlug": "GLALIE_MEGA",
+            "startDate": "2026-12-23T06:00:00.000",
+            "endDate": "2026-12-29T22:00:00.000",
+            "guideUrl": "https://www.pokebattler.com/raids/guides/GLALIE_MEGA",
+            "estimator": 0.97,
+            "estimators": {
+                "000": 0.97,
+                "001": 0.74,
+                "010": 0.88,
+                "011": 0.74,
+                "100": 0.72,
+                "101": 0.64,
+                "110": 0.72,
+                "111": 0.64
+            },
+            "estimatedPlayers": 0.97,
+            "verdict": "SOLOABLE",
+            "trainersNeeded": 2,
+            "trainerBoxes": [
+                {
+                    "trainers": "1",
+                    "status": "TIGHT",
+                    "ratio": 0.97
+                },
+                {
+                    "trainers": "2",
+                    "status": "EASY",
+                    "ratio": 0.48
+                },
+                {
+                    "trainers": "3",
+                    "status": "EASY",
+                    "ratio": 0.32
+                },
+                {
+                    "trainers": "4",
+                    "status": "EASY",
+                    "ratio": 0.24
+                },
+                {
+                    "trainers": "5",
+                    "status": "EASY",
+                    "ratio": 0.19
+                },
+                {
+                    "trainers": "6+",
+                    "status": "EASY",
+                    "ratio": 0.16
+                }
+            ]
+        },
+        {
             "name": "Mega Skarmory",
             "tier": "Mega Raids",
             "canBeShiny": true,
@@ -2110,13 +2272,13 @@
             ]
         },
         {
-            "name": "Lugia",
+            "name": "Landorus Therian",
             "tier": "5-Star Raids",
             "canBeShiny": true,
             "types": [
                 {
-                    "name": "psychic",
-                    "image": "https://leekduck.com/assets/img/types/psychic.png"
+                    "name": "ground",
+                    "image": "https://leekduck.com/assets/img/types/ground.png"
                 },
                 {
                     "name": "flying",
@@ -2125,12 +2287,182 @@
             ],
             "combatPower": {
                 "normal": {
-                    "min": 2028,
-                    "max": 2115
+                    "min": 2151,
+                    "max": 2241
                 },
                 "boosted": {
-                    "min": 2535,
-                    "max": 2645
+                    "min": 2688,
+                    "max": 2801
+                }
+            },
+            "boostedWeather": [
+                {
+                    "name": "sunny",
+                    "image": "https://leekduck.com/assets/img/weather/sunny.png"
+                },
+                {
+                    "name": "windy",
+                    "image": "https://leekduck.com/assets/img/weather/windy.png"
+                }
+            ],
+            "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/645.png",
+            "pokebattlerUrl": "https://www.pokebattler.com/raids/LANDORUS_THERIAN_FORM",
+            "pokebattlerSlug": "LANDORUS_THERIAN_FORM",
+            "startDate": "2026-12-30T06:00:00.000",
+            "endDate": "2027-01-05T22:00:00.000",
+            "guideUrl": null,
+            "estimator": 1.58,
+            "estimators": {
+                "000": 1.58,
+                "001": 1.09,
+                "010": 1.54,
+                "011": 1.09,
+                "100": 1.46,
+                "101": 1.09,
+                "110": 1.46,
+                "111": 1.09
+            },
+            "estimatedPlayers": 1.58,
+            "verdict": "EASY TRIO",
+            "trainersNeeded": 3,
+            "trainerBoxes": [
+                {
+                    "trainers": "1",
+                    "status": "EXTREME",
+                    "ratio": 1.58
+                },
+                {
+                    "trainers": "2",
+                    "status": "TIGHT",
+                    "ratio": 0.79
+                },
+                {
+                    "trainers": "3",
+                    "status": "EASY",
+                    "ratio": 0.53
+                },
+                {
+                    "trainers": "4",
+                    "status": "EASY",
+                    "ratio": 0.4
+                },
+                {
+                    "trainers": "5",
+                    "status": "EASY",
+                    "ratio": 0.32
+                },
+                {
+                    "trainers": "6+",
+                    "status": "EASY",
+                    "ratio": 0.26
+                }
+            ]
+        },
+        {
+            "name": "Thundurus Therian",
+            "tier": "5-Star Raids",
+            "canBeShiny": true,
+            "types": [
+                {
+                    "name": "electric",
+                    "image": "https://leekduck.com/assets/img/types/electric.png"
+                },
+                {
+                    "name": "flying",
+                    "image": "https://leekduck.com/assets/img/types/flying.png"
+                }
+            ],
+            "combatPower": {
+                "normal": {
+                    "min": 2002,
+                    "max": 2091
+                },
+                "boosted": {
+                    "min": 2503,
+                    "max": 2614
+                }
+            },
+            "boostedWeather": [
+                {
+                    "name": "rainy",
+                    "image": "https://leekduck.com/assets/img/weather/rainy.png"
+                },
+                {
+                    "name": "windy",
+                    "image": "https://leekduck.com/assets/img/weather/windy.png"
+                }
+            ],
+            "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/642.png",
+            "pokebattlerUrl": "https://www.pokebattler.com/raids/THUNDURUS_THERIAN_FORM",
+            "pokebattlerSlug": "THUNDURUS_THERIAN_FORM",
+            "startDate": "2026-12-30T06:00:00.000",
+            "endDate": "2027-01-05T22:00:00.000",
+            "guideUrl": null,
+            "estimator": 2.0,
+            "estimators": {
+                "000": 2.0,
+                "001": 1.47,
+                "010": 2.0,
+                "011": 1.47,
+                "100": 1.98,
+                "101": 1.47,
+                "110": 1.98,
+                "111": 1.47
+            },
+            "estimatedPlayers": 2.0,
+            "verdict": "EASY TRIO",
+            "trainersNeeded": 3,
+            "trainerBoxes": [
+                {
+                    "trainers": "1",
+                    "status": "EXTREME",
+                    "ratio": 2.0
+                },
+                {
+                    "trainers": "2",
+                    "status": "TIGHT",
+                    "ratio": 1.0
+                },
+                {
+                    "trainers": "3",
+                    "status": "EASY",
+                    "ratio": 0.67
+                },
+                {
+                    "trainers": "4",
+                    "status": "EASY",
+                    "ratio": 0.5
+                },
+                {
+                    "trainers": "5",
+                    "status": "EASY",
+                    "ratio": 0.4
+                },
+                {
+                    "trainers": "6+",
+                    "status": "EASY",
+                    "ratio": 0.33
+                }
+            ]
+        },
+        {
+            "name": "Tornadus Therian",
+            "tier": "5-Star Raids",
+            "canBeShiny": true,
+            "types": [
+                {
+                    "name": "flying",
+                    "image": "https://leekduck.com/assets/img/types/flying.png"
+                }
+            ],
+            "combatPower": {
+                "normal": {
+                    "min": 1756,
+                    "max": 1837
+                },
+                "boosted": {
+                    "min": 2196,
+                    "max": 2296
                 }
             },
             "boostedWeather": [
@@ -2139,135 +2471,135 @@
                     "image": "https://leekduck.com/assets/img/weather/windy.png"
                 }
             ],
-            "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/249.png",
-            "pokebattlerUrl": "https://www.pokebattler.com/raids/LUGIA",
-            "pokebattlerSlug": "LUGIA",
-            "startDate": "2026-12-23T06:00:00.000",
-            "endDate": "2026-12-29T22:00:00.000",
+            "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/641.png",
+            "pokebattlerUrl": "https://www.pokebattler.com/raids/TORNADUS_THERIAN_FORM",
+            "pokebattlerSlug": "TORNADUS_THERIAN_FORM",
+            "startDate": "2026-12-30T06:00:00.000",
+            "endDate": "2027-01-05T22:00:00.000",
             "guideUrl": null,
-            "estimator": 3.14,
+            "estimator": 2.29,
             "estimators": {
-                "000": 3.14,
-                "001": 2.53,
-                "010": 2.94,
-                "011": 2.53,
-                "100": 2.41,
-                "101": 2.41,
-                "110": 2.41,
-                "111": 2.41
+                "000": 2.29,
+                "001": 1.67,
+                "010": 2.01,
+                "011": 1.67,
+                "100": 1.56,
+                "101": 1.56,
+                "110": 1.56,
+                "111": 1.56
             },
-            "estimatedPlayers": 3.14,
-            "verdict": "HARD",
-            "trainersNeeded": 5,
+            "estimatedPlayers": 2.29,
+            "verdict": "MODERATE",
+            "trainersNeeded": 4,
             "trainerBoxes": [
                 {
                     "trainers": "1",
                     "status": "EXTREME",
-                    "ratio": 3.14
+                    "ratio": 2.29
                 },
                 {
                     "trainers": "2",
-                    "status": "EXTREME",
-                    "ratio": 1.57
+                    "status": "HARD",
+                    "ratio": 1.15
                 },
                 {
                     "trainers": "3",
-                    "status": "HARD",
-                    "ratio": 1.05
+                    "status": "TIGHT",
+                    "ratio": 0.76
                 },
                 {
                     "trainers": "4",
-                    "status": "TIGHT",
-                    "ratio": 0.79
+                    "status": "EASY",
+                    "ratio": 0.57
                 },
                 {
                     "trainers": "5",
                     "status": "EASY",
-                    "ratio": 0.63
+                    "ratio": 0.46
                 },
                 {
                     "trainers": "6+",
                     "status": "EASY",
-                    "ratio": 0.52
+                    "ratio": 0.38
                 }
             ]
         },
         {
-            "name": "Mega Glalie",
+            "name": "Mega Falinks",
             "tier": "Mega Raids",
             "canBeShiny": true,
             "types": [
                 {
-                    "name": "ice",
-                    "image": "https://leekduck.com/assets/img/types/ice.png"
+                    "name": "fighting",
+                    "image": "https://leekduck.com/assets/img/types/fighting.png"
                 }
             ],
             "combatPower": {
                 "normal": {
-                    "min": 1138,
-                    "max": 1203
+                    "min": 1278,
+                    "max": 1347
                 },
                 "boosted": {
-                    "min": 1423,
-                    "max": 1504
+                    "min": 1598,
+                    "max": 1683
                 }
             },
             "boostedWeather": [
                 {
-                    "name": "snow",
-                    "image": "https://leekduck.com/assets/img/weather/snow.png"
+                    "name": "cloudy",
+                    "image": "https://leekduck.com/assets/img/weather/cloudy.png"
                 }
             ],
-            "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10074.png",
-            "pokebattlerUrl": "https://www.pokebattler.com/raids/GLALIE_MEGA",
-            "pokebattlerSlug": "GLALIE_MEGA",
-            "startDate": "2026-12-23T06:00:00.000",
-            "endDate": "2026-12-29T22:00:00.000",
+            "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/870.png",
+            "pokebattlerUrl": "https://www.pokebattler.com/raids/FALINKS_MEGA",
+            "pokebattlerSlug": "FALINKS_MEGA",
+            "startDate": "2026-12-30T06:00:00.000",
+            "endDate": "2027-01-05T22:00:00.000",
             "guideUrl": null,
-            "estimator": 0.97,
+            "estimator": 1.49,
             "estimators": {
-                "000": 0.97,
-                "001": 0.74,
-                "010": 0.88,
-                "011": 0.74,
-                "100": 0.72,
-                "101": 0.64,
-                "110": 0.72,
-                "111": 0.64
+                "000": 1.49,
+                "001": 1.21,
+                "010": 1.25,
+                "011": 1.11,
+                "100": 1.07,
+                "101": 0.75,
+                "110": 1.07,
+                "111": 0.75
             },
-            "estimatedPlayers": 0.97,
-            "verdict": "SOLOABLE",
-            "trainersNeeded": 2,
+            "estimatedPlayers": 1.49,
+            "verdict": "EASY DUO",
+            "trainersNeeded": 3,
             "trainerBoxes": [
                 {
                     "trainers": "1",
-                    "status": "TIGHT",
-                    "ratio": 0.97
+                    "status": "HARD",
+                    "ratio": 1.49
                 },
                 {
                     "trainers": "2",
-                    "status": "EASY",
-                    "ratio": 0.48
+                    "status": "TIGHT",
+                    "ratio": 0.74
                 },
                 {
                     "trainers": "3",
                     "status": "EASY",
-                    "ratio": 0.32
+                    "ratio": 0.5
                 },
                 {
                     "trainers": "4",
                     "status": "EASY",
-                    "ratio": 0.24
+                    "ratio": 0.37
                 },
                 {
                     "trainers": "5",
                     "status": "EASY",
-                    "ratio": 0.19
+                    "ratio": 0.3
                 },
                 {
                     "trainers": "6+",
                     "status": "EASY",
-                    "ratio": 0.16
+                    "ratio": 0.25
                 }
             ]
         }
