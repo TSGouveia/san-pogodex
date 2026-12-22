@@ -463,49 +463,49 @@
             "raids": [
                 {
                     "name": "Holiday Attire Dedenne",
-                    "tier": "",
+                    "tier": "1",
                     "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm702.cWINTER_2024.icon.png",
                     "shiny_available": false
                 },
                 {
                     "name": "Holiday Wooloo",
-                    "tier": "",
+                    "tier": "1",
                     "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm831.cHOLIDAY_2024.icon.png",
                     "shiny_available": false
                 },
                 {
                     "name": "Rolycoly",
-                    "tier": "",
+                    "tier": "1",
                     "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm837.icon.png",
                     "shiny_available": false
                 },
                 {
                     "name": "Winter Attire Sudowoodo",
-                    "tier": "",
+                    "tier": "3",
                     "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm185.fWINTER_2025.icon.png",
                     "shiny_available": false
                 },
                 {
                     "name": "Winter Attire Tangrowth",
-                    "tier": "",
+                    "tier": "3",
                     "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm465.fWINTER_2026_01.icon.png",
                     "shiny_available": false
                 },
                 {
                     "name": "Winter Attire Charjabug",
-                    "tier": "",
+                    "tier": "3",
                     "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm737.fWINTER_2025.icon.png",
                     "shiny_available": false
                 },
                 {
                     "name": "Winter Attire Clodsire",
-                    "tier": "",
+                    "tier": "3",
                     "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm980.fWINTER_2026_01.icon.png",
                     "shiny_available": false
                 },
                 {
                     "name": "Mega Glalie",
-                    "tier": "",
+                    "tier": "Mega",
                     "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm362.fMEGA.icon.png",
                     "shiny_available": false
                 }
@@ -599,7 +599,18 @@
         "link": "https://leekduck.com/events/gbl-daydream-destinations_master-league-mega-edition_holiday-cup-great-league-edition/",
         "start": "2026-12-22T13:00:00.000-0800",
         "end": "2026-12-29T13:00:00.000-0800",
-        "eventType": "go-battle-league"
+        "eventType": "go-battle-league",
+        "extraData": {
+            "bonuses": [
+                "4× Stardust from win rewards"
+            ],
+            "bonusItems": [
+                {
+                    "text": "4× Stardust from win rewards",
+                    "icon": "stardust2x"
+                }
+            ]
+        }
     },
     {
         "eventID": "lugia-in-5-star-raid-battles-december-2026",
@@ -868,9 +879,10 @@
             "moves": [
                 {
                     "pokemon": "Sceptile",
-                    "move": "Frenzy Plant. The evolution window ends at 9:00 p.m. local time",
+                    "move": "Frenzy Plant",
                     "kind": "Charged",
-                    "from": "Grovyle (Treecko’s Evolution) during the event or up to four hours afterward"
+                    "from": "Grovyle",
+                    "until": "9:00 p.m."
                 }
             ],
             "shinies": [
@@ -953,22 +965,12 @@
                 }
             ],
             "bonuses": [
-                "Increased chance to encounter Shiny Abra",
-                "Shiny Aipom",
-                "and Shiny Popplio from Field Research and Timed Research"
+                "Increased chance to encounter Shiny Abra, Shiny Aipom, and Shiny Popplio from Field Research and Timed Research"
             ],
             "bonusItems": [
                 {
-                    "text": "Increased chance to encounter Shiny Abra",
+                    "text": "Increased chance to encounter Shiny Abra, Shiny Aipom, and Shiny Popplio from Field Research and Timed Research",
                     "icon": "none"
-                },
-                {
-                    "text": "Shiny Aipom",
-                    "icon": ""
-                },
-                {
-                    "text": "and Shiny Popplio from Field Research and Timed Research",
-                    "icon": ""
                 }
             ],
             "raids": [
@@ -1255,7 +1257,18 @@
         "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-2/",
         "start": "2026-12-29T13:00:00.000-0800",
         "end": "2027-01-05T13:00:00.000-0800",
-        "eventType": "go-battle-league"
+        "eventType": "go-battle-league",
+        "extraData": {
+            "bonuses": [
+                "4× Stardust from win rewards"
+            ],
+            "bonusItems": [
+                {
+                    "text": "4× Stardust from win rewards",
+                    "icon": "stardust2x"
+                }
+            ]
+        }
     },
     {
         "eventID": "shadow-dialga-in-shadow-raids-december-2026",
@@ -1286,7 +1299,7 @@
             "raids": [
                 {
                     "name": "Dialga",
-                    "tier": "",
+                    "tier": "5",
                     "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_483_00.png",
                     "shiny_available": false
                 }
@@ -1933,9 +1946,17 @@
             "moves": [
                 {
                     "pokemon": "Armarouge",
-                    "move": "Armor Cannon or a Ceruledge that knows the Charged Attack Bitter Blade",
+                    "move": "Armor Cannon",
                     "kind": "Charged",
-                    "from": "Charcadet from 2:00 p.m. to 9:00 p.m. local time"
+                    "from": "Charcadet",
+                    "until": "9:00 p.m."
+                },
+                {
+                    "pokemon": "Ceruledge",
+                    "move": "Bitter Blade",
+                    "kind": "Charged",
+                    "from": "Charcadet",
+                    "until": "9:00 p.m."
                 }
             ],
             "shinies": [
@@ -2523,31 +2544,31 @@
             "raids": [
                 {
                     "name": "Tatsugiri (Curly)",
-                    "tier": "",
+                    "tier": "1",
                     "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm978.fCURLY.icon.png",
                     "shiny_available": false
                 },
                 {
                     "name": "Tatsugiri (Droopy)",
-                    "tier": "",
+                    "tier": "1",
                     "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm978.fDROOPY.icon.png",
                     "shiny_available": false
                 },
                 {
                     "name": "Tatsugiri (Stretchy)",
-                    "tier": "",
+                    "tier": "1",
                     "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm978.fSTRETCHY.icon.png",
                     "shiny_available": false
                 },
                 {
                     "name": "Pyukumuku",
-                    "tier": "",
+                    "tier": "3",
                     "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm771.icon.png",
                     "shiny_available": false
                 },
                 {
                     "name": "Dondozo",
-                    "tier": "",
+                    "tier": "3",
                     "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm977.icon.png",
                     "shiny_available": false
                 }
@@ -2607,7 +2628,18 @@
         "link": "https://leekduck.com/events/gbl-daydream-destinations_master-league-mega-edition_master-league/",
         "start": "2027-01-19T13:00:00.000-0800",
         "end": "2027-01-26T13:00:00.000-0800",
-        "eventType": "go-battle-league"
+        "eventType": "go-battle-league",
+        "extraData": {
+            "bonuses": [
+                "4× Stardust from win rewards"
+            ],
+            "bonusItems": [
+                {
+                    "text": "4× Stardust from win rewards",
+                    "icon": "stardust2x"
+                }
+            ]
+        }
     },
     {
         "eventID": "mega-mawile-in-mega-raids-january-2027",
@@ -2920,7 +2952,18 @@
         "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-3/",
         "start": "2027-01-26T13:00:00.000-0800",
         "end": "2027-02-02T13:00:00.000-0800",
-        "eventType": "go-battle-league"
+        "eventType": "go-battle-league",
+        "extraData": {
+            "bonuses": [
+                "4× Stardust from win rewards"
+            ],
+            "bonusItems": [
+                {
+                    "text": "4× Stardust from win rewards",
+                    "icon": "stardust2x"
+                }
+            ]
+        }
     },
     {
         "eventID": "shadow-palkia-in-shadow-raids-january-2027",
@@ -2951,7 +2994,7 @@
             "raids": [
                 {
                     "name": "Palkia",
-                    "tier": "",
+                    "tier": "5",
                     "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_484_00.png",
                     "shiny_available": false
                 }
@@ -4745,7 +4788,18 @@
         "link": "https://leekduck.com/events/gbl-daydream-destinations_master-league-mega-edition_mega-catch-cup-great-league-edition_2027-go-euic-cup/",
         "start": "2027-02-16T13:00:00.000-0800",
         "end": "2027-02-23T13:00:00.000-0800",
-        "eventType": "go-battle-league"
+        "eventType": "go-battle-league",
+        "extraData": {
+            "bonuses": [
+                "4× Stardust from win rewards"
+            ],
+            "bonusItems": [
+                {
+                    "text": "4× Stardust from win rewards",
+                    "icon": "stardust2x"
+                }
+            ]
+        }
     },
     {
         "eventID": "pokemon-go-tour-alola-global-2027",
@@ -5365,7 +5419,18 @@
         "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition_mega-catch-cup-great-league-edition/",
         "start": "2027-02-23T13:00:00.000-0800",
         "end": "2027-03-02T13:00:00.000-0800",
-        "eventType": "go-battle-league"
+        "eventType": "go-battle-league",
+        "extraData": {
+            "bonuses": [
+                "4× Stardust from win rewards"
+            ],
+            "bonusItems": [
+                {
+                    "text": "4× Stardust from win rewards",
+                    "icon": "stardust2x"
+                }
+            ]
+        }
     },
     {
         "eventID": "minior-showers-eta-aquariids-2027",
