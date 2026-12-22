@@ -1916,6 +1916,8 @@ async function loadPokedex() {
         updateRegionStatsBadge();
         renderWildSpawns();
         renderActiveRotations();
+        window.sandexReady = true;
+        igNative('ready');
         
         // Double requestAnimationFrame (standard technique to guarantee DOM is rendered & painted)
         requestAnimationFrame(() => {
@@ -1927,6 +1929,7 @@ async function loadPokedex() {
                         loaderOverlay.classList.add('hidden');
                         
                         // Once loader is completely gone, render the rest of the Pokedex smoothly without clearing existing items
+                        if (window.SanDexNative) return; // nobody sees the grid there
                         pokedexLimit = Infinity;
                         renderPokedex(false);
                     }, 550);
@@ -3769,6 +3772,20 @@ function compileObtainingDetails(poke) {
 // Infographic button sits on the same line as the type badges (re-added whenever the types are redrawn)
 const MODAL_INFOGRAPHIC_BTN = `<button type="button" class="modal-infographic-btn" onclick="event.stopPropagation(); window.openPokemonInfographic()" title="Generate an infographic image of this Pokémon"><i class="fa-solid fa-image"></i> Infographic</button>`;
 
+function regionalFormPoke(basePoke, rf, name, types, img) {
+    return {
+        ...basePoke, name, types, img,
+        stats: {
+            atk: rf.stats ? rf.stats.attack : basePoke.stats.atk,
+            def: rf.stats ? rf.stats.defense : basePoke.stats.def,
+            sta: rf.stats ? rf.stats.stamina : basePoke.stats.sta
+        },
+        combatPower: rf.combatPower || calculateClientSideCombatPower(rf.stats || basePoke.stats),
+        quickMoves: rf.quickMoves || basePoke.quickMoves,
+        cinematicMoves: rf.cinematicMoves || basePoke.cinematicMoves
+    };
+}
+
 function applyModalPokemonForm(basePoke, rf) {
     if (!basePoke) return;
 
@@ -3823,20 +3840,7 @@ function applyModalPokemonForm(basePoke, rf) {
     modalHeaderBg.style.background = `linear-gradient(135deg, var(--type-${primaryType}) 0%, var(--bg-secondary) 100%)`;
     modalPokeTypes.innerHTML = formTypes.map(t => `<span class="type-badge type-${t}">${t}</span>`).join('') + MODAL_INFOGRAPHIC_BTN;
 
-    const formPoke = {
-        ...basePoke,
-        name: displayName,
-        types: formTypes,
-        img: normalImg,
-        stats: {
-            atk: rf.stats ? rf.stats.attack : basePoke.stats.atk,
-            def: rf.stats ? rf.stats.defense : basePoke.stats.def,
-            sta: rf.stats ? rf.stats.stamina : basePoke.stats.sta
-        },
-        combatPower: rf.combatPower || calculateClientSideCombatPower(rf.stats || basePoke.stats),
-        quickMoves: rf.quickMoves || basePoke.quickMoves,
-        cinematicMoves: rf.cinematicMoves || basePoke.cinematicMoves
-    };
+    const formPoke = regionalFormPoke(basePoke, rf, displayName, formTypes, normalImg);
 
     activeModalFormPoke = formPoke;
     loadCpsTab(formPoke);
@@ -6123,6 +6127,12 @@ img{max-width:100%;max-height:calc(100vh - 90px);border-radius:14px;box-shadow:0
     } catch (e) {}
 }
 
+// The Android app opens this site in a hidden WebView and puts a SanDexNative object on the window:
+// everything the pop-up would show is also told to it
+function igNative(what, ...args) {
+    try { if (window.SanDexNative) window.SanDexNative[what](...args.map(a => String(a == null ? '' : a))); } catch (e) { console.warn('SanDexNative.' + what, e); }
+}
+
 function runInfographic(key, src, onReady, tab = null) {
     if (tab) {
         const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -6161,6 +6171,7 @@ function runInfographic(key, src, onReady, tab = null) {
         loading.classList.add('hidden');
         dl.href = res.url;
         dl.download = res.name || 'infographic.png';
+        igNative('done', res.url, dl.download);
         modal.querySelectorAll('.infographic-download').forEach(b => b.classList.remove('disabled'));
     };
 
@@ -6188,7 +6199,7 @@ function runInfographic(key, src, onReady, tab = null) {
         const d = e.data;
         if (d.type === 'ready') { if (onReady) onReady(frame); return; }
         if (d.type === 'status') {
-            if (d.text && infographicFrame === frame) statusEl.textContent = d.text;
+            if (d.text && infographicFrame === frame) { statusEl.textContent = d.text; igNative('status', d.text); }
             return;
         }
         window.removeEventListener('message', onMsg);
@@ -6202,6 +6213,7 @@ function runInfographic(key, src, onReady, tab = null) {
             loading.classList.add('error');
             loading.querySelector('i').className = 'fa-solid fa-triangle-exclamation';
             statusEl.textContent = d.text || 'Could not generate the infographic.';
+            igNative('error', statusEl.textContent);
         }
     };
     window.addEventListener('message', onMsg);
@@ -6262,6 +6274,7 @@ window.openEventsInfographic = async function (mode, offset) {
     }
     controls.querySelectorAll('[data-ig-mode]').forEach(b => b.classList.toggle('active', b.dataset.igMode === st.mode));
     controls.querySelector('.infographic-period-label').textContent = eventsInfographicPeriodLabel(st.mode, st.offset);
+    igNative('period', eventsInfographicPeriodLabel(st.mode, st.offset));
 
     // Same events the list shows (respects the Scope / location filter), with the Pokémon the site
     // calendar matches for each one, plus upcoming debuts
@@ -6728,6 +6741,7 @@ window.openListInfographic = function (kind) {
         loading.classList.add('error');
         loading.querySelector('i').className = 'fa-solid fa-triangle-exclamation';
         loading.querySelector('.infographic-status').textContent = 'There is no data for this right now.';
+        igNative('error', 'There is no data for this right now.');
         return;
     }
     const sig = JSON.stringify(data);
@@ -7089,12 +7103,40 @@ window.openPokemonInfographic = function () {
     const basePoke = pokemonDatabase.find(p => p.id === activeModalPokemonId);
     if (!basePoke) return;
     const formPoke = activeModalFormPoke && String(activeModalFormPoke.id) === String(basePoke.id) ? activeModalFormPoke : basePoke;
-    const tab = window.open('', '_blank');   // open now, inside the click, so popup blockers allow it
+    showPokemonPoster(basePoke, formPoke, window.open('', '_blank'));   // open now, inside the click, so popup blockers allow it
+};
+
+function showPokemonPoster(basePoke, formPoke, tab = null) {
     const payload = buildPokemonInfographicData(basePoke, formPoke);
     if (!tab) ensureInfographicModal().querySelector('.infographic-controls').classList.add('hidden');
     const key = `pokemon:${payload.id}:${payload.name}:${pvpRankingsData ? pvpRankingsData.updatedAt : ''}:${pveRankingsData ? pveRankingsData.updatedAt : ''}:${payload.evoTree ? 1 : 0}`;
     runInfographic(key, `pokemon-infographic.html?embed=1`,
         frame => frame.contentWindow.postMessage({ source: 'pogo-site', type: 'pokemon', pokemon: payload }, location.origin), tab);
+}
+
+// ---------- Posters for the Android app ----------
+// req: { kind: 'list', list } | { kind: 'events', mode, offset } | { kind: 'event', id, title } | { kind: 'boss', tab, boss, filters } | { kind: 'pokemon', id, form }
+window.sandexPoster = function (req) {
+    const fail = text => igNative('error', text);
+    if (req.filters) Object.assign(pbEstimatorFilters, req.filters);
+    if (req.kind === 'list') return window.openListInfographic(req.list);
+    if (req.kind === 'events') return window.openEventsInfographic(req.mode, req.offset);
+    if (req.kind === 'boss') return window.openInfographic(req.tab, req.boss);
+    if (req.kind === 'event') {
+        const ev = liveEvents.find(e => e.key === req.id) || liveEvents.find(e => e.title === req.title);
+        return ev ? window.openEventInfographic(ev) : fail('This event is not on the site right now.');
+    }
+    if (req.kind === 'pokemon') {
+        const base = pokemonDatabase.find(p => String(p.id) === String(req.id));
+        if (!base) return fail('This Pokémon was not found.');
+        const nameOf = rf => getRegionalFormDisplayName(rf) || (rf.names && rf.names.English) || '';
+        const raw = rawPokedexData.find(r => String(r.dexNr) === String(base.id));
+        const rf = req.form && Object.values((raw && raw.regionForms) || {}).find(f => safeLower(nameOf(f)) === safeLower(req.form));
+        if (!rf) return showPokemonPoster(base, base);
+        const types = [rf.primaryType, rf.secondaryType].filter(Boolean).map(t => t.names.English.toLowerCase());
+        return showPokemonPoster(base, regionalFormPoke(base, rf, nameOf(rf), types, getPokemonImageUrl(nameOf(rf), base, false) || base.img));
+    }
+    fail('This app version asked for something the site does not know.');
 };
 
 function buildDifficultyHtml(estNum) {
