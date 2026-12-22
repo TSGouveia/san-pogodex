@@ -6,9 +6,8 @@
         "category": "current",
         "image": "https://cdn.leekduck.com/assets/img/events/choose-your-path-daydream-destinations-2026.jpg",
         "link": "https://leekduck.com/events/choose-your-path-daydream-destinations-2026-12-15/",
-        "start": "2026-12-15T10:00:00.000",
-        "end": "2026-12-21T20:00:00.000",
-        "eventType": "choose-your-path",
+        "start": "2026-12-15T10:00:00",
+        "end": "2026-12-21T20:00:00",
         "extraData": {
             "description": [
                 "Choose Your Path Timed Research gives you the freedom to explore Pokémon GO your way during non-event weeks!",
@@ -72,9 +71,8 @@
         "category": "current",
         "image": "https://cdn.leekduck.com/assets/img/events/max-battles-kanto.jpg",
         "link": "https://leekduck.com/events/max-mondays-2026-12-21/",
-        "start": "2026-12-21T06:00:00.000",
-        "end": "2026-12-21T21:00:00.000",
-        "eventType": "max-mondays",
+        "start": "2026-12-21T06:00:00",
+        "end": "2026-12-21T21:00:00",
         "extraData": {
             "description": [
                 "Dynamax Alolan Sandshrew may appear in Max Battles from December 21, 2026 through December 27, 2026 .",
