@@ -164,7 +164,7 @@ def _parse_formats(wikitext):
     for cells in rows:
         if len(cells) < 3:
             continue
-        leagues = [_strip_wiki(p) for p in re.split(r"<br\s*/?>", cells[0])]
+        leagues = [_strip_wiki(p).lstrip("| ") for p in re.split(r"<br\s*/?>", cells[0])]
         leagues = [l for l in leagues if l]
         start, end = _parse_date(cells[1]), _parse_date(cells[2])
         if leagues and start:
@@ -177,7 +177,7 @@ def _parse_cup_rules(wikitext):
     block = re.sub(r"\{\|.*?\n\|\}", "", block, flags=re.S)
     rules = {}
     for m in re.finditer(r"^'''(.+?)''':\s*(.+)$", block, flags=re.M):
-        rules[_strip_wiki(m.group(1))] = _strip_wiki(m.group(2))
+        rules[_strip_wiki(m.group(1))] = re.sub(r"\b(Only) Only\b", r"\1", _strip_wiki(m.group(2)))
     return rules
 
 

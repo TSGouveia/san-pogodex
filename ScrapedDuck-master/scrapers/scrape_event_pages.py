@@ -11,7 +11,7 @@ The result is stored as the event's `extraData`, which the site reads as `ev.det
   spawns        [{name, asset_url, shiny_available, day, rare}]
   raids         [{name, tier, asset_url, shiny_available}]
   eggs          [{name, egg, asset_url, shiny_available}]
-  moves         [{pokemon, move, kind, from}]
+  moves         [{pokemon, move, kind, from, until}]   until = "9:00 p.m." when the page says when it ends
   shinies       [name]
   research      [{title, price}]
 """
@@ -20,6 +20,9 @@ from bs4 import BeautifulSoup
 
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
 SPAWN_SECTIONS = {"spawns", "featured-pokemon", "featured-pokémon", "wild-encounters"}
+
+
+TIER_WORDS = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6"}
 
 
 def _clean(t):
@@ -51,6 +54,24 @@ def _pkmn_list(ul):
     return out
 
 
+def _evolve_moves(text):
+    """"Evolve Charcadet from 2:00 p.m. to 9:00 p.m. local time to get an Armarouge that knows the Charged Attack
+    Armor Cannon or a Ceruledge that knows the Charged Attack Bitter Blade." -> one entry per evolution."""
+    m = re.search(r"Evolve (.+?) to get (an? .+ that knows the .+)", text)
+    if not m:
+        return []
+    # who evolves, without "(Treecko's Evolution)" and the time window
+    frm = re.sub(r"\s*\(.*?\)", "", m.group(1))
+    frm = re.sub(r"\s+(?:during|from \d|between|before|by|until|up to|or up to|within|while)\b.*$", "", frm).strip()
+    until = re.search(r"(?:ends at|until|to) (\d{1,2}(?::\d\d)? [ap]\.?m\.?)", text)
+    out = []
+    for x in re.finditer(r"\ban? ([A-Z][^,]*?) that knows the (Charged|Fast) Attack (.+?)"
+                         r"(?=,? (?:or|and) (?:to get )?an? [A-Z]|\s*[.!,](?:\s|$)|\s*$)", m.group(2)):
+        out.append({"pokemon": x.group(1), "move": x.group(3), "kind": x.group(2), "from": frm,
+                    **({"until": until.group(1)} if until else {})})
+    return out
+
+
 def _day_of(text, schedule):
     """Day index (1-based) of a schedule row whose date appears in `text`."""
     for i, row in enumerate(schedule):
@@ -58,6 +79,22 @@ def _day_of(text, schedule):
         if m and re.search(rf"\b{m.group(1)}\s+{m.group(2)}\b", text):
             return i + 1
     return 0
+
+
+def _join_split_bonuses(d):
+    """LeekDuck sometimes splits one sentence into tiles: "Increased chance to encounter Shiny Abra", "Shiny Aipom",
+    "and Shiny Popplio from Field Research". Put it back together."""
+    items, out = d["bonusItems"], []
+    for it in items:
+        if re.match(r"and\s", it["text"]) and out:
+            parts = [it["text"]]
+            while len(out) > 1 and re.match(r"Shiny\s", out[-1]["text"]):
+                parts.insert(0, out.pop()["text"])
+            out[-1] = {**out[-1], "text": ", ".join([out[-1]["text"]] + parts)}
+        else:
+            out.append(it)
+    if len(out) != len(items):
+        d["bonusItems"], d["bonuses"] = out, [x["text"] for x in out]
 
 
 def parse_event_page(html):
@@ -118,9 +155,10 @@ def parse_event_page(html):
             continue
         if el.name == "h3":
             sub_h3 = text
-            m = re.search(r"Appearing in (\d|Mega|Shadow|Five|One|Three)[- ]?(Star)? ?Raids?", text, re.I)
+            m = re.search(r"^(?:Appearing in )?(?:(\d|One|Two|Three|Four|Five|Six)[- ]Star(?: Shadow)?|(?:Super )?(Mega|Shadow)) Raids?\b", text, re.I)
             if m:
-                tier = m.group(1)
+                tier = m.group(1) or m.group(2)
+                tier = TIER_WORDS.get(tier.lower(), tier)
             elif "ticket" in text.lower():
                 ticket = True
             else:
@@ -152,10 +190,9 @@ def parse_event_page(html):
                 if "might even encounter" in low or "rarely" in low or "lucky" in low and "encounter" in low:
                     rare = True
             if section == "moves" or "knows the" in low:
-                m = re.search(r"Evolve (.+?) to get an? (.+?) that knows the (Charged|Fast) Attack (.+?)\s*[.!]?$", text)
-                if m:
-                    frm = re.sub(r"\s*\(.*?\)$", "", m.group(1))
-                    d["moves"].append({"pokemon": m.group(2), "move": m.group(4), "kind": m.group(3), "from": frm})
+                evolved = _evolve_moves(text)
+                if evolved:
+                    d["moves"].extend(evolved)
                 else:
                     m = re.search(r"^(.+?) (?:caught|obtained) .*?(?:will )?knows? the (Charged|Fast) Attack (.+?)\s*[.!]?$", text)
                     if m:
@@ -198,6 +235,8 @@ def parse_event_page(html):
                     seen_spawn.add(k)
                     d["spawns"].append({"name": x["name"], "asset_url": x["asset_url"],
                                         "shiny_available": x["shiny_available"], "day": day, "rare": rare})
+
+    _join_split_bonuses(d)
 
     # A single-day event has no "day" split
     if len(d["schedule"]) < 2:

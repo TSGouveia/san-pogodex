@@ -1154,6 +1154,84 @@ function findPokemonByName(name) {
     return null;
 }
 
+function buildPokebattlerRaidUrl(bossName, tier = null) {
+    if (!bossName) return 'https://www.pokebattler.com/raids';
+    const n = bossName.trim();
+    const nl = n.toLowerCase();
+    const isShadow = nl.includes('shadow') || (tier && safeLower(tier).includes('shadow'));
+
+    let suffix = null;
+    const mSuf1 = nl.match(/\bmega\s+([xy])\s+(.*)/i);
+    let workNl = nl;
+    if (mSuf1) {
+        suffix = mSuf1[1].toUpperCase();
+        workNl = `mega ${mSuf1[2]} ${suffix}`;
+    } else {
+        const mSuf2 = nl.match(/\b(?:mega\s+)?(.*?)(?:_|\s+)mega(?:_|\s+)?([xy])\b/i);
+        if (mSuf2) {
+            suffix = mSuf2[2].toUpperCase();
+            workNl = `mega ${mSuf2[1]} ${suffix}`;
+        } else {
+            const mSuf3 = nl.match(/\bmega\s+(.*?)\s+([xy])\b/i);
+            if (mSuf3) {
+                suffix = mSuf3[2].toUpperCase();
+                workNl = `mega ${mSuf3[1]} ${suffix}`;
+            }
+        }
+    }
+
+    const isMega = workNl.includes('mega') || (tier && safeLower(tier).includes('mega'));
+
+    let region = null;
+    if (workNl.includes('alola') || workNl.includes('alolan')) region = 'ALOLA';
+    else if (workNl.includes('galar') || workNl.includes('galarian')) region = 'GALAR';
+    else if (workNl.includes('hisui') || workNl.includes('hisuian')) region = 'HISUI';
+    else if (workNl.includes('paldea') || workNl.includes('paldean')) region = 'PALDEA';
+
+    let form = null;
+    if (workNl.includes('hero')) form = 'HERO';
+    else if (workNl.includes('incarnate')) form = 'INCARNATE';
+    else if (workNl.includes('therian')) form = 'THERIAN';
+    else if (workNl.includes('origin')) form = 'ORIGIN';
+    else if (workNl.includes('altered')) form = 'ALTERED';
+
+    let base = workNl
+        .replace(/\b(shadow|mega|[xy]|alola|alolan|galar|galarian|hisui|hisuian|paldea|paldean|hero|incarnate|therian|origin|altered|forme|form)\b/gi, '')
+        .trim()
+        .toUpperCase()
+        .replace(/[^A-Z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '');
+
+    let slug = base;
+    if (isMega && suffix) {
+        slug = `${base}_MEGA_${suffix}`;
+    } else if (isMega) {
+        slug = `${base}_MEGA`;
+    } else if (region && isShadow) {
+        slug = `${base}_${region}_SHADOW_FORM`;
+    } else if (region) {
+        slug = `${base}_${region}_FORM`;
+    } else if (form && isShadow) {
+        slug = `${base}_${form}_SHADOW_FORM`;
+    } else if (form) {
+        slug = `${base}_${form}_FORM`;
+    } else if (isShadow) {
+        slug = `${base}_SHADOW_FORM`;
+    }
+
+    return `https://www.pokebattler.com/raids/${slug}`;
+}
+
+function buildPokebattlerMaxUrl(bossName) {
+    if (!bossName) return 'https://www.pokebattler.com/max';
+    const isGmax = /gigantamax/i.test(bossName);
+    const clean = bossName.replace(/^Dynamax\s+/i, '').replace(/^Gigantamax\s+/i, '').replace(/_GIGANTAMAX/i, '').replace(/_DYNAMAX/i, '').trim().toUpperCase().replace(/\s+/g, '_');
+    if (isGmax) {
+        return `https://www.pokebattler.com/max/${clean}_GIGANTAMAX`;
+    }
+    return `https://www.pokebattler.com/max/DYNAMAX_${clean}`;
+}
+
 function normalizeRocketLineups(rawRocket) {
     if (!rawRocket) return {};
     if (!Array.isArray(rawRocket)) {
@@ -1523,83 +1601,6 @@ async function loadPokedex() {
             });
         }
 
-function buildPokebattlerRaidUrl(bossName, tier = null) {
-    if (!bossName) return 'https://www.pokebattler.com/raids';
-    const n = bossName.trim();
-    const nl = n.toLowerCase();
-    const isShadow = nl.includes('shadow') || (tier && safeLower(tier).includes('shadow'));
-
-    let suffix = null;
-    const mSuf1 = nl.match(/\bmega\s+([xy])\s+(.*)/i);
-    let workNl = nl;
-    if (mSuf1) {
-        suffix = mSuf1[1].toUpperCase();
-        workNl = `mega ${mSuf1[2]} ${suffix}`;
-    } else {
-        const mSuf2 = nl.match(/\b(?:mega\s+)?(.*?)(?:_|\s+)mega(?:_|\s+)?([xy])\b/i);
-        if (mSuf2) {
-            suffix = mSuf2[2].toUpperCase();
-            workNl = `mega ${mSuf2[1]} ${suffix}`;
-        } else {
-            const mSuf3 = nl.match(/\bmega\s+(.*?)\s+([xy])\b/i);
-            if (mSuf3) {
-                suffix = mSuf3[2].toUpperCase();
-                workNl = `mega ${mSuf3[1]} ${suffix}`;
-            }
-        }
-    }
-
-    const isMega = workNl.includes('mega') || (tier && safeLower(tier).includes('mega'));
-
-    let region = null;
-    if (workNl.includes('alola') || workNl.includes('alolan')) region = 'ALOLA';
-    else if (workNl.includes('galar') || workNl.includes('galarian')) region = 'GALAR';
-    else if (workNl.includes('hisui') || workNl.includes('hisuian')) region = 'HISUI';
-    else if (workNl.includes('paldea') || workNl.includes('paldean')) region = 'PALDEA';
-
-    let form = null;
-    if (workNl.includes('hero')) form = 'HERO';
-    else if (workNl.includes('incarnate')) form = 'INCARNATE';
-    else if (workNl.includes('therian')) form = 'THERIAN';
-    else if (workNl.includes('origin')) form = 'ORIGIN';
-    else if (workNl.includes('altered')) form = 'ALTERED';
-
-    let base = workNl
-        .replace(/\b(shadow|mega|[xy]|alola|alolan|galar|galarian|hisui|hisuian|paldea|paldean|hero|incarnate|therian|origin|altered|forme|form)\b/gi, '')
-        .trim()
-        .toUpperCase()
-        .replace(/[^A-Z0-9]+/g, '_')
-        .replace(/^_+|_+$/g, '');
-
-    let slug = base;
-    if (isMega && suffix) {
-        slug = `${base}_MEGA_${suffix}`;
-    } else if (isMega) {
-        slug = `${base}_MEGA`;
-    } else if (region && isShadow) {
-        slug = `${base}_${region}_SHADOW_FORM`;
-    } else if (region) {
-        slug = `${base}_${region}_FORM`;
-    } else if (form && isShadow) {
-        slug = `${base}_${form}_SHADOW_FORM`;
-    } else if (form) {
-        slug = `${base}_${form}_FORM`;
-    } else if (isShadow) {
-        slug = `${base}_SHADOW_FORM`;
-    }
-
-    return `https://www.pokebattler.com/raids/${slug}`;
-}
-
-function buildPokebattlerMaxUrl(bossName) {
-    if (!bossName) return 'https://www.pokebattler.com/max';
-    const isGmax = /gigantamax/i.test(bossName);
-    const clean = bossName.replace(/^Dynamax\s+/i, '').replace(/^Gigantamax\s+/i, '').replace(/_GIGANTAMAX/i, '').replace(/_DYNAMAX/i, '').trim().toUpperCase().replace(/\s+/g, '_');
-    if (isGmax) {
-        return `https://www.pokebattler.com/max/${clean}_GIGANTAMAX`;
-    }
-    return `https://www.pokebattler.com/max/DYNAMAX_${clean}`;
-}
 
         // 2. Parse Raid Bosses from ScrapedDuck array or object with {current, schedule} or pokemon-go-api
         liveRaids = [];
@@ -6026,6 +6027,16 @@ function infographicBtnHtml(pbUrl) {
 const infographicCache = new Map();
 let infographicFrame = null;
 
+// The poster at 1440px wide: light enough to paste or send (the download keeps the full size)
+async function infographicBlob(modal, type) {
+    const img = modal.querySelector('.infographic-img');
+    await img.decode();
+    const k = Math.min(1, 1440 / img.naturalWidth), c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('no image')), type, 0.92));
+}
+
 function ensureInfographicModal() {
     let modal = document.getElementById('infographic-modal');
     if (modal) return modal;
@@ -6053,10 +6064,35 @@ function ensureInfographicModal() {
                 <img class="infographic-img hidden" alt="Infographic">
             </div>
             <div class="infographic-actions">
-                <a class="infographic-download disabled" download="infographic.png"><i class="fa-solid fa-download"></i> Download PNG</a>
+                <a class="infographic-download disabled" download="infographic.png"><i class="fa-solid fa-download"></i> Download</a>
+                <button type="button" class="infographic-download secondary disabled" data-ig-act="copy"><i class="fa-regular fa-copy"></i> <span>Copy image</span></button>
+                <button type="button" class="infographic-download secondary disabled" data-ig-act="share"><i class="fa-solid fa-share-nodes"></i> <span>Share</span></button>
             </div>
         </div>`;
     document.body.appendChild(modal);
+    const act = k => modal.querySelector(`[data-ig-act="${k}"]`);
+    const canShare = Boolean(navigator.canShare && navigator.canShare({ files: [new File([''], 'a.jpg', { type: 'image/jpeg' })] }));
+    act('share').hidden = !canShare;
+    act('copy').hidden = !(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write);
+    const flash = (b, text) => {
+        const span = b.querySelector('span'), old = b.dataset.label || (b.dataset.label = span.textContent);
+        span.textContent = text;
+        setTimeout(() => { span.textContent = old; }, 1800);
+    };
+    act('copy').addEventListener('click', async e => {
+        const b = e.currentTarget;
+        // the blob goes in as a promise: Safari only accepts the write inside the click itself
+        try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': infographicBlob(modal, 'image/png') })]); flash(b, 'Copied'); }
+        catch (err) { flash(b, 'Could not copy'); }
+    });
+    act('share').addEventListener('click', async e => {
+        const b = e.currentTarget;
+        try {
+            const blob = await infographicBlob(modal, 'image/jpeg');
+            const name = modal.querySelector('a.infographic-download').download.replace(/\.png$/, '.jpg');
+            await navigator.share({ files: [new File([blob], name, { type: 'image/jpeg' })] });
+        } catch (err) { if (err && err.name !== 'AbortError') flash(b, 'Could not share'); }
+    });
     const close = () => {
         modal.classList.add('hidden');
         if (infographicFrame) { infographicFrame.remove(); infographicFrame = null; }
@@ -6116,7 +6152,7 @@ function runInfographic(key, src, onReady, tab = null) {
         loading.classList.add('hidden');
         dl.href = res.url;
         dl.download = res.name || 'infographic.png';
-        dl.classList.remove('disabled');
+        modal.querySelectorAll('.infographic-download').forEach(b => b.classList.remove('disabled'));
     };
 
     img.classList.add('hidden');
@@ -6124,7 +6160,7 @@ function runInfographic(key, src, onReady, tab = null) {
     loading.classList.remove('hidden', 'error');
     loading.querySelector('i').className = 'fa-solid fa-spinner fa-spin';
     statusEl.textContent = 'Generating infographic…';
-    dl.classList.add('disabled');
+    modal.querySelectorAll('.infographic-download').forEach(b => b.classList.add('disabled'));
     dl.removeAttribute('href');
     modal.classList.remove('hidden');
 
@@ -6209,10 +6245,6 @@ window.openEventsInfographic = function (mode, offset) {
 
     // Same events the list shows (respects the Scope / location filter), with the Pokémon the site
     // calendar matches for each one, plus upcoming debuts
-    const typesOf = id => {
-        const p = pokemonDatabase.find(x => String(x.id) === String(id));
-        return (p && p.types) || [];
-    };
     const events = (Array.isArray(liveEvents) ? liveEvents : [])
         .filter(ev => isEventMatchingLocation(ev))
         .map(ev => {
@@ -6227,8 +6259,8 @@ window.openEventsInfographic = function (mode, offset) {
                     const megaEv = /mega raid/i.test(ev.title || '') && !/^mega /i.test(p.name);
                     const base = pokemonDatabase.find(x => String(x.id) === String(p.id));
                     const megaImg = megaEv && base && base.mega ? getPokemonImageUrl(`Mega ${p.name}`, base, false) : null;
-                    const cps = base ? (base.combatPower || calculateClientSideCombatPower(base.stats) || {}) : {};
-                    const extra = { types: typesOf(p.id), cp: cps.raidsL20 && cps.raidsL20.max, cpB: cps.raidsWbL25 && cps.raidsWbL25.max, day: p.day || 0 };
+                    const cps = igCatchCps(p.name, base);
+                    const extra = { types: igTypesFor(megaImg ? `Mega ${p.name}` : p.name, base), cp: cps.raidsL20 && cps.raidsL20.max, cpB: cps.raidsWbL25 && cps.raidsWbL25.max, day: p.day || 0 };
                     return megaImg && megaImg !== base.img
                         ? { name: `Mega ${p.name}`, img: megaImg, ...extra }
                         : { name: p.name, img: p.img, ...extra };
@@ -6248,9 +6280,9 @@ window.openEventsInfographic = function (mode, offset) {
         // Use the Pokédex spelling ("Ho Oh" -> "Ho-Oh") so it merges with the same boss from LeekDuck
         const name = base ? String(r.name || '').replace(new RegExp(base.name.replace(/[^a-z0-9]+/gi, '[^a-z0-9]*'), 'i'), base.name) : r.name;
         // Catch CP from the base Pokémon's stats (Megas / Primals / Shadows are caught as the base form)
-        const baseCps = base ? (base.combatPower || calculateClientSideCombatPower(base.stats) || {}) : {};
+        const baseCps = igCatchCps(String(r.name || '').replace(/^\s*(super\s+)?(mega|primal|shadow)\s+/i, ''), base);
         return { name, cp: baseCps.raidsL20 ? baseCps.raidsL20.max : null, cpB: baseCps.raidsWbL25 ? baseCps.raidsWbL25.max : null, tier: r.tier, start: r.start, end: r.end, species: base ? base.name : '',
-            img: base ? getPokemonImageUrl(r.name, base, false) : '', types: base ? typesOf(base.id) : [] };
+            img: base ? getPokemonImageUrl(r.name, base, false) : '', types: igTypesFor(r.name, base) };
     });
     const sig = raidCalendar.map(r => r.name + r.start + r.end).join() + events.map(ev => `${ev.title}|${ev.start}|${ev.end}|${ev.pokemon.length}`).join('\n') + debuts.map(d => d.name + d.date).join();
     let hash = 0;
@@ -6265,26 +6297,54 @@ window.openEventsInfographic = function (mode, offset) {
 const IG_SQUASH = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
 const IG_PREFIX = /^\s*(super\s+mega|mega|primal|shadow|dynamax|gigantamax|armored|clone)\s+/i;
 
-// Types of a regional form ("Alolan Vulpix" -> ice), otherwise the Pokédex entry's types
+// Raw data of a regional / Mega form ("Alolan Vulpix", "Mega Froslass"), or null for the normal form
+function igFormEntry(name, base) {
+    const raw = base && Array.isArray(rawPokedexData) ? rawPokedexData.find(r => String(r.dexNr) === String(base.id)) : null;
+    if (!raw) return null;
+    const want = IG_SQUASH(String(name || '').replace(/^\s*(super\s+(?=mega)|shadow\s+|dynamax\s+|gigantamax\s+)/i, ''));
+    const src = /^(alolan|galarian|hisuian|paldean)/.test(want) ? raw.regionForms : /^(mega|primal)/.test(want) ? raw.megaEvolutions : null;
+    return src ? Object.values(src).find(f => f && f.names && IG_SQUASH(f.names.English) === want) || null : null;
+}
+
+// Types of a regional / Mega form ("Alolan Vulpix" -> ice), otherwise the Pokédex entry's types
 function igTypesFor(name, base) {
     if (!base) return [];
-    const raw = Array.isArray(rawPokedexData) ? rawPokedexData.find(r => String(r.dexNr) === String(base.id)) : null;
-    if (raw && raw.regionForms && /^(alolan|galarian|hisuian|paldean)\b/i.test(name || '')) {
-        const want = IG_SQUASH(name);
-        const rf = Object.values(raw.regionForms).find(f => f && f.names && IG_SQUASH(f.names.English) === want);
-        const tn = t => t && t.names && t.names.English ? t.names.English.toLowerCase() : null;
-        if (rf) { const ts = [tn(rf.primaryType), tn(rf.secondaryType)].filter(Boolean); if (ts.length) return ts; }
-    }
-    return base.types || [];
+    const f = igFormEntry(name, base);
+    const tn = t => t && t.names && t.names.English ? t.names.English.toLowerCase() : null;
+    const ts = f ? [tn(f.primaryType), tn(f.secondaryType)].filter(Boolean) : [];
+    return ts.length ? ts : base.types || [];
 }
+
+// Stats of the Pokémon you catch: regional forms have their own, Megas are caught as the normal form
+function igCatchStats(name, base) {
+    const f = /^\s*(shadow\s+|dynamax\s+)?(alolan|galarian|hisuian|paldean)\b/i.test(name || '') ? igFormEntry(name, base) : null;
+    return f && f.stats ? { atk: f.stats.attack, def: f.stats.defense, sta: f.stats.stamina } : base && base.stats;
+}
+function igCatchCps(name, base) {
+    if (!base) return {};
+    const own = igCatchStats(name, base);
+    return (own === base.stats && base.combatPower) || calculateClientSideCombatPower(own) || {};
+}
+// 100% IV CP at a level (wild Pokémon go up to level 30, or 35 with weather boost)
+function igPerfectCp(stats, lvl) {
+    const c = PVP_CPM.find(x => x.lvl === lvl);
+    return stats && c ? Math.floor((stats.atk + 15) * Math.sqrt(stats.def + 15) * Math.sqrt(stats.sta + 15) * c.cpm * c.cpm / 10) : null;
+}
+const igIsLegendary = name => {
+    const base = findPokemonByName(String(name || '').replace(IG_PREFIX, ''));
+    const raw = base && Array.isArray(rawPokedexData) ? rawPokedexData.find(r => String(r.dexNr) === String(base.id)) : null;
+    return Boolean(raw && raw.pokemonClass);
+};
+const igShinyArt = url => /\/official-artwork\/\d+\.png$/.test(url || '') ? url.replace('/official-artwork/', '/official-artwork/shiny/') : '';
 
 function igPokemon(name, asset, extra = {}) {
     const base = findPokemonByName(String(name || '').replace(IG_PREFIX, '').replace(/\s*\((?:[^)]*(?:form|forme|core|cloak|style))\)\s*$/i, ''));
     if (!base) return asset ? { name, img: asset, types: [], ...extra } : null;
     // Armored / Clone / Dynamax look different from the regular artwork: prefer LeekDuck's icon for those
-    const special = /^\s*(armored|clone|dynamax)\b/i.test(name) || /\(.*(core|cloak|style).*\)/i.test(name);
+    const special = /^\s*(armored|clone|dynamax)\b/i.test(name) || /\(.*(core|cloak|style).*\)/i.test(name)
+        || /\b(attire|costume|outfit|hat|cap|beanie|ribbon|wearing|holiday)\b/i.test(name);
     const art = special ? null : (getPokemonImageUrl(String(name).replace(/^\s*(shadow)\s+/i, ''), base, false) || base.img);
-    const cps = base.combatPower || calculateClientSideCombatPower(base.stats) || {};
+    const cps = igCatchCps(name, base);
     return {
         name, img: art || asset || base.img, fallback: asset || base.img, id: base.id,
         types: igTypesFor(name, base),
@@ -6293,31 +6353,174 @@ function igPokemon(name, asset, extra = {}) {
     };
 }
 
-// Evolution chain from this Pokémon forwards ("Starly -> Staravia (25) -> Staraptor (100)")
-function igFamily(base) {
-    const out = [];
-    let cur = base, guard = 0;
-    while (cur && guard++ < 4) {
-        const prev = out[out.length - 1];
-        out.push({ name: cur.name, img: getActivePokemonImageUrl(cur, false), candy: prev ? prev.nextCandy : null });
-        const evo = (cur.rawEvolutions || [])[0];
-        if (!evo) break;
-        const id = String(evo.id || '').toUpperCase();
-        const next = pokemonDatabase.find(p => String(p.idName || '').toUpperCase().replace(/_NORMAL$/, '') === id) ||
-            findPokemonByName(id.replace(/_/g, ' '));
-        if (!next || next === cur) break;
-        out[out.length - 1].nextCandy = evo.candies || null;
-        cur = next;
+// Evolution line from this Pokémon forwards, one array per stage (branches share a stage), regional forms included
+function igEvolution(name, base) {
+    const raw = Array.isArray(rawPokedexData) ? rawPokedexData.find(r => String(r.dexNr) === String(base.id)) : null;
+    if (!raw) return [];
+    const isRegion = f => /^(alolan|galarian|hisuian|paldean)\b/i.test((f.names && f.names.English) || '');
+    const node = (f, evo) => {
+        const poke = pokemonDatabase.find(p => String(p.id) === String(f.dexNr));
+        const nm = f.names.English;
+        const img = getPokemonImageUrl(nm, poke, false) || (poke && poke.img) || '';
+        return { name: nm, id: f.dexNr, img, shinyImg: igShinyArt(img), candy: evo ? evo.candies || null : null, item: evo && evo.item && evo.item.names ? evo.item.names.English : null, f };
+    };
+    const levels = [[node((isRegionalName(name) && igFormEntry(name, base)) || raw, null)]];
+    const seen = new Set([levels[0][0].name]);
+    while (levels.length < 4) {
+        const next = [];
+        levels[levels.length - 1].forEach(n => (n.f.evolutions || []).forEach(evo => {
+            const r = rawPokedexData.find(x => x.id === evo.id);
+            const t = r && (r.formId === evo.formId ? r : (r.regionForms && r.regionForms[evo.formId]) || r);
+            if (!t || !t.names || (r.unreleased && !t.regionForms) || (isRegion(t) && !isRegion(n.f)) || seen.has(t.names.English)) return;
+            seen.add(t.names.English);
+            next.push(node({ dexNr: r.dexNr, ...t }, evo));
+        }));
+        if (!next.length) break;
+        levels.push(next);
     }
-    return out.map(({ nextCandy, ...f }) => f);
+    return levels.map(l => l.map(({ f, ...n }) => n));
+}
+function isRegionalName(name) { return /\b(alolan|galarian|hisuian|paldean)\b/i.test(name || ''); }
+
+// Where the evolution line is good: best rank per PvP league and as raid attacker. Shadows are left out (you can't catch them here).
+function igWorth(levels) {
+    const nodes = levels.flat(), out = { pvp: [], pve: [] };
+    PVP_LEAGUES.forEach(L => {
+        let best = null;
+        nodes.forEach(n => {
+            const poke = pokemonDatabase.find(p => String(p.id) === String(n.id));
+            if (!poke) return;
+            getPvpEntriesFor({ ...poke, name: n.name }).forEach(e => {
+                const r = !e.shadow && e[L.key];
+                if (r && (!best || r[0] < best.rank)) best = { rank: r[0], name: n.name, img: n.img, stats: igCatchStats(n.name, poke) };
+            });
+        });
+        if (best && best.rank <= 100) {
+            const r1 = pvpRank1Ivs(best.stats, L.cpCap);
+            out.pvp.push({ league: L.label, color: L.color, rank: best.rank, name: best.name, img: best.img, iv: r1 ? r1.iv : '' });
+        }
+    });
+    const byType = new Map();
+    const formTag = { Alola: 'alolan', Galarian: 'galarian', Hisuian: 'hisuian', Paldea: 'paldean' };
+    nodes.forEach(n => ((pveRankingsData && pveRankingsData.species && pveRankingsData.species[String(n.id)]) || []).forEach(v => {
+        const region = (n.name.toLowerCase().match(/^(alolan|galarian|hisuian|paldean)\b/) || [''])[0];
+        if (v.shadow || (formTag[v.form] || '') !== region) return;
+        (v.t || []).forEach(t => {
+            const cur = byType.get(t[0]);
+            if (t[1] <= 30 && (!cur || t[1] < cur.rank)) byType.set(t[0], { type: t[0], rank: t[1], name: v.mega ? v.name : n.name, img: v.mega ? getPokemonImageUrl(v.name, pokemonDatabase.find(p => String(p.id) === String(n.id)), false) || n.img : n.img });
+        });
+    }));
+    out.pve = [...byType.values()].sort((a, b) => a.rank - b.rank).slice(0, 3);
+    return out;
 }
 
+// ---------- Raid counters for the event poster (Pokebattler, same settings as the raid infographic) ----------
+const IG_HIDDEN_FORMS = /^(NORMAL|STANDARD|ORDINARY|INCARNATE|ALTERED|LAND|ARIA|RED_STRIPED|OVERCAST|PLANT|WEST|SPRING|HERO|AMPED)$/;
+function igFromPokebattler(id) {
+    let s = String(id || '').replace(/^DYNAMAX_/, ''), pre = '';
+    const take = (re, fn) => { const m = s.match(re); if (m) { s = s.replace(re, ''); fn(m); } };
+    take(/_SHADOW_FORM$/, () => { pre = 'Shadow '; });
+    take(/_GIGANTAMAX$/, () => { pre += 'Gigantamax '; });
+    let suf = '';
+    take(/_(MEGA|PRIMAL)(?:_([XYZ]))?$/, m => { pre += m[1] === 'PRIMAL' ? 'Primal ' : 'Mega '; suf = m[2] ? ' ' + m[2] : ''; });
+    s = s.replace(/_FORM$/, '');
+    take(/_(ALOLA|GALARIAN|GALAR|HISUIAN|HISUI|PALDEAN|PALDEA)(?=_|$)/, m => { pre += { A: 'Alolan ', G: 'Galarian ', H: 'Hisuian ', P: 'Paldean ' }[m[1][0]]; });
+    const sq = IG_SQUASH(s);
+    const base = pokemonDatabase.reduce((b, p) => { const n = IG_SQUASH(p.name); return n && sq.startsWith(n) && (!b || n.length > IG_SQUASH(b.name).length) ? p : b; }, null);
+    if (!base) return null;
+    const parts = s.split('_');
+    let head = '';
+    while (parts.length && head !== IG_SQUASH(base.name)) head += IG_SQUASH(parts.shift());
+    const form = parts.join('_');
+    const formName = form && !IG_HIDDEN_FORMS.test(form) ? form.toLowerCase().replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) : '';
+    const name = pre + base.name + suf;
+    return { name: formName ? `${name} (${formName})` : name, key: base.id + pre + formName, id: base.id,
+        img: getPokemonImageUrl(formName ? `${formName} ${base.name}` : name.replace(/^Shadow /, ''), base, false) || base.img };
+}
+
+async function igLoadCounters(boss, isMax) {
+    const f = typeof pbEstimatorFilters !== 'undefined' ? pbEstimatorFilters : {};
+    const id = isMax ? buildPokebattlerMaxUrl(boss.name).split('/').pop().replace(/^DYNAMAX_/, '').replace(/^(ALOLAN|GALARIAN|HISUIAN|PALDEAN)_(.+)$/, (m, r, n) => `${n}_${{ A: 'ALOLA', G: 'GALARIAN', H: 'HISUIAN', P: 'PALDEA' }[r[0]]}_FORM`)
+        : buildPokebattlerRaidUrl(boss.name, boss.tier).split('/').pop();
+    const tier = isMax ? (/gigantamax/i.test(boss.name) ? 'RAID_LEVEL_6_MAX' : igIsLegendary(boss.name) ? 'RAID_LEVEL_5_MAX' : 'RAID_LEVEL_1_MAX')
+        : boss.tier === 'mega' ? (boss.superMega ? 'RAID_LEVEL_4_MEGA_ENHANCED' : 'RAID_LEVEL_MEGA') : boss.tier === 'shadow' ? 'RAID_LEVEL_5_SHADOW' : /^[13]$/.test(boss.tier) ? `RAID_LEVEL_${boss.tier}` : 'RAID_LEVEL_5';
+    const url = `https://fight.pokebattler.com/raids/defenders/${id}/levels/${tier}/attackers/levels/40/strategies/CINEMATIC_ATTACK_WHEN_POSSIBLE/DEFENSE_RANDOM_MC`
+        + `?sort=ESTIMATOR&weatherCondition=NO_WEATHER&dodgeStrategy=DODGE_REACTION_TIME&aggregation=AVERAGE&numParty=1&attackerTypes=POKEMON_TYPE_ALL`
+        + `&includeLegendary=${!!f.legendary}&includeShadow=${!!f.shadow}&includeMegas=${!isMax && !!f.mega}`;
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 9000);
+    try {
+        const res = await fetch(url, { signal: ctl.signal });
+        if (!res.ok) return;
+        const d = await res.json();
+        const defs = d.attackers && d.attackers[0] && d.attackers[0].randomMove && d.attackers[0].randomMove.defenders;
+        const move = m => { const k = String(m || '').replace(/_FAST$/, ''); return k && !/NONE$/.test(k) ? { name: pvpMoveName(k), type: igMoveType(pvpMoveName(k)) } : null; };
+        const seen = new Set(), list = [];
+        (defs || []).map(x => {
+            const best = (x.byMove || []).reduce((a, b) => ((b.result && b.result.estimator) || 1e9) < ((a.result && a.result.estimator) || 1e9) ? b : a, (x.byMove || [])[0] || {});
+            return { x, best, est: (x.total && x.total.estimator) || (best.result && best.result.estimator) };
+        }).filter(o => o.est).sort((a, b) => a.est - b.est).forEach(o => {
+            const p = igFromPokebattler(o.x.pokemonId);
+            if (!p || seen.has(p.key)) return;
+            const r = rawPokedexData.find(q => String(q.dexNr) === String(p.id));
+            if (!f.legendary && r && r.pokemonClass) return; // Pokebattler ignores the flag for Max Battles
+            seen.add(p.key);
+            list.push({ name: p.name, img: p.img, moves: [move(o.best.move1), move(o.best.move2)].filter(Boolean) });
+            if (list.length === 1 && !isMax) boss.est = o.est;
+        });
+        boss.counters = list.slice(0, 6);
+    } catch (e) { /* the poster still shows the weaknesses */ } finally { clearTimeout(timer); }
+}
+
+const igMoveTypes = new Map(); // every attack in the Pokédex data: squashed name -> type
 function igMoveType(moveName) {
-    const moves = pvpRankingsData && pvpRankingsData.moves;
-    if (!moves) return null;
+    if (!igMoveTypes.size && Array.isArray(rawPokedexData)) {
+        rawPokedexData.forEach(r => [r, ...Object.values(r.regionForms || {})].forEach(f => ['quickMoves', 'cinematicMoves', 'eliteQuickMoves', 'eliteCinematicMoves']
+            .forEach(k => Object.values((f && f[k]) || {}).forEach(m => {
+                if (m && m.names && m.type && m.type.type) igMoveTypes.set(IG_SQUASH(m.names.English), m.type.type.replace('POKEMON_TYPE_', '').toLowerCase());
+            }))));
+    }
     const want = IG_SQUASH(moveName);
-    const hit = Object.values(moves).find(m => Array.isArray(m) && IG_SQUASH(m[0]) === want);
+    if (igMoveTypes.has(want)) return igMoveTypes.get(want);
+    const hit = Object.values((pvpRankingsData && pvpRankingsData.moves) || {}).find(m => Array.isArray(m) && IG_SQUASH(m[0]) === want);
     return hit ? hit[1] : null;
+}
+
+// GO Battle League week: "Ultra League: Mega Edition and Holiday Cup: Great League Edition | Season" -> its leagues,
+// with the cup rules from the season data and the best Pokémon that are allowed in
+function igLeagues(title) {
+    const names = String(title || '').split('|')[0].split(/,\s*(?:and\s+)?|\s+and\s+/).map(x => x.trim()).filter(x => /\b(league|cup)\b/i.test(x));
+    return names.map(full => {
+        const rule = getPvpCupRule(rawPvpSeason || {}, full), cup = /\bcup\b/i.test(full);
+        const capText = (rule.match(/([\d,]+) CP limit/) || [])[1];
+        const L = PVP_LEAGUES.find(x => capText ? x.cpCap === Number(capText.replace(/\D/g, '')) : full.toLowerCase().includes(x.key + ' league')) || (cup ? PVP_LEAGUES[0] : null);
+        const out = { name: full.replace(/:\s*(great|ultra|master) league edition/i, '').replace(/:\s*mega edition/i, ''), league: L ? L.label : '', color: L ? L.color : '#34d399',
+            cap: capText || (L && L.cpCap ? L.cpCap.toLocaleString('en-US') : ''), mega: /mega edition/i.test(full) || /mega-evolved pok.mon are allowed/i.test(rule),
+            cup, only: [], ban: [], notes: [], picks: [] };
+        const typesIn = x => (x.match(/[A-Z][a-z]+(?=-)/g) || []).map(t => t.toLowerCase());
+        const banned = new Set();
+        rule.split(/\.\s+|\.$/).filter(Boolean).forEach(x => {
+            if (/CP limit|mega-evolved/i.test(x)) return;
+            if (/types allowed/i.test(x)) out.only = typesIn(x);
+            else if (/types are banned/i.test(x)) out.ban = typesIn(x);
+            else if (/are banned|is banned/i.test(x)) x.replace(/\s+(are|is) banned.*/i, '').split(/,\s*(?:and\s+)?|\s+and\s+/).forEach(n => banned.add(IG_SQUASH(n)));
+            else out.notes.push(x.trim());
+        });
+        if (banned.size) out.notes.push(`${banned.size} Pokémon banned`);
+        if (!L || !pvpRankingsData || !pvpRankingsData.species || out.notes.some(n => /color/i.test(n))) return out; // a colour can't be checked
+        const pool = [];
+        Object.entries(pvpRankingsData.species).forEach(([dex, list]) => list.forEach(e => { if (!e.shadow && e[L.key]) pool.push({ dex, e, rank: e[L.key][0] }); }));
+        pool.sort((a, b) => a.rank - b.rank);
+        for (const { dex, e, rank } of pool) {
+            if (out.picks.length >= 6) break;
+            const base = pokemonDatabase.find(x => String(x.id) === dex);
+            if (!base) continue;
+            const name = e.name.replace(/^(.+?) \((Alolan|Galarian|Hisuian|Paldean)\)$/, '$2 $1'), types = igTypesFor(name, base);
+            if (out.only.length && !types.some(t => out.only.includes(t)) || types.some(t => out.ban.includes(t)) || banned.has(IG_SQUASH(name)) || banned.has(IG_SQUASH(base.name))) continue;
+            const pk = igPokemon(name, '') || {};
+            out.picks.push({ name, rank, types, img: pk.img || base.img, fallback: base.img });
+        }
+        return out;
+    });
 }
 
 function buildEventInfographicData(ev) {
@@ -6343,15 +6546,20 @@ function buildEventInfographicData(ev) {
     const featured = getEventFeaturedPokemonList(ev).map(p => {
         const m = meta.get(IG_SQUASH(p.name)) || meta.get(IG_SQUASH(String(p.name).replace(/\s*\((.+)\)$/, ' $1'))) || {};
         const base = pokemonDatabase.find(x => String(x.id) === String(p.id));
-        const cps = base ? (base.combatPower || calculateClientSideCombatPower(base.stats) || {}) : {};
+        const cps = igCatchCps(p.name, base);
         return {
-            name: p.name, img: p.img, fallback: m.asset_url || '', id: p.id, day: p.day || 0,
+            name: p.name, img: p.img, shinyImg: igShinyArt(p.img), fallback: m.asset_url || '', id: p.id, day: p.day || 0,
             types: igTypesFor(p.name, base), shiny: Boolean(m.shiny_available), rare: Boolean(m.rare),
             egg: eggs.get(IG_SQUASH(p.name)) || '', rumorTag: p.rumorTag || null,
             cp: cps.raidsL20 ? cps.raidsL20.max : null, cpB: cps.raidsWbL25 ? cps.raidsWbL25.max : null
         };
     });
-    const isRaidy = /raid|max battle/i.test(ctx.typeLabel) && !/max monday/i.test(ctx.typeLabel);
+    const isMax = /max (battle|monday)/i.test(ctx.typeLabel);
+    // "Lugia in 5-star Raid Battles", "Mega Glalie in Mega Raids": a week of raids
+    const rotation = (String(ev.title || '').match(/\bin (\d-star raid|mega raid|shadow raid)/i) || [])[1];
+    const leagues = /\bgbl-|battle-league/i.test(`${ev.link || ''} ${ev.category || ''}`) || /\b(great|ultra|master) league\b/i.test(ev.title || '') ? igLeagues(ev.title) : [];
+    const kind = leagues.length ? 'GO Battle League' : rotation ? (/mega/i.test(rotation) ? 'Mega Raids' : /shadow/i.test(rotation) ? 'Shadow Raids' : `${rotation[0]}-Star Raids`) : ctx.typeLabel;
+    const isRaidy = isMax || /raid/i.test(kind);
     const sched = d.schedule || [];
     let days;
     if (sched.length > 1 && featured.some(p => p.day)) {
@@ -6360,43 +6568,75 @@ function buildEventInfographicData(ev) {
             pokemon: featured.filter(p => !p.day || p.day === i + 1)
         }));
     } else {
-        days = [{ label: '', time: '', pokemon: isRaidy && (d.raids || []).length ? [] : featured }];
+        // raid events: shown as bosses; no spawn list on the page: the bosses are all there is
+        const onlyRaids = (d.raids || []).length && !(d.spawns || []).length && !(d.features || []).length;
+        days = [{ label: '', time: '', pokemon: isRaidy || onlyRaids || leagues.length ? [] : featured }];
     }
 
     // Raid bosses with tiers (Raid Hour / Raid Day / events with raids)
-    const raids = (d.raids || []).slice(0, 12).map(r => igPokemon(r.name, r.asset_url, {
-        tier: /mega/i.test(r.name) ? 'mega' : /shadow/i.test(r.name) ? 'shadow' : String(r.tier || '5').toLowerCase(),
-        shiny: Boolean(r.shiny_available)
-    })).filter(Boolean);
+    const megaDay = /mega raid day/i.test(ev.title || '');
+    const bossName = n => {
+        if (/shadow/i.test(rotation || '') && !/^shadow\b/i.test(n)) return `Shadow ${n}`;
+        const base = megaDay && !/^\s*(super\s+)?mega\b/i.test(n) ? findPokemonByName(n) : null;
+        return base && igFormEntry(`Mega ${base.name}`, base) ? `Mega ${base.name}` : n;
+    };
+    const raids = (d.raids || []).slice(0, 12).map(r => {
+        const name = bossName(r.name);
+        const b = igPokemon(name, r.asset_url, {
+            tier: /mega|primal/i.test(name) ? 'mega' : /shadow/i.test(name) ? 'shadow' : String(r.tier || (rotation && /^\d/.test(rotation) ? rotation[0] : igIsLegendary(name) || (d.raids || []).length === 1 ? '5' : '')).toLowerCase(),
+            shiny: Boolean(r.shiny_available), superMega: /super mega/i.test(ev.title || '')
+        });
+        const base = b && findPokemonByName(String(name).replace(IG_PREFIX, ''));
+        // the shiny you catch: the normal form for Megas
+        if (b) b.shinyImg = igShinyArt(/^(super\s+)?(mega|primal)\b/i.test(name) && base ? base.img : b.img);
+        return b;
+    }).filter(Boolean);
     // Raid events without scraped bosses: the featured Pokémon are the bosses
-    if (isRaidy && !raids.length) featured.forEach(p => raids.push({ ...p, tier: /mega/i.test(p.name) ? 'mega' : '5' }));
+    if (isRaidy && !raids.length) featured.forEach(p => raids.push({ ...p, tier: isMax ? 'max' : /mega/i.test(p.name) ? 'mega' : '5' }));
 
     const moves = (d.moves || []).slice(0, 15).map(m => {
         const pk = igPokemon(m.pokemon, '') || {};
-        return { pokemon: m.pokemon, from: m.from || '', move: m.move, kind: m.kind || '', img: pk.img || '', fallback: pk.fallback || '', moveType: igMoveType(m.move) };
+        return { pokemon: m.pokemon, from: m.from || '', move: m.move, kind: m.kind || '', until: m.until || '', img: pk.img || '', fallback: pk.fallback || '', moveType: igMoveType(m.move) };
     });
 
     // Recommended Megas per day (same ranking as the event popup)
     const megas = days.map(g => {
-        const pokes = (g.pokemon.length ? g.pokemon : raids).map(p => pokemonDatabase.find(x => String(x.id) === String(p.id))).filter(Boolean);
+        const pokes = (g.pokemon.length ? g.pokemon : raids).map(p => {
+            const base = pokemonDatabase.find(x => String(x.id) === String(p.id));
+            return base ? { ...base, types: igTypesFor(String(p.name).replace(IG_PREFIX, ''), base) } : null; // the form you catch
+        }).filter(Boolean);
         const { pokes: uniq, scored } = scoreEventMegas(pokes);
         return { label: g.label, list: scored.slice(0, 3).map(m => ({ name: m.name, img: m.img, types: m.types, boosts: m.matched.length, total: uniq.length, lvl4: m.lvl4, owned: m.owned })) };
     }).filter(g => g.list.length);
 
-    // One featured Pokémon (Spotlight Hour, Hatch Day, Max Monday...): show what its Candy evolves into
-    const solo = days.length === 1 && days[0].pokemon.length === 1 ? pokemonDatabase.find(x => String(x.id) === String(days[0].pokemon[0].id)) : null;
-    const family = solo ? igFamily(solo) : [];
+    // Events about one Pokémon: its evolution line, 100% IV CP and where the line is good
+    const star = days.length === 1 && days[0].pokemon.length === 1 ? days[0].pokemon[0] : !days.some(g => g.pokemon.length) && raids.length === 1 ? raids[0] : null;
+    const starBase = star ? pokemonDatabase.find(x => String(x.id) === String(star.id)) : null;
+    let evo = [], worth = null, cp = null;
+    if (starBase) {
+        const caught = String(star.name).replace(IG_PREFIX, '');
+        evo = igEvolution(caught, starBase);
+        worth = igWorth(evo);
+        const st = igCatchStats(caught, starBase);
+        cp = isRaidy ? { a: ['Level 20', igPerfectCp(st, 20)], b: ['Level 25', igPerfectCp(st, 25)] }
+            : /hatch/i.test(ctx.typeLabel) ? { a: ['Hatched · Level 20', igPerfectCp(st, 20)], b: null }
+            : { a: ['Wild · Level 30', igPerfectCp(st, 30)], b: ['Level 35', igPerfectCp(st, 35)] };
+    }
 
     const bonuses = (d.bonusItems && d.bonusItems.length ? d.bonusItems : (d.bonuses || []).map(t => ({ text: t, icon: '' })));
-    let headline = String(ev.title || '').replace(/^Pokémon GO\s+/i, '').replace(/\s+20\d\d\b/g, '').trim();
-    if (headline.length > 40 && ctx.typeLabel !== 'Event') headline = ctx.typeLabel;
+    // "Dynamax Magikarp during Max Monday" -> "Magikarp Max Monday", "Tornadus (Therian Forme), ..." -> "Tornadus, ..."
+    const makeup = /\[\s*makeup\s*\]/i.test(ev.title || '');
+    const headline = String(ev.title || '').replace(/\[\s*makeup\s*\]\s*/i, '').replace(/\s+20\d\d\b/g, '')
+        .replace(/^dynamax\s+(.+?)\s+during\s+max monday/i, '$1 Max Monday').replace(/\s*\([^)]*form[es]*\)/gi, '').replace(/,? and /g, ' & ').trim();
+    const longDay = x => x.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    if (start && end && start.toDateString() === end.toDateString()) dateText = longDay(start);
 
     return {
-        title: ev.title, headline, kind: ctx.typeLabel, color: ctx.badgeColor, loc: getEventLocation(ev),
+        title: ev.title, headline: leagues.length ? 'GO Battle League' : headline, kind, leagues, season: leagues.length ? (String(ev.title).split('|')[1] || '').trim() : '', color: ctx.badgeColor, loc: getEventLocation(ev),
         dateText, time: days.length > 1 ? '' : time, banner: ev.banner || '',
         description: (d.description || [])[0] || ev.desc || '',
         spotlightBonus: ev.bonus || null,
-        days, raids, moves, megas, family,
+        days, raids, moves, megas, evo, worth, cp, isMax, makeup, isLocal: !/z$|[+-]\d\d:?\d\d$/i.test(String(ev.start || '')),
         bonuses, ticketBonuses: d.ticketBonuses || [], ticketPrice: d.ticketPrice || '', bonusNotes: d.bonusNotes || [],
         research: d.research || []
     };
@@ -6412,7 +6652,11 @@ window.openEventInfographic = function (ev) {
     for (let i = 0; i < sig.length; i++) hash = (hash * 31 + sig.charCodeAt(i)) | 0;
     const estFilters = typeof pbEstimatorFilters !== 'undefined' ? pbEstimatorFilters : {};
     runInfographic(`event:${ev.key || ev.title}:${hash}`, 'event-infographic.html?embed=1',
-        frame => frame.contentWindow.postMessage({ source: 'pogo-site', type: 'event', event, estFilters }, location.origin));
+        async frame => {
+            const isRaidy = event.isMax || /raid/i.test(event.kind);
+            if (isRaidy && event.raids.length <= 4) await Promise.all(event.raids.map(b => igLoadCounters(b, event.isMax)));
+            if (frame.contentWindow) frame.contentWindow.postMessage({ source: 'pogo-site', type: 'event', event, estFilters }, location.origin);
+        });
 };
 
 // ---------- PvP tab (PvPoke rankings, pvpRankings.json from the scraper) ----------

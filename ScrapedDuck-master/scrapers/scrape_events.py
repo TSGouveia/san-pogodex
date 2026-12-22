@@ -84,19 +84,25 @@ def scrape_events():
         import re
         import time
         from scrapers.scrape_event_pages import parse_event_page
-        SKIP_TYPES = {"go-battle-league", "season"}
+        SKIP_TYPES = {"season"}
         for ev_data in all_events:
             etype = event_dates.get(ev_data["eventID"], {}).get("eventType", "")
             if etype:
                 ev_data["eventType"] = etype
-            if etype in SKIP_TYPES or ev_data["eventID"].startswith("gbl-"):
+            if etype in SKIP_TYPES:
                 continue
             try:
                 page = requests.get(ev_data["link"], headers=HEADERS, timeout=15)
                 page.encoding = "utf-8"
                 if page.status_code != 200:
                     continue
-                details = parse_event_page(page.text)
+                if ev_data["eventID"].startswith("gbl-"):
+                    # Leagues and cup rules come from the season data; the page only adds the week's reward bonus
+                    m = re.search(r"receive (\d+(?:\.\d+)?\s*[×x] Stardust from win rewards)", page.text)
+                    text = m.group(1) if m else ""
+                    details = {"bonuses": [text], "bonusItems": [{"text": text, "icon": "stardust2x"}]} if m else None
+                else:
+                    details = parse_event_page(page.text)
                 if details:
                     ev_data["extraData"] = details
                 if etype == "pokemon-spotlight-hour" or "spotlight" in ev_data["eventID"]:
