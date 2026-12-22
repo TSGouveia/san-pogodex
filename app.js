@@ -8185,6 +8185,38 @@ if (googleAuthBtn) {
 }
 
 
+// Pokédex entry (and regional form, if any) that evolves into a Pokémon. Scanning the whole Pokédex is slow and
+// this is asked thousands of times per render, so matches are remembered until the data is reloaded.
+const evolutionSourceCache = new Map();
+let evolutionSourceCacheRaw = null;
+let evolutionSourceCacheDb = null;
+
+function findEvolutionSource(idName) {
+    if (evolutionSourceCacheRaw !== rawPokedexData || evolutionSourceCacheDb !== pokemonDatabase) {
+        evolutionSourceCache.clear();
+        evolutionSourceCacheRaw = rawPokedexData;
+        evolutionSourceCacheDb = pokemonDatabase;
+    }
+    const target = idName.toLowerCase();
+    if (evolutionSourceCache.has(target)) return evolutionSourceCache.get(target);
+
+    const evolvesInto = evolutions => (evolutions || []).find(e =>
+        (e.id && e.id.toLowerCase() === target) || (e.formId && e.formId.toLowerCase() === target));
+    let source = null;
+    for (const p of rawPokedexData) {
+        // 1. Base form first (so standard evolutions like Meowth -> Persian match standard Meowth)
+        // 2. Then regional forms (Galarian Meowth -> Perrserker, Galarian Corsola -> Cursola)
+        for (const rf of [null, ...Object.values(p.regionForms || {})]) {
+            const match = evolvesInto(rf ? rf.evolutions : p.evolutions);
+            const parent = match && pokemonDatabase.find(x => x.id === String(p.dexNr));
+            if (parent) { source = { p, rf, match, parent }; break; }
+        }
+        if (source) break;
+    }
+    evolutionSourceCache.set(target, source);
+    return source;
+}
+
 function getEvolutionParentInfo(poke) {
     if (poke.id === "902" || (poke.idName && poke.idName.toLowerCase() === "basculegion")) {
         const basePoke = pokemonDatabase.find(x => x.id === "550");
@@ -8201,62 +8233,28 @@ function getEvolutionParentInfo(poke) {
     }
 
     if (!rawPokedexData) return null;
-    
-    for (const p of rawPokedexData) {
-        // 1. Check base form evolutions first (so standard evolutions like Meowth -> Persian match standard Meowth)
-        if (p.evolutions) {
-            const match = p.evolutions.find(e => 
-                (e.id && e.id.toLowerCase() === poke.idName.toLowerCase()) || 
-                (e.formId && e.formId.toLowerCase() === poke.idName.toLowerCase())
-            );
-            if (match) {
-                const basePoke = pokemonDatabase.find(x => x.id === String(p.dexNr));
-                if (basePoke) {
-                    return {
-                        parent: basePoke,
-                        name: p.names.English,
-                        img: `${POKE_SPRITE_BASE_URL}/${p.dexNr}.png`,
-                        candies: match.candies || 50,
-                        item: match.item || null,
-                        quests: match.quests || []
-                    };
-                }
-            }
-        }
-        // 2. Check regional forms (for regional evolutions like Galarian Meowth -> Perrserker, Galarian Corsola -> Cursola)
-        if (p.regionForms) {
-            for (const rf of Object.values(p.regionForms)) {
-                if (rf.evolutions) {
-                    const match = rf.evolutions.find(e => 
-                        (e.id && e.id.toLowerCase() === poke.idName.toLowerCase()) || 
-                        (e.formId && e.formId.toLowerCase() === poke.idName.toLowerCase())
-                    );
-                    if (match) {
-                        const basePoke = pokemonDatabase.find(x => x.id === String(p.dexNr));
-                        if (basePoke) {
-                            const displayName = getRegionalFormDisplayName(rf) || p.names.English;
-                            const rKey = getRegionalFormKey(rf);
-                            const rfId = (rKey ? (pokeApiIdMapping[rKey] || regionalFormPokeApiIds[rKey]) : null) || getRegionalFormPokeApiId(displayName) || getRegionalFormPokeApiId(rf.formId);
-                            
-                            let img = rfId 
-                                ? `${POKE_SPRITE_BASE_URL}/${rfId}.png`
-                                : `${POKE_SPRITE_BASE_URL}/${p.dexNr}.png`;
-                            
-                            return {
-                                parent: basePoke,
-                                name: displayName,
-                                img: img,
-                                candies: match.candies || 50,
-                                item: match.item || null,
-                                quests: match.quests || []
-                            };
-                        }
-                    }
-                }
-            }
-        }
+
+    const source = findEvolutionSource(poke.idName);
+    if (!source) return null;
+    const { p, rf, match, parent } = source;
+
+    let name = p.names.English;
+    let imgId = p.dexNr;
+    if (rf) {
+        // Not cached: the PokeAPI ids can arrive after the first render
+        const displayName = getRegionalFormDisplayName(rf) || p.names.English;
+        const rKey = getRegionalFormKey(rf);
+        name = displayName;
+        imgId = (rKey ? (pokeApiIdMapping[rKey] || regionalFormPokeApiIds[rKey]) : null) || getRegionalFormPokeApiId(displayName) || getRegionalFormPokeApiId(rf.formId) || p.dexNr;
     }
-    return null;
+    return {
+        parent,
+        name,
+        img: `${POKE_SPRITE_BASE_URL}/${imgId}.png`,
+        candies: match.candies || 50,
+        item: match.item || null,
+        quests: match.quests || []
+    };
 }
 
 function getEvolutionParentAndCandies(poke) {
