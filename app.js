@@ -849,6 +849,22 @@ const gridFilterLabelEl = document.getElementById('grid-filter-label');
 const gridFilterCountBadgeEl = document.getElementById('grid-filter-count-badge');
 const gridFilterClearBtnEl = document.getElementById('grid-filter-clear-btn');
 
+// Scraped event (events.json / events_past.json) -> the shape the site uses
+function toLiveEvent(ev, key) {
+    return {
+        key,
+        title: ev.name || ev.title || '',
+        category: ev.heading || ev.eventType || ev.category || 'Event',
+        banner: (ev.image || ev.banner || '').replace(/\/cdn-cgi\/image\/[^\/]+\//, '/'),
+        url: ev.link || ev.url || '',
+        start: ev.start,
+        end: ev.end,
+        desc: ev.heading || ev.description || '',
+        details: ev.extraData || null,
+        bonus: ev.bonus || null
+    };
+}
+
 function canPokemonBeShiny(poke) {
     if (!poke) return false;
     if (poke.shiny === true || poke.canBeShiny === true || poke.shiny_available === true) return true;
@@ -1820,20 +1836,7 @@ async function loadPokedex() {
                 // If both start and end dates are TBA, do not include the event
                 if (isStartTba && isEndTba) return;
 
-                const rawImg = ev.image || ev.banner || '';
-                const hdBanner = rawImg.replace(/\/cdn-cgi\/image\/[^\/]+\//, '/');
-                liveEvents.push({
-                    key: eventKey,
-                    title: ev.name || ev.title || '',
-                    category: ev.heading || ev.eventType || ev.category || 'Event',
-                    banner: hdBanner,
-                    url: ev.link || ev.url || '',
-                    start: ev.start,
-                    end: ev.end,
-                    desc: ev.heading || ev.description || '',
-                    details: ev.extraData || null,
-                    bonus: ev.bonus || null
-                });
+                liveEvents.push(toLiveEvent(ev, eventKey));
             });
         }
         liveEvents.sort((a, b) => {
@@ -6118,7 +6121,7 @@ img{max-width:100%;max-height:calc(100vh - 90px);border-radius:14px;box-shadow:0
 function runInfographic(key, src, onReady, tab = null) {
     if (tab) {
         const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-        const done = d => infographicTabPage(tab, `<img src="${d.url}" alt="Infographic"><a href="${d.url}" download="${esc(d.name || 'infographic.png')}">Download PNG</a>`);
+        const done = d => infographicTabPage(tab, `<img src="${d.url}" alt="Infographic"><a href="${d.url}" download="${esc(d.name || 'infographic.png')}">Download</a>`);
         infographicTabPage(tab, '<div>Generating infographic…</div>');
         if (infographicCache.has(key)) { done(infographicCache.get(key)); return; }
         const frame = document.createElement('iframe');
@@ -6223,7 +6226,16 @@ function eventsInfographicPeriodLabel(mode, offset) {
     return `${fmt(mon)} – ${fmt(sun)}`;
 }
 
-window.openEventsInfographic = function (mode, offset) {
+// Events that already ended (LeekDuck drops them): only the calendar infographic shows them
+let pastEventsP = null;
+function loadPastEvents() {
+    if (!pastEventsP) pastEventsP = fetchCdnFile('events_past.min.json', `?t=${Math.floor(Date.now() / 3600000)}`)
+        .then(list => (Array.isArray(list) ? list : []).map(ev => toLiveEvent(ev, ev.eventID)))
+        .catch(() => []);
+    return pastEventsP;
+}
+
+window.openEventsInfographic = async function (mode, offset) {
     const st = eventsInfographicState;
     if (mode) st.mode = mode;
     if (typeof offset === 'number') st.offset = offset;
@@ -6245,13 +6257,17 @@ window.openEventsInfographic = function (mode, offset) {
 
     // Same events the list shows (respects the Scope / location filter), with the Pokémon the site
     // calendar matches for each one, plus upcoming debuts
-    const events = (Array.isArray(liveEvents) ? liveEvents : [])
+    const listed = Array.isArray(liveEvents) ? liveEvents : [];
+    const wanted = `${st.mode}:${st.offset}`;
+    const past = (await loadPastEvents()).filter(p => !listed.some(ev => ev.key === p.key));
+    if (wanted !== `${st.mode}:${st.offset}`) return; // another period was picked meanwhile
+    const events = [...past, ...listed]
         .filter(ev => isEventMatchingLocation(ev))
         .map(ev => {
             const ctx = getEventContext(ev);
             const rumorPoke = getEventFeaturedPokemonList(ev).find(p => p.rumorTag);
             return {
-                title: ev.title, start: ev.start, end: ev.end, banner: ev.banner, bonus: ev.bonus || null,
+                title: ev.title, start: ev.start, end: ev.end, banner: ev.banner, bonus: ev.bonus || null, type: ev.category || '',
                 rumorTag: ev.rumorTag || (rumorPoke && rumorPoke.rumorTag) || null,
                 typeLabel: ctx.typeLabel, color: ctx.badgeColor, loc: getEventLocation(ev),
                 // Mega Raids / (Super) Mega Raid Day: show the Mega form; cp / cpB = 100% IV catch CP (level 20 / 25 boosted)
@@ -6290,7 +6306,7 @@ window.openEventsInfographic = function (mode, offset) {
 
     runInfographic(`events:${st.mode}:${st.offset}:${new Date().toDateString()}:${hash}`,
         `events-infographic.html?embed=1&mode=${st.mode}&offset=${st.offset}`,
-        frame => frame.contentWindow.postMessage({ source: 'pogo-site', type: 'events', events, debuts, raidCalendar }, location.origin));
+        frame => frame.contentWindow.postMessage({ source: 'pogo-site', type: 'events', events, debuts, raidCalendar, estFilters: typeof pbEstimatorFilters !== 'undefined' ? pbEstimatorFilters : {} }, location.origin));
 };
 
 // ---------- Single-event infographic (renders public/event-infographic.html, one poster per event type) ----------
@@ -6557,7 +6573,7 @@ function buildEventInfographicData(ev) {
     const isMax = /max (battle|monday)/i.test(ctx.typeLabel);
     // "Lugia in 5-star Raid Battles", "Mega Glalie in Mega Raids": a week of raids
     const rotation = (String(ev.title || '').match(/\bin (\d-star raid|mega raid|shadow raid)/i) || [])[1];
-    const leagues = /\bgbl-|battle-league/i.test(`${ev.link || ''} ${ev.category || ''}`) || /\b(great|ultra|master) league\b/i.test(ev.title || '') ? igLeagues(ev.title) : [];
+    const leagues = /\bgbl-|battle-league/i.test(`${ev.url || ''} ${ev.category || ''}`) || /\b(great|ultra|master) league\b/i.test(ev.title || '') ? igLeagues(ev.title) : [];
     const kind = leagues.length ? 'GO Battle League' : rotation ? (/mega/i.test(rotation) ? 'Mega Raids' : /shadow/i.test(rotation) ? 'Shadow Raids' : `${rotation[0]}-Star Raids`) : ctx.typeLabel;
     const isRaidy = isMax || /raid/i.test(kind);
     const sched = d.schedule || [];

@@ -7,6 +7,7 @@ import sys
 sys.path.append(os.path.dirname(__file__))
 
 from scrapers.scrape_events import scrape_events
+from scrapers.past_events import archive_past_events
 from scrapers.scrape_raids import scrape_raids
 from scrapers.scrape_research import scrape_research
 from scrapers.scrape_eggs import scrape_eggs
@@ -57,6 +58,7 @@ def main():
 
     # 2. Scrape Events
     events = scrape_events()
+    save_json("events_past.json", archive_past_events(events))  # reads the previous events.json: keep before the next line
     save_json("events.json", events)
 
     # 3. Scrape Raids & Max Battles

@@ -7,52 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<link rel="stylesheet" href="ig-common.css?v=1">
+<script src="ig-common.js?v=1"></script>
 <style>
-  * { box-sizing:border-box; }
-  body { margin:0; background:#0f1115; color:#e9ecf2; font-family:Lato, system-ui, sans-serif; }
-  .bar { display:flex; gap:8px; align-items:center; justify-content:center; padding:14px; flex-wrap:wrap; }
-  .bar select, .bar button { background:#181b22; color:#e9ecf2; border:1px solid #2a2f3a; border-radius:8px; padding:8px 14px; font:inherit; font-weight:700; cursor:pointer; max-width:520px; }
-  .bar .status { font-size:13px; color:#8f97a8; min-width:120px; text-align:center; }
-  html.embed .bar { display:none; }
-  .stage { display:flex; justify-content:center; padding:0 0 24px; }
-  html.embed .stage { padding:0; }
-
-  /* ---------- Frame: 1080 wide, as tall as the content ---------- */
-  .poster { --h1:#7c3aed; --h2:#c2185b; --ac:#fde68a; --rib:#c0395b; --panel:rgba(8,14,26,.44); --line:rgba(255,255,255,.13);
-    width:1080px; min-height:620px; position:relative; overflow:hidden; color:#fff; padding:62px 64px 50px; display:flex; flex-direction:column; gap:20px;
-    background:linear-gradient(165deg, color-mix(in srgb, var(--h1) 72%, #10202e) 0%, color-mix(in srgb, var(--h1) 48%, #0d1826) 45%, color-mix(in srgb, var(--h2) 52%, #0d1420) 100%); }
-  .poster > * { position:relative; }
-  .poster > .scene, .poster > .veil, .poster > .decor, .poster > .frame { position:absolute; inset:0; pointer-events:none; }
-  .scene img { position:absolute; left:-12%; top:-8%; width:124%; height:116%; object-fit:cover; filter:blur(26px) saturate(1.15); opacity:.62; }
-  .veil { background:linear-gradient(165deg, color-mix(in srgb, var(--h1) 48%, transparent), color-mix(in srgb, var(--h1) 30%, rgba(8,16,28,.62)) 45%, color-mix(in srgb, var(--h2) 36%, rgba(8,12,24,.66))); }
-  .decor { opacity:.09; background-size:300px 300px; }
-  .frame { margin:22px; border:2px solid rgba(255,255,255,.26); border-radius:18px; }
-
-  /* ---------- Header ---------- */
-  .hd { display:flex; justify-content:space-between; gap:28px; align-items:flex-start; }
-  .hd-t { min-width:0; flex:1; }
-  .title { font-size:60px; font-weight:700; line-height:1.06; letter-spacing:-.01em; text-shadow:0 2px 10px rgba(0,0,0,.35); }
-  .title { text-wrap:balance; }
-  .subt { font-size:27px; font-style:italic; font-weight:700; color:rgba(255,255,255,.74); margin-top:4px; }
-  .when { display:inline-flex; align-items:center; gap:12px; margin-top:12px; margin-left:-6px; background:var(--rib); border-radius:99px; padding:7px 24px 8px 12px; font-size:25px; font-weight:700; font-style:italic; box-shadow:0 4px 14px rgba(0,0,0,.25); }
-  .when svg { width:26px; height:26px; flex-shrink:0; }
-  .kind { flex-shrink:0; width:188px; display:flex; flex-direction:column; align-items:center; }
-  .kind .gl { width:112px; height:112px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:60px; line-height:1;
-    background:radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--ac) 40%, transparent), rgba(0,0,0,.28)); box-shadow:0 0 0 3px rgba(255,255,255,.55), 0 8px 22px rgba(0,0,0,.35); }
-  .kind .kl { margin-top:-14px; background:var(--rib); border-radius:7px; padding:6px 14px 7px; font-size:18px; font-weight:900; letter-spacing:.05em; text-transform:uppercase; text-align:center; line-height:1.1; box-shadow:0 4px 12px rgba(0,0,0,.35); }
-
-  /* ---------- Shared bits ---------- */
-  .pn { background:var(--panel); border-radius:14px; box-shadow:inset 0 0 0 1.5px var(--line); position:relative; min-width:0; }
-  .cap { font-size:19px; font-style:italic; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:rgba(255,255,255,.66); }
-  .cap small { font-size:16px; font-weight:400; letter-spacing:0; text-transform:none; margin-left:8px; }
-  .rib { display:inline-block; background:var(--rib); border-radius:6px; padding:3px 12px 4px; font-size:18px; font-weight:700; font-style:italic; white-space:nowrap; }
-  .tys { display:inline-flex; gap:8px; vertical-align:middle; } .tys img { width:var(--s, 38px); height:var(--s, 38px); border-radius:50%; box-shadow:0 0 0 2px rgba(255,255,255,.6); display:block; }
-  .weak { display:inline-flex; gap:9px; } .weak span { position:relative; } .weak img { width:var(--s, 38px); height:var(--s, 38px); border-radius:50%; box-shadow:0 0 0 2px rgba(255,255,255,.6); display:block; }
-  .weak em { position:absolute; right:-7px; bottom:-5px; font-style:normal; font-size:13px; font-weight:900; background:#dc2626; border-radius:6px; padding:0 4px; }
-  .row { display:flex; gap:18px; align-items:stretch; }
-  .row > * { flex:1 1 0; }
-  .shine { font-size:.6em; vertical-align:super; margin-left:4px; }
-
   /* ---------- Star of the event: info on the left, big art on the right ---------- */
   .star { display:flex; align-items:stretch; min-height:386px; }
   .star .info { flex:0 0 566px; padding:22px 22px 22px 40px; background:linear-gradient(90deg, rgba(8,14,26,.52), rgba(8,14,26,.34) 70%, rgba(8,14,26,.12)); border-radius:14px; box-shadow:inset 0 0 0 1.5px var(--line); position:relative; display:flex; flex-direction:column; justify-content:center; }
@@ -77,12 +34,6 @@
   .atk .ai { display:flex; align-items:center; gap:12px; font-size:27px; font-weight:700; margin-top:7px; }
   .atk .ai .tys img { --s:36px; }
   .atk .ai small { font-size:18px; font-weight:400; font-style:italic; color:rgba(255,255,255,.7); }
-  .nums { display:flex; flex-wrap:wrap; gap:14px 30px; margin-top:14px; }
-  .num small { display:flex; align-items:center; gap:7px; font-size:17px; font-style:italic; font-weight:700; color:rgba(255,255,255,.7); margin-bottom:4px; min-height:24px; }
-  .num small img { height:24px; }
-  .num b { font-size:46px; font-weight:900; line-height:1; } .num b i { font-style:normal; font-size:24px; font-weight:700; margin-right:5px; color:rgba(255,255,255,.75); }
-  .num.bst b { color:#9be1ff; }
-  .pl { display:flex; gap:6px; } .pl span { width:44px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:8px; font-size:20px; font-weight:900; color:#fff; background:color-mix(in srgb, var(--pc) 72%, #14202c); }
   .spec { margin-top:16px; display:flex; align-items:center; gap:16px; } .spec img { width:84px; height:84px; object-fit:contain; filter:drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
   .spec .em { font-size:62px; line-height:1; } .spec b { font-size:44px; font-weight:900; font-style:italic; line-height:1.05; }
 
@@ -90,7 +41,6 @@
   .shiny { padding:14px 18px 16px; flex:1.9 1 0; }
   .shiny .sr { display:flex; justify-content:space-evenly; align-items:flex-end; margin-top:4px; }
   .shiny .sm { text-align:center; min-width:0; } .shiny .sm img { width:var(--sw, 170px); height:var(--sw, 170px); object-fit:contain; filter:drop-shadow(0 7px 7px rgba(0,0,0,.4)); display:block; margin:0 auto; }
-  .pill { display:inline-block; margin-top:7px; padding:3px 18px 4px; border-radius:99px; background:rgba(0,0,0,.34); box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.26); font-size:18px; font-weight:700; white-space:nowrap; }
   .perf { padding:14px 20px 18px; flex:1 1 0; display:flex; flex-direction:column; }
   .perf .in { flex:1; display:flex; flex-direction:column; justify-content:space-evenly; gap:12px; margin-top:6px; }
 
@@ -100,12 +50,6 @@
   .duo .dm > img { width:100%; height:var(--dh, 300px); object-fit:contain; filter:drop-shadow(0 10px 10px rgba(0,0,0,.4)); display:block; }
   .duo .dn { font-size:36px; font-weight:900; font-style:italic; margin:8px 0; line-height:1.1; }
   .day { padding:18px 20px 20px; } .day h3 { margin:0 0 12px; font-size:30px; font-weight:900; font-style:italic; } .day h3 small { font-size:20px; font-weight:700; color:rgba(255,255,255,.7); margin-left:12px; }
-  .tiles { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
-  .tile { --t:#888; position:relative; width:var(--tw, 150px); height:calc(var(--tw, 150px) * 1.16); border-radius:12px; overflow:hidden; background:linear-gradient(180deg, color-mix(in srgb, var(--t) 50%, rgba(8,14,26,.3)), rgba(8,14,26,.72)); box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22); }
-  .tile img { position:absolute; left:4%; top:2%; width:92%; height:80%; object-fit:contain; filter:drop-shadow(0 4px 5px rgba(0,0,0,.4)); }
-  .tile b { position:absolute; left:6px; right:6px; bottom:7px; text-align:center; font-size:calc(var(--tw, 150px) * .075 + 7px); font-style:italic; line-height:1.05; text-shadow:0 1px 4px #000, 0 0 8px #000; }
-  .tile .sh { position:absolute; right:6px; top:4px; font-size:20px; } .tile .tag { position:absolute; left:6px; top:6px; font-size:13px; padding:1px 8px 2px; }
-
   /* ---------- Raid bosses (several) ---------- */
   .bosses { display:grid; gap:18px; } .bosses.two { grid-template-columns:1fr 1fr; }
   .boss { --t:#888; display:flex; align-items:center; gap:22px; padding:16px 22px 16px 14px; border-radius:14px; background:linear-gradient(90deg, color-mix(in srgb, var(--t) 48%, rgba(8,14,26,.35)), rgba(8,14,26,.5) 62%); box-shadow:inset 0 0 0 1.5px var(--line); min-width:0; }
@@ -115,15 +59,6 @@
   .boss .ctr { display:flex; flex-direction:column; gap:6px; flex:0 0 236px; } .boss .ctr .cap { font-size:16px; } .boss .ctr div { display:flex; align-items:center; gap:8px; font-size:19px; font-weight:700; white-space:nowrap; } .boss .ctr div img { width:44px; height:44px; object-fit:contain; }
   .bosses.two .boss > img { width:112px; height:112px; } .bosses.two .boss { gap:12px; padding:10px 14px 10px 8px; } .bosses.two .boss .bn { font-size:25px; gap:8px; } .bosses.two .boss .bn .tys { --s:24px; } .bosses.two .boss .num b { font-size:25px; } .bosses.two .boss .num small { font-size:14px; min-height:18px; margin-bottom:1px; } .bosses.two .boss .num small img { height:18px; } .bosses.two .weak { --s:25px; } .bosses.two .boss .nums { gap:6px 18px; }
 
-  /* ---------- Counters / rankings / Megas / attacks: small cards ---------- */
-  .sec { padding:14px 18px 18px; }
-  .cards { display:grid; gap:12px; margin-top:12px; grid-template-columns:repeat(var(--c, 3), minmax(0, 1fr)); }
-  .cd { --t:#888; display:flex; align-items:center; gap:12px; border-radius:11px; padding:8px 12px 8px 8px; background:linear-gradient(90deg, color-mix(in srgb, var(--t) 46%, rgba(255,255,255,.05)), rgba(255,255,255,.06)); min-width:0; }
-  .cd > img { width:78px; height:78px; object-fit:contain; flex-shrink:0; filter:drop-shadow(0 4px 5px rgba(0,0,0,.4)); }
-  .cd .ct { min-width:0; flex:1; } .cd .cn { font-size:22px; font-weight:900; line-height:1.12; white-space:nowrap; overflow:hidden; }
-  .cd .cs { font-size:17px; font-weight:400; color:rgba(255,255,255,.88); display:flex; align-items:center; gap:7px; margin-top:4px; white-space:nowrap; } .cd .cs .tys { --s:20px; gap:5px; } .cd .cs .tys img { box-shadow:none; }
-  .cd .rk { font-size:34px; font-weight:900; line-height:1; } .cd .rk i { font-size:17px; font-weight:700; margin-left:8px; color:rgba(255,255,255,.8); }
-
   .lg { --t:#888; padding:20px 24px 22px 38px; } .lg::before { content:""; position:absolute; left:0; top:0; bottom:0; width:14px; border-radius:14px 0 0 14px; background:var(--t); }
   .lg-h { display:flex; align-items:flex-start; justify-content:space-between; gap:24px; } .lg-h b { display:block; font-size:42px; font-weight:900; font-style:italic; line-height:1.08; }
   .lg-cap { text-align:right; flex-shrink:0; } .lg-cap small { display:block; font-size:18px; font-style:italic; font-weight:700; color:rgba(255,255,255,.75); } .lg-cap strong { font-size:44px; font-weight:900; line-height:1.05; color:color-mix(in srgb, var(--t) 55%, #fff); }
@@ -132,12 +67,6 @@
   .lg-p img { width:100px; height:100px; object-fit:contain; display:block; margin:0 auto 4px; filter:drop-shadow(0 4px 5px rgba(0,0,0,.4)); } .lg-p span { display:block; font-size:18px; font-weight:800; line-height:1.15; } .lg-p i { font-size:16px; color:rgba(255,255,255,.8); }
   .lg .cap { display:block; margin-top:16px; }
 
-  /* two short lists side by side */
-  .list { display:flex; flex-direction:column; gap:9px; margin-top:11px; }
-  .li { --t:#888; display:flex; align-items:center; gap:12px; border-radius:10px; padding:4px 14px 4px 8px; background:linear-gradient(90deg, color-mix(in srgb, var(--t) 46%, rgba(255,255,255,.05)), rgba(255,255,255,.06)); min-width:0; }
-  .li > img { width:62px; height:62px; object-fit:contain; flex-shrink:0; filter:drop-shadow(0 3px 4px rgba(0,0,0,.4)); }
-  .li .rk { font-size:32px; font-weight:900; min-width:64px; } .li .lt { min-width:0; flex:1; } .li .lt b { display:block; font-size:21px; font-weight:900; line-height:1.15; white-space:nowrap; } .li .lt span { font-size:17px; color:rgba(255,255,255,.85); white-space:nowrap; }
-  .li .tys { --s:28px; }
   .tba { display:flex; align-items:center; gap:30px; padding:34px 36px 36px 46px; } .tba::before { content:""; position:absolute; left:0; top:0; bottom:0; width:14px; border-radius:14px 0 0 14px; background:var(--rib); }
   .tba .q { flex-shrink:0; width:150px; height:150px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:96px; font-weight:900; font-style:italic; background:radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--ac) 45%, transparent), rgba(0,0,0,.3)); box-shadow:0 0 0 3px rgba(255,255,255,.4); }
   .tba b { display:block; font-size:44px; font-weight:900; font-style:italic; line-height:1.1; } .tba span { display:block; font-size:25px; line-height:1.35; margin-top:8px; color:rgba(255,255,255,.88); }
@@ -159,25 +88,17 @@
 
   .desc { padding:26px 30px 28px 34px; font-size:30px; line-height:1.36; font-style:italic; font-weight:400; } .desc::before { content:""; position:absolute; left:0; top:0; bottom:0; width:12px; border-radius:14px 0 0 14px; background:var(--rib); }
   .pic { border-radius:14px; overflow:hidden; box-shadow:inset 0 0 0 1.5px var(--line), 0 8px 24px rgba(0,0,0,.35); } .pic img { width:100%; display:block; }
-  .grow { flex:1; }
-  .ft { display:flex; justify-content:space-between; align-items:center; font-size:25px; font-weight:700; color:rgba(255,255,255,.82); padding:6px 4px 0; } .ft b { font-size:34px; font-weight:900; color:#fff; letter-spacing:-.01em; } .ft b i { font-style:normal; color:var(--ac); }
 </style>
 </head>
 <body>
 <div class="bar">
   <select id="pick"></select>
-  <button id="export">Export PNG</button>
+  <button id="export">Export</button>
   <span class="status" id="status"></span>
 </div>
 <div class="stage"><div class="poster" id="poster"></div></div>
 <script>
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
-const Q = new URLSearchParams(location.search);
-const EMBEDDED = !!Q.get('embed');
-let EV = null, EST = {};
-
-function footCredit(){ try { return localStorage.getItem('ig_foot') || '@LazySan'; } catch { return '@LazySan'; } }
+let EV = null;
 
 // ---------- Look per event type ----------
 const THEMES = {
@@ -217,45 +138,6 @@ const SEASONS = [
 const TYPE_DECOR = { grass:'leaves', bug:'leaves', flying:'leaves', fire:'flames', water:'drops', electric:'bolts', ice:'snow', fairy:'hearts',
   psychic:'stars', dragon:'stars', ghost:'bats', dark:'bats', poison:'bubbles', fighting:'stars', normal:'stars', rock:'stars', ground:'stars', steel:'stars' };
 
-// small colour helpers (hex <-> hsl)
-function hexToHsl(hex){
-  const n = parseInt(String(hex).replace('#', ''), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
-  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
-  if (mx === mn) return [0, 0, l];
-  const d = mx - mn, s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn);
-  const h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
-  return [h / 6, s, l];
-}
-function hslHex(h, s, l){
-  const f = n => { const k = (n + h * 12) % 12, a = s * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); };
-  return '#' + f(0) + f(8) + f(4);
-}
-const vivid = (hex, l = .42) => { const [h, s] = hexToHsl(hex); return hslHex(h, Math.max(s, .62), l); };
-const pastel = hex => { const [h, s] = hexToHsl(hex); return hslHex(h, Math.max(s, .75), .8); };
-
-// two strongest hues of the banner (it is inlined as a data URL, so the canvas can read it)
-async function bannerPalette(dataUrl){
-  if (!dataUrl) return null;
-  try {
-    const img = new Image(); img.src = dataUrl; await img.decode();
-    const W = 64, H = 36, c = document.createElement('canvas'); c.width = W; c.height = H;
-    const g = c.getContext('2d'); g.drawImage(img, 0, 0, W, H);
-    const px = g.getImageData(0, 0, W, H).data, bins = Array.from({ length: 12 }, () => ({ w: 0, h: 0, s: 0 }));
-    for (let i = 0; i < px.length; i += 4) {
-      const hex = '#' + [px[i], px[i + 1], px[i + 2]].map(v => v.toString(16).padStart(2, '0')).join('');
-      const [h, s, l] = hexToHsl(hex);
-      if (s < .3 || l < .18 || l > .82) continue;
-      const w = s * (1 - Math.abs(l - .5) * 1.6), b = bins[Math.floor(h * 12) % 12];
-      b.w += w; b.h += h * w; b.s += s * w;
-    }
-    const top = bins.map((b, i) => ({ ...b, i })).filter(b => b.w > 0).sort((a, b) => b.w - a.w);
-    if (!top.length || top[0].w < 4) return null;
-    const a = top[0], b2 = top.find(b => Math.min(Math.abs(b.i - a.i), 12 - Math.abs(b.i - a.i)) >= 2 && b.w > a.w * .15);
-    const hA = a.h / a.w, hB = b2 ? b2.h / b2.w : (hA + .1) % 1;
-    return { h1: hslHex(hA, .68, .42), h2: hslHex(hB, .66, .44), ac: hslHex(hA, .85, .8) };
-  } catch { return null; }
-}
-
 // the one Pokémon an event is about (Community Day, Spotlight Hour, Hatch Day, Max Monday, single-boss Raid Hour)
 function soloOf(ev){
   const days = (ev.days || []).filter(d => d.pokemon.length);
@@ -283,26 +165,6 @@ async function eventTheme(ev){
   return { ...base, decor: 'stars', why: 'kind' };
 }
 
-// repeating SVG tile with the theme's motif
-const MOTIF = {
-  snow:   c => `<g stroke="${c}" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M0-13V13M-11.3-6.5 11.3 6.5M-11.3 6.5 11.3-6.5M0-13l-3.5-3.5M0-13l3.5-3.5M0 13l-3.5 3.5M0 13l3.5 3.5"/></g>`,
-  stars:  c => `<path fill="${c}" d="M0-13C1.6-3.2 3.2-1.6 13 0 3.2 1.6 1.6 3.2 0 13-1.6 3.2-3.2 1.6-13 0-3.2-1.6-1.6-3.2 0-13Z"/>`,
-  leaves: c => `<path fill="${c}" d="M0-13C9-6 9 6 0 13-9 6-9-6 0-13Z"/><path stroke="#000" stroke-opacity=".35" stroke-width="1.4" d="M0-11V11"/>`,
-  flames: c => `<path fill="${c}" d="M0-14C6-6 10 1 7 8 5 12-5 12-7 8-10 1-4-3 0-14Z"/>`,
-  drops:  c => `<path fill="${c}" d="M0-13C5-5 8 0 8 4A8 8 0 0 1-8 4C-8 0-5-5 0-13Z"/>`,
-  bolts:  c => `<path fill="${c}" d="M3-14-7 2H0L-3 14 8-3H1Z"/>`,
-  hearts: c => `<path fill="${c}" d="M0 11C-13 2-11-10-3-9-1-9 0-7 0-6 0-7 1-9 3-9 11-10 13 2 0 11Z"/>`,
-  bubbles:c => `<circle r="8" fill="none" stroke="${c}" stroke-width="2.4"/><circle r="2.2" cx="-3" cy="-3" fill="${c}"/>`,
-  bats:   c => `<path fill="${c}" d="M0-3C2-6 4-6 5-4 8-7 12-6 15-2 11-3 9-1 9 2 7 0 5 0 4 2 3 0 1 0 0 3-1 0-3 0-4 2-5 0-7 0-9 2-9-1-11-3-15-2-12-6-8-7-5-4-4-6-2-6 0-3Z"/>`,
-  confetti: (c, i, pal) => `<rect x="-5" y="-9" width="10" height="18" rx="2" fill="${pal[i % pal.length]}"/>`,
-};
-const SPOTS = [[38,46,1.5,15],[160,30,.9,-20],[250,118,1.25,40],[98,140,.8,0],[30,228,1.15,-35],[178,214,1.6,10],[262,262,.75,60],[120,282,.95,-50],[214,58,.7,75]];
-function decorUrl(th, opacity = 1){
-  const m = MOTIF[th.decor] || MOTIF.stars, pal = [th.ac, th.h1, th.h2];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" opacity="${opacity}">${SPOTS.map(([x, y, k, r], i) =>
-    `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})">${m(th.ac, i, pal)}</g>`).join('')}</svg>`;
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-}
 const RAIDY = /raid|max monday|max battle/i;
 const CATCHY = /raid hour|raid day|max monday|max battle/i;
 
@@ -349,52 +211,6 @@ function bonusParts(t){
 }
 const stars = t => esc(t).replace(/(\*+)$/, '<sup>$1</sup>');
 
-const TYPE_COLORS = { normal:'#a8a77a', fire:'#ee8130', water:'#6390f0', electric:'#f7d02c', grass:'#7ac74c', ice:'#96d9d6', fighting:'#c22e28', poison:'#a33ea1', ground:'#e2bf65', flying:'#a98ff3', psychic:'#f95587', bug:'#a6b91a', rock:'#b6a136', ghost:'#735797', dragon:'#6f35fc', dark:'#705746', steel:'#b7b7ce', fairy:'#d685ad' };
-const tcol = t => TYPE_COLORS[String(t || '').toLowerCase()] || '#8b93a7';
-const GO_CHART = { normal:{se:[],nve:['rock','steel'],ne:['ghost']}, fire:{se:['grass','ice','bug','steel'],nve:['fire','water','rock','dragon']},
-  water:{se:['fire','ground','rock'],nve:['water','grass','dragon']}, electric:{se:['water','flying'],nve:['electric','grass','dragon'],ne:['ground']},
-  grass:{se:['water','ground','rock'],nve:['fire','grass','poison','flying','bug','dragon','steel']}, ice:{se:['grass','ground','flying','dragon'],nve:['fire','water','ice','steel']},
-  fighting:{se:['normal','ice','rock','dark','steel'],nve:['poison','flying','psychic','bug','fairy'],ne:['ghost']}, poison:{se:['grass','fairy'],nve:['poison','ground','rock','ghost'],ne:['steel']},
-  ground:{se:['fire','electric','poison','rock','steel'],nve:['grass','bug'],ne:['flying']}, flying:{se:['grass','fighting','bug'],nve:['electric','rock','steel']},
-  psychic:{se:['fighting','poison'],nve:['psychic','steel'],ne:['dark']}, bug:{se:['grass','psychic','dark'],nve:['fire','fighting','poison','flying','ghost','steel','fairy']},
-  rock:{se:['fire','ice','flying','bug'],nve:['fighting','ground','steel']}, ghost:{se:['psychic','ghost'],nve:['dark'],ne:['normal']},
-  dragon:{se:['dragon'],nve:['steel'],ne:['fairy']}, dark:{se:['psychic','ghost'],nve:['fighting','dark','fairy']},
-  steel:{se:['ice','rock','fairy'],nve:['fire','water','electric','steel']}, fairy:{se:['fighting','dragon','dark'],nve:['fire','poison','steel']} };
-function weakTo(def){
-  return Object.keys(GO_CHART).map(a => { let m = 1; const c = GO_CHART[a];
-    (def || []).forEach(d => { if (c.se.includes(d)) m *= 1.6; else if (c.nve.includes(d)) m *= 0.625; else if (c.ne && c.ne.includes(d)) m *= 0.39; });
-    return { t: a, m }; }).filter(x => x.m > 1.01).sort((a, b) => b.m - a.m);
-}
-const TYPE_ICON = t => `https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Types/POKEMON_TYPE_${String(t).toUpperCase()}.png`;
-const TYPE_WX = { grass:'sunny', ground:'sunny', fire:'sunny', water:'rainy', electric:'rainy', bug:'rainy', normal:'partly cloudy', rock:'partly cloudy',
-  fairy:'cloudy', fighting:'cloudy', poison:'cloudy', dragon:'windy', flying:'windy', psychic:'windy', ice:'snow', steel:'snow', dark:'fog', ghost:'fog' };
-const WX_ICON = { sunny: 'sunny', clear: 'sunny', rainy: 'rain', 'partly cloudy': 'partlycloudy_day', cloudy: 'cloudy', windy: 'windy', snow: 'snow', fog: 'fog' };
-const WX_URL = w => `https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Weather/weatherIcon_small_${WX_ICON[w]}.png`;
-const wxOf = types => [...new Set((types || []).map(t => TYPE_WX[t]).filter(Boolean))];
-const ICONS = {};
-const icon = (url, alt) => ICONS[url] ? `<img src="${ICONS[url]}" alt="${esc(alt)}">` : '';
-const typesHTML = ts => [...new Set(ts || [])].map(t => icon(TYPE_ICON(t), t)).join('');
-const weakHTML = (ts, n) => weakTo(ts).slice(0, n).map(w => `<span>${icon(TYPE_ICON(w.t), w.t)}${w.m > 2 ? '<em>×2</em>' : ''}</span>`).join('');
-
-// ---------- Images inlined as data URLs (so the PNG export can read them) ----------
-const imgCache = new Map();
-function toDataUrl(url){
-  if (!url) return Promise.resolve(null);
-  if (!imgCache.has(url)) imgCache.set(url, (async () => {
-    const tryFetch = async u => {
-      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 12000);
-      try {
-        const res = await fetch(u, { signal: ctl.signal });
-        if (!res.ok) return null;
-        const blob = await res.blob();
-        if (!blob.type.startsWith('image/')) return null;
-        return await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
-      } catch { return null; } finally { clearTimeout(t); }
-    };
-    return await tryFetch(url) || await tryFetch('https://images.weserv.nl/?url=' + encodeURIComponent(url.replace(/^https?:\/\//, '')) + '&w=600&output=png');
-  })());
-  return imgCache.get(url);
-}
 const BONUS_ART = k => `https://cdn.leekduck.com/assets/img/events/bonuses/${encodeURIComponent(k)}.png`;
 async function inlineAll(ev){
   const jobs = [];
@@ -413,9 +229,7 @@ async function inlineAll(ev){
     if (b.icon && !/^none$/i.test(b.icon)) jobs.push(toDataUrl(BONUS_ART(b.icon)).then(d => { b.data = d; }));
   });
   if (ev.banner) jobs.push(toDataUrl(ev.banner).then(d => { ev.bannerData = d; }));
-  const urls = new Set(Object.keys(TYPE_WX).map(TYPE_ICON));
-  Object.keys(TYPE_WX).forEach(t => urls.add(WX_URL(TYPE_WX[t])));
-  jobs.push(...[...urls].map(u => toDataUrl(u).then(d => { if (d) ICONS[u] = d; })));
+  jobs.push(loadIcons());
   await Promise.all(jobs);
   (ev.days || []).forEach(d => { d.pokemon = d.pokemon.filter(x => x.data); });
   ev.raids = (ev.raids || []).filter(x => x.data);
@@ -424,38 +238,6 @@ async function inlineAll(ev){
 // Spotlight Hour bonus ("2× Transfer Candy") -> bonus icon
 function specialIcon(t){ return /candy xl/i.test(t) ? 'candyxl' : /candy/i.test(t) ? 'candy' : /stardust/i.test(t) ? 'stardust2x' : /xp/i.test(t) ? 'xp' : 'none'; }
 
-// ---------- Raid data (CP, boosted CP, weather, trainers) from the site's scraped raids ----------
-const RAID_FILES = ['https://raw.githubusercontent.com/TSGouveia/san-pogodex/data/files/raids.min.json', 'https://cdn.jsdelivr.net/gh/TSGouveia/san-pogodex@data/files/raids.min.json'];
-const raidKey = n => String(n || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ')
-  .filter(w => w && !['shadow', 'incarnate', 'forme', 'form', 'super', 'normal'].includes(w)).sort().join(' ');
-function estFor(x){
-  const f = EST || {};
-  const exact = x.estimators && x.estimators[`${f.mega ? 1 : 0}${f.shadow ? 1 : 0}${f.legendary ? 1 : 0}`];
-  const v = Number(exact != null ? exact : x.estimator);
-  return v > 0 ? v : null;
-}
-async function raidInfo(){
-  for (const u of RAID_FILES) {
-    try {
-      const r = await fetch(u + '?t=' + Math.floor(Date.now() / 600000)); if (!r.ok) continue;
-      const d = await r.json();
-      const list = Array.isArray(d) ? d : [...(d.current || []), ...(d.schedule || [])];
-      const map = new Map();
-      list.forEach(x => { const k = raidKey(x.name); if (!map.has(k) && x.combatPower) map.set(k, {
-        cp: x.combatPower.normal && x.combatPower.normal.max, boosted: x.combatPower.boosted && x.combatPower.boosted.max, est: estFor(x), shiny: x.canBeShiny }); });
-      (d.calendar || []).forEach(x => { const k = raidKey(x.name); const est = estFor(x); if (!est) return;
-        const cur = map.get(k); if (!cur) map.set(k, { cp: null, boosted: null, est }); else if (!cur.est) cur.est = est; });
-      return map;
-    } catch {}
-  }
-  return new Map();
-}
-const PL_COL = { EASY:'#22c55e', TIGHT:'#eab308', HARD:'#f97316', EXTREME:'#ef4444' };
-function playersHTML(est){
-  if (!est) return '';
-  const st = n => { const r = est / n; return r <= 2 / 3 ? 'EASY' : r <= 1 ? 'TIGHT' : r <= 1.5 ? 'HARD' : 'EXTREME'; };
-  return `<div class="pl">${[1, 2, 3, 4, 5, 6].map(n => `<span style="--pc:${PL_COL[st(n)]}">${n === 6 ? '6+' : n}</span>`).join('')}</div>`;
-}
 async function attachRaidInfo(ev){
   if (!(ev.raids || []).length || !RAIDY.test(ev.kind + ' ' + ev.title)) return;
   const map = await raidInfo();
@@ -469,9 +251,6 @@ async function attachRaidInfo(ev){
 
 // ---------- Sections ----------
 const md2 = t => String(t || '').replace(/\s+([.,])/g, '$1').replace(/(\d{1,2})(?::(\d\d))? ([ap])\.?m\b\.?/gi, (m, h, mi, ap) => `${String((+h % 12) + (/p/i.test(ap) ? 12 : 0)).padStart(2, '0')}:${mi || '00'}`);
-const tys = (ts, s) => `<span class="tys"${s ? ` style="--s:${s}px"` : ''}>${typesHTML(ts)}</span>`;
-const wx = ts => wxOf(ts).map(w => icon(WX_URL(w), w)).join('');
-const num = (label, v, cls = '') => `<div class="num ${cls}"><small>${label}</small><b><i>CP</i>${v}</b></div>`;
 const artOf = b => b.data ? `<img src="${b.data}" alt="">` : `<span class="em">${bonusEmoji(b)}</span>`;
 
 // evolution line with the Candy each step costs
@@ -635,7 +414,6 @@ async function ribbonColour(th, star){
   const pick = art && [art.h2, art.h1].find(c => far(hue(c), hue(th.h1)) >= .14);
   return tone(pick || hslHex((hue(th.h1) + .45) % 1, .55, .42));
 }
-const CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.6 2.2"/></svg>';
 async function render(){
   const ev = EV;
   const poster = $('poster');
@@ -646,7 +424,6 @@ async function render(){
     try { const r = await fetch('https://pokeapi.co/api/v2/move/' + m.move.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-')); if (r.ok) m.moveType = (await r.json()).type.name; } catch {}
   }));
   const th = await eventTheme(ev);
-  poster.style.setProperty('--h1', th.h1); poster.style.setProperty('--h2', th.h2); poster.style.setProperty('--ac', th.ac);
   const own = !!ev.bannerData && !genericBanner(ev);
   const star = soloOf(ev), boss = !!star && (ev.raids || []).includes(star);
   poster.style.setProperty('--rib', await ribbonColour(th, star));
@@ -667,55 +444,20 @@ async function render(){
       : `${own ? `<div class="pic"><img src="${ev.bannerData}" alt=""></div>` : ''}${ev.description ? `<div class="pn desc">${esc(ev.description)}</div>` : ''}`)
       + leaguesHTML(ev) + raidsHTML(ev) + featuredHTML(ev) + bonusesHTML(ev) + movesHTML(ev) + megasHTML(ev);
   }
-  poster.innerHTML = `
-    ${own ? `<div class="scene"><img src="${ev.bannerData}" alt=""></div><div class="veil"></div>` : ''}<div class="decor"></div><div class="frame"></div>
-    <div class="hd"><div class="hd-t"><div class="title">${esc(title)}</div><div class="subt">${esc(subt)}</div><div class="when">${CLOCK}<span>${esc(when)}</span></div></div>
-      <div class="kind"><div class="gl">${th.why === 'season' || ev.kind === 'Event' ? th.glyph : theme(ev.kind).glyph}</div><div class="kl">${esc(kind)}</div></div></div>
-    ${main}${researchHTML(ev)}<div class="grow"></div>
-    <div class="ft"><span>${esc(footCredit())}</span><b>San<i>Dex</i></b></div>`;
-  poster.querySelector('.decor').style.backgroundImage = decorUrl({ ...th, ac: '#ffffff' });
-  await Promise.all([...poster.querySelectorAll('img')].map(i => i.decode ? i.decode().catch(() => {}) : null));
+  await paint(poster, { ...th, rib: '' }, {
+    title, sub: subt, when, label: kind, glyph: th.why === 'season' || ev.kind === 'Event' ? th.glyph : theme(ev.kind).glyph, body: main + researchHTML(ev),
+    scene: own ? `<div class="scene"><img src="${ev.bannerData}" alt=""></div><div class="veil"></div>` : '' });
 }
 function bonusesHTML(ev){
   return bonusBlock(ev.bonuses || [], 'Event bonuses', '', ev.bonusNotes) + bonusBlock(ev.ticketBonuses || [], 'With the event ticket', ev.ticketPrice, null, 'tick');
 }
 
-// ---------- Export ----------
-let fontCSS = null;
-async function getFontCSS(){
-  if (fontCSS) return fontCSS;
-  const link = document.querySelector('link[href*="fonts.googleapis.com/css2"]');
-  let css = await (await fetch(link.href)).text();
-  const urls = [...new Set([...css.matchAll(/url\((https:[^)]+)\)/g)].map(m => m[1]))];
-  const toData = async u => { const blob = await (await fetch(u)).blob(); return new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); }); };
-  const datas = await Promise.all(urls.map(toData));
-  urls.forEach((u, i) => { css = css.split(u).join(datas[i]); });
-  return fontCSS = css;
-}
 // Shrink text that would overflow its box, down to 55% of its size
 function fitText(root){
-  // title: one line when it fits at a good size, otherwise two balanced lines
-  const t = root.querySelector('.title');
-  t.style.whiteSpace = 'nowrap';
-  let px = 60;
-  while (px > 43 && t.scrollWidth > t.clientWidth) t.style.fontSize = --px + 'px';
-  if (t.scrollWidth > t.clientWidth) { t.style.whiteSpace = ''; t.style.fontSize = (t.textContent.length > 60 ? 38 : 48) + 'px'; }
-  root.querySelectorAll('.cd .cn, .cd .cs, .li .lt, .boss .ctr div, .when span').forEach(el => {
-    const base = parseFloat(getComputedStyle(el).fontSize);
-    const over = () => el.scrollWidth > el.clientWidth + 1;
-    for (let fs = base; over() && fs > base * .55; fs -= .5) el.style.fontSize = (fs - .5) + 'px';
-  });
+  fitTitle(root);
+  shrink(root, '.cd .cn, .cd .cs, .li .lt, .boss .ctr div, .when span');
 }
-async function makePng(pixelRatio = 2){
-  await document.fonts.ready;
-  const node = $('poster');
-  fitText(node);
-  const opts = { pixelRatio, width: 1080, height: node.offsetHeight };
-  try { opts.fontEmbedCSS = await getFontCSS(); } catch {}
-  await htmlToImage.toPng(node, opts).catch(() => {});
-  return htmlToImage.toPng(node, opts);
-}
-const fileName = () => 'pogo-' + String(EV.title || 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.png';
+const fileName = () => 'pogo-' + String(EV.title || 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.jpg';
 
 // ---------- Standalone preview: raw scraped events (LeekDuck icons, no Pokédex matching) ----------
 function kindOf(title){
@@ -743,26 +485,12 @@ function fromRaw(e){
 }
 
 if (EMBEDDED) {
-  // ?embed=1 -> parent sends {source:'pogo-site', type:'event', event, estFilters}; we post back the PNG
-  document.documentElement.classList.add('embed');
-  const post = m => { try { parent.postMessage(Object.assign({ source: 'pogo-infographic' }, m), location.protocol === 'file:' || location.origin === 'null' ? '*' : location.origin); } catch {} };
-  window.addEventListener('message', async e => {
-    if (e.source !== parent || !e.data || e.data.source !== 'pogo-site' || e.data.type !== 'event') return;
-    EV = e.data.event; EST = e.data.estFilters || {};
-    try {
-      post({ type: 'status', text: 'Loading Pokémon images…' });
-      await render();
-      post({ type: 'status', text: 'Rendering…' });
-      const url = await makePng(2);
-      post({ type: 'done', url, name: fileName() });
-    } catch (err) { post({ type: 'error', text: 'Export failed: ' + err.message }); }
-  });
-  post({ type: 'ready' });
+  embed('event', async d => { EV = d.event; await render(); return fileName(); });
 } else {
   let raw = [];
   const go = async () => { const e = raw[$('pick').value]; if (!e) return; EV = fromRaw(e); $('status').textContent = 'Rendering…'; await render(); $('status').textContent = ''; };
   $('pick').addEventListener('change', go);
-  $('export').addEventListener('click', async () => { const url = await makePng(2); const a = document.createElement('a'); a.href = url; a.download = fileName(); a.click(); });
+  $('export').addEventListener('click', async () => { const url = await makeImage(2); const a = document.createElement('a'); a.href = url; a.download = fileName(); a.click(); });
   window.__setEvent = ev => { EV = ev; return render(); }; // dev harness hook
   fetch(Q.get('src') || '/files/events.json').then(r => r.json()).then(d => {
     raw = d.filter(e => e.extraData && !/^gbl-/.test(e.eventID || ''));
