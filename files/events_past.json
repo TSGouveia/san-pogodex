@@ -27,30 +27,12 @@
         "category": "current"
     },
     {
-        "eventID": "mega-blastoise-in-mega-raids-october-2026",
-        "title": "Mega Blastoise in Mega Raids",
-        "image": "https://cdn.leekduck.com/assets/img/events/mega-default.jpg",
-        "link": "https://leekduck.com/events/mega-blastoise-in-mega-raids-october-2026/",
-        "start": "2026-10-07T06:00:00.000",
-        "end": "2026-10-13T22:00:00.000",
-        "category": "current"
-    },
-    {
         "eventID": "shadow-landorus-incarnate-forme-in-shadow-raids-october-2026",
         "title": "Shadow Landorus (Incarnate Forme) in Shadow Raids",
         "image": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
         "link": "https://leekduck.com/events/shadow-landorus-incarnate-forme-in-shadow-raids-october-2026/",
         "start": "2026-10-07T06:00:00.000",
         "end": "2026-11-03T22:00:00.000",
-        "category": "current"
-    },
-    {
-        "eventID": "yveltal-in-5-star-raid-battles-october-2026",
-        "title": "Yveltal in 5-star Raid Battles",
-        "image": "https://cdn.leekduck.com/assets/img/events/yveltal-2.jpg",
-        "link": "https://leekduck.com/events/yveltal-in-5-star-raid-battles-october-2026/",
-        "start": "2026-10-07T06:00:00.000",
-        "end": "2026-10-13T22:00:00.000",
         "category": "current"
     },
     {
@@ -1141,6 +1123,56 @@
         "start": "2026-12-15T10:00:00",
         "end": "2026-12-21T20:00:00",
         "category": "current"
+    },
+    {
+        "eventID": "gbl-daydream-destinations_ultra-league-mega-edition_holiday-cup-great-league-edition",
+        "title": "Ultra League: Mega Edition and Holiday Cup: Great League Edition | Daydream Destinations",
+        "image": "https://cdn.leekduck.com/assets/img/events/go-battle-league-ultra-league-machamp-swampert.jpg",
+        "link": "https://leekduck.com/events/gbl-daydream-destinations_ultra-league-mega-edition_holiday-cup-great-league-edition/",
+        "start": "2026-12-15T13:00:00.000-0800",
+        "end": "2026-12-22T13:00:00.000-0800",
+        "eventType": "go-battle-league",
+        "category": "current"
+    },
+    {
+        "eventID": "ho-oh-in-5-star-raid-battles-december-2026",
+        "title": "Ho-Oh in 5-star Raid Battles",
+        "image": "https://cdn.leekduck.com/assets/img/events/hooh.jpg",
+        "link": "https://leekduck.com/events/ho-oh-in-5-star-raid-battles-december-2026/",
+        "start": "2026-12-16T06:00:00.000",
+        "end": "2026-12-22T22:00:00.000",
+        "eventType": "raid-battles",
+        "category": "current",
+        "extraData": {
+            "raids": [
+                {
+                    "name": "Ho-Oh",
+                    "tier": "",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_250_00.png",
+                    "shiny_available": true
+                }
+            ]
+        }
+    },
+    {
+        "eventID": "mega-skarmory-in-mega-raids-december-2026",
+        "title": "Mega Skarmory in Mega Raids",
+        "image": "https://cdn.leekduck.com/assets/img/events/mega-default.jpg",
+        "link": "https://leekduck.com/events/mega-skarmory-in-mega-raids-december-2026/",
+        "start": "2026-12-16T06:00:00.000",
+        "end": "2026-12-22T22:00:00.000",
+        "eventType": "raid-battles",
+        "category": "current",
+        "extraData": {
+            "raids": [
+                {
+                    "name": "Mega Skarmory",
+                    "tier": "",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/Mega Skarmory.png",
+                    "shiny_available": true
+                }
+            ]
+        }
     },
     {
         "eventID": "raidhour20261216",
