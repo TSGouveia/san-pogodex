@@ -2385,6 +2385,204 @@
             }
         },
         {
+            "pokemonId": "FROSLASS_MEGA",
+            "name": "Mega Froslass",
+            "tier": "RAID_LEVEL_4_MEGA_ENHANCED",
+            "start": "2027-01-09T14:00:00.000",
+            "end": "2027-01-09T17:00:00.000",
+            "shiny": true,
+            "estimator": 5.44,
+            "estimators": {
+                "000": 5.44,
+                "001": 4.5,
+                "010": 4.92,
+                "011": 4.5,
+                "100": 3.62,
+                "101": 3.65,
+                "110": 3.62,
+                "111": 3.62
+            }
+        },
+        {
+            "pokemonId": "LATIOS_MEGA",
+            "name": "Mega Latios",
+            "tier": "RAID_LEVEL_MEGA_5",
+            "start": "2027-01-06T06:00:00.000",
+            "end": "2027-01-12T22:00:00.000",
+            "shiny": true,
+            "estimator": 3.92,
+            "estimators": {
+                "000": 3.92,
+                "001": 2.78,
+                "010": 3.6,
+                "011": 2.76,
+                "100": 2.89,
+                "101": 2.73,
+                "110": 2.89,
+                "111": 2.73
+            }
+        },
+        {
+            "pokemonId": "LATIAS_MEGA",
+            "name": "Mega Latias",
+            "tier": "RAID_LEVEL_MEGA_5",
+            "start": "2027-01-13T06:00:00.000",
+            "end": "2027-01-19T22:00:00.000",
+            "shiny": true,
+            "estimator": 4.87,
+            "estimators": {
+                "000": 4.87,
+                "001": 3.44,
+                "010": 4.23,
+                "011": 3.41,
+                "100": 3.61,
+                "101": 3.42,
+                "110": 3.61,
+                "111": 3.41
+            }
+        },
+        {
+            "pokemonId": "TOXTRICITY_AMPED_GIGANTAMAX",
+            "name": "Toxtricity Amped Gigantamax",
+            "tier": "RAID_LEVEL_6_MAX",
+            "start": "2027-01-23T14:00:00.000",
+            "end": "2027-01-23T17:00:00.000",
+            "shiny": false
+        },
+        {
+            "pokemonId": "RAIKOU",
+            "name": "Raikou",
+            "tier": "RAID_LEVEL_5",
+            "start": "2027-01-20T06:00:00.000",
+            "end": "2027-01-26T22:00:00.000",
+            "shiny": true,
+            "estimator": 2.21,
+            "estimators": {
+                "000": 2.21,
+                "001": 1.95,
+                "010": 1.91,
+                "011": 1.74,
+                "100": 1.76,
+                "101": 1.59,
+                "110": 1.76,
+                "111": 1.59
+            }
+        },
+        {
+            "pokemonId": "ENTEI",
+            "name": "Entei",
+            "tier": "RAID_LEVEL_5",
+            "start": "2027-01-20T06:00:00.000",
+            "end": "2027-01-26T22:00:00.000",
+            "shiny": true,
+            "estimator": 1.91,
+            "estimators": {
+                "000": 1.91,
+                "001": 1.82,
+                "010": 1.75,
+                "011": 1.59,
+                "100": 1.34,
+                "101": 1.34,
+                "110": 1.29,
+                "111": 1.29
+            }
+        },
+        {
+            "pokemonId": "SUICUNE",
+            "name": "Suicune",
+            "tier": "RAID_LEVEL_5",
+            "start": "2027-01-20T06:00:00.000",
+            "end": "2027-01-26T22:00:00.000",
+            "shiny": true,
+            "estimator": 2.62,
+            "estimators": {
+                "000": 2.62,
+                "001": 2.27,
+                "010": 2.42,
+                "011": 2.0,
+                "100": 1.76,
+                "101": 1.76,
+                "110": 1.75,
+                "111": 1.76
+            }
+        },
+        {
+            "pokemonId": "MAWILE_MEGA",
+            "name": "Mega Mawile",
+            "tier": "RAID_LEVEL_MEGA",
+            "start": "2027-01-20T06:00:00.000",
+            "end": "2027-01-26T22:00:00.000",
+            "shiny": true,
+            "estimator": 1.34,
+            "estimators": {
+                "000": 1.34,
+                "001": 1.04,
+                "010": 1.15,
+                "011": 1.02,
+                "100": 0.86,
+                "101": 0.86,
+                "110": 0.86,
+                "111": 0.86
+            }
+        },
+        {
+            "pokemonId": "PALKIA_SHADOW_FORM",
+            "name": "Shadow Palkia",
+            "tier": "RAID_LEVEL_5_SHADOW",
+            "start": "2027-01-06T06:00:00.000",
+            "end": "2027-02-02T22:00:00.000",
+            "shiny": false,
+            "estimator": 4.34,
+            "estimators": {
+                "000": 4.34,
+                "001": 3.3,
+                "010": 3.81,
+                "011": 3.3,
+                "100": 3.5,
+                "101": 3.14,
+                "110": 3.5,
+                "111": 3.14
+            }
+        },
+        {
+            "pokemonId": "RESHIRAM",
+            "name": "Reshiram",
+            "tier": "RAID_LEVEL_5",
+            "start": "2027-01-27T06:00:00.000",
+            "end": "2027-02-02T22:00:00.000",
+            "shiny": true,
+            "estimator": 2.54,
+            "estimators": {
+                "000": 2.54,
+                "001": 1.6,
+                "010": 2.15,
+                "011": 1.6,
+                "100": 1.73,
+                "101": 1.6,
+                "110": 1.73,
+                "111": 1.6
+            }
+        },
+        {
+            "pokemonId": "STEELIX_MEGA",
+            "name": "Mega Steelix",
+            "tier": "RAID_LEVEL_MEGA",
+            "start": "2027-01-27T06:00:00.000",
+            "end": "2027-02-02T22:00:00.000",
+            "shiny": true,
+            "estimator": 1.93,
+            "estimators": {
+                "000": 1.93,
+                "001": 1.61,
+                "010": 1.79,
+                "011": 1.61,
+                "100": 1.34,
+                "101": 1.13,
+                "110": 1.34,
+                "111": 1.13
+            }
+        },
+        {
             "pokemonId": "PYUKUMUKU",
             "name": "Pyukumuku",
             "tier": "RAID_LEVEL_3",

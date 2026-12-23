@@ -63,15 +63,6 @@
         "category": "current"
     },
     {
-        "eventID": "raidhour20261014",
-        "title": "Dialga Raid Hour",
-        "image": "https://cdn.leekduck.com/assets/img/events/raidhour.jpg",
-        "link": "https://leekduck.com/events/raidhour20261014/",
-        "start": "2026-10-14T18:00:00.000",
-        "end": "2026-10-14T19:00:00.000",
-        "category": "current"
-    },
-    {
         "eventID": "pokemonspotlighthour2026-10-15",
         "title": "Stufful Spotlight Hour",
         "image": "https://cdn.leekduck.com/assets/img/events/pokemonspotlighthour.jpg",
@@ -1271,6 +1262,26 @@
                     "shiny_available": true,
                     "day": 0,
                     "rare": false
+                }
+            ]
+        }
+    },
+    {
+        "eventID": "raidhour20261223",
+        "title": "Lugia Raid Hour",
+        "image": "https://cdn.leekduck.com/assets/img/events/raidhour.jpg",
+        "link": "https://leekduck.com/events/raidhour20261223/",
+        "start": "2026-12-23T18:00:00.000",
+        "end": "2026-12-23T19:00:00.000",
+        "eventType": "raid-hour",
+        "category": "current",
+        "extraData": {
+            "raids": [
+                {
+                    "name": "Lugia",
+                    "tier": "5",
+                    "asset_url": "",
+                    "shiny_available": false
                 }
             ]
         }
