@@ -1,85 +1,5 @@
 [
     {
-        "eventID": "ho-oh-in-5-star-raid-battles-december-2026",
-        "title": "Ho-Oh in 5-star Raid Battles",
-        "type": "",
-        "category": "current",
-        "image": "https://cdn.leekduck.com/assets/img/events/hooh.jpg",
-        "link": "https://leekduck.com/events/ho-oh-in-5-star-raid-battles-december-2026/",
-        "start": "2026-12-16T06:00:00",
-        "end": "2026-12-22T22:00:00",
-        "extraData": {
-            "description": [
-                "Ho-Oh will be in five-star raid battles from December 16, 2026 to December 22, 2026.",
-                "Raid bosses change at 6:00 a.m. local time.",
-                "There will also be a Raid Hour featuring Ho-Oh from 6:00 p.m. to 7:00 p.m. local time on December 16."
-            ],
-            "schedule": [
-                {
-                    "label": "Starts",
-                    "date": "Wednesday, December 16, 2026",
-                    "time": "6:00 AM"
-                },
-                {
-                    "label": "Ends",
-                    "date": "Tuesday, December 22, 2026",
-                    "time": "10:00 PM"
-                }
-            ],
-            "raids": [
-                {
-                    "name": "Ho-Oh",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_250_00.png",
-                    "shiny_available": true
-                }
-            ],
-            "shinies": [
-                "Ho-Oh"
-            ]
-        }
-    },
-    {
-        "eventID": "mega-skarmory-in-mega-raids-december-2026",
-        "title": "Mega Skarmory in Mega Raids",
-        "type": "",
-        "category": "current",
-        "image": "https://cdn.leekduck.com/assets/img/events/mega-default.jpg",
-        "link": "https://leekduck.com/events/mega-skarmory-in-mega-raids-december-2026/",
-        "start": "2026-12-16T06:00:00",
-        "end": "2026-12-22T22:00:00",
-        "extraData": {
-            "description": [
-                "Mega Skarmory will be in Mega Raids from December 16, 2026 at 6 am to December 22, 2026 at 10 pm local time.",
-                "Raid bosses change at 6:00 a.m. local time."
-            ],
-            "schedule": [
-                {
-                    "label": "Starts",
-                    "date": "Wednesday, December 16, 2026",
-                    "time": "6:00 AM"
-                },
-                {
-                    "label": "Ends",
-                    "date": "Tuesday, December 22, 2026",
-                    "time": "10:00 PM"
-                }
-            ],
-            "raids": [
-                {
-                    "name": "Mega Skarmory",
-                    "tier": "",
-                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/Mega Skarmory.png",
-                    "shiny_available": true
-                }
-            ],
-            "shinies": [
-                "Skarmory",
-                "Mega Skarmory"
-            ]
-        }
-    },
-    {
         "eventID": "raidhour20261223",
         "title": "Lugia Raid Hour",
         "type": "",
@@ -428,7 +348,7 @@
         "extraData": {
             "description": [
                 "Log in to Pokémon GO on Friday, December 25, 2026 , to receive the Holiday Gift Timed Research announced in the in-game news.",
-                "Complete the research and claim your rewards by Monday, December 28, 2026, at 8:00 p.m. local time ."
+                "All five tasks are already complete. Claim the five rewards to unlock an encounter with Rolycoly. Claim all rewards by Monday, December 28, 2026, at 8:00 p.m. local time ."
             ],
             "schedule": [
                 {

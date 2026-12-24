@@ -1,7 +1,18 @@
 [
     {
+        "dexNr": 225,
+        "spawnRate": 10.71,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 735,
+                "max": 938
+            }
+        }
+    },
+    {
         "dexNr": 459,
-        "spawnRate": 8.94,
+        "spawnRate": 8.2,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -12,7 +23,7 @@
     },
     {
         "dexNr": 582,
-        "spawnRate": 8.65,
+        "spawnRate": 7.93,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -23,7 +34,7 @@
     },
     {
         "dexNr": 554,
-        "spawnRate": 8.58,
+        "spawnRate": 7.85,
         "canBeShiny": true,
         "name": "Galarian Darumaka",
         "types": [
@@ -39,7 +50,7 @@
     },
     {
         "dexNr": 712,
-        "spawnRate": 8.54,
+        "spawnRate": 7.85,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -50,7 +61,7 @@
     },
     {
         "dexNr": 361,
-        "spawnRate": 6.26,
+        "spawnRate": 5.74,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -61,7 +72,7 @@
     },
     {
         "dexNr": 615,
-        "spawnRate": 6.02,
+        "spawnRate": 5.52,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -71,19 +82,8 @@
         }
     },
     {
-        "dexNr": 225,
-        "spawnRate": 2.7,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 735,
-                "max": 938
-            }
-        }
-    },
-    {
         "dexNr": 194,
-        "spawnRate": 1.23,
+        "spawnRate": 1.13,
         "canBeShiny": true,
         "name": "Paldean Wooper",
         "types": [
@@ -100,7 +100,7 @@
     },
     {
         "dexNr": 114,
-        "spawnRate": 1.14,
+        "spawnRate": 1.05,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -111,7 +111,7 @@
     },
     {
         "dexNr": 543,
-        "spawnRate": 0.78,
+        "spawnRate": 0.72,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -122,7 +122,7 @@
     },
     {
         "dexNr": 506,
-        "spawnRate": 0.75,
+        "spawnRate": 0.69,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -133,7 +133,7 @@
     },
     {
         "dexNr": 540,
-        "spawnRate": 0.68,
+        "spawnRate": 0.63,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -144,7 +144,7 @@
     },
     {
         "dexNr": 931,
-        "spawnRate": 0.63,
+        "spawnRate": 0.58,
         "canBeShiny": false,
         "combatPower": {
             "normal": {
@@ -155,7 +155,7 @@
     },
     {
         "dexNr": 261,
-        "spawnRate": 0.61,
+        "spawnRate": 0.56,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -165,19 +165,8 @@
         }
     },
     {
-        "dexNr": 434,
-        "spawnRate": 0.55,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 777,
-                "max": 987
-            }
-        }
-    },
-    {
         "dexNr": 682,
-        "spawnRate": 0.55,
+        "spawnRate": 0.5,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -187,8 +176,19 @@
         }
     },
     {
+        "dexNr": 434,
+        "spawnRate": 0.5,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 777,
+                "max": 987
+            }
+        }
+    },
+    {
         "dexNr": 333,
-        "spawnRate": 0.53,
+        "spawnRate": 0.49,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -199,7 +199,7 @@
     },
     {
         "dexNr": 265,
-        "spawnRate": 0.5,
+        "spawnRate": 0.46,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -210,7 +210,7 @@
     },
     {
         "dexNr": 296,
-        "spawnRate": 0.49,
+        "spawnRate": 0.45,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -221,7 +221,7 @@
     },
     {
         "dexNr": 422,
-        "spawnRate": 0.49,
+        "spawnRate": 0.45,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -232,7 +232,7 @@
     },
     {
         "dexNr": 759,
-        "spawnRate": 0.47,
+        "spawnRate": 0.43,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -243,7 +243,7 @@
     },
     {
         "dexNr": 338,
-        "spawnRate": 0.46,
+        "spawnRate": 0.43,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -254,7 +254,7 @@
     },
     {
         "dexNr": 501,
-        "spawnRate": 0.46,
+        "spawnRate": 0.42,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -264,30 +264,8 @@
         }
     },
     {
-        "dexNr": 193,
-        "spawnRate": 0.45,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1020,
-                "max": 1260
-            }
-        }
-    },
-    {
-        "dexNr": 539,
-        "spawnRate": 0.45,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2058,
-                "max": 2389
-            }
-        }
-    },
-    {
         "dexNr": 111,
-        "spawnRate": 0.45,
+        "spawnRate": 0.42,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -297,8 +275,30 @@
         }
     },
     {
+        "dexNr": 539,
+        "spawnRate": 0.42,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2058,
+                "max": 2389
+            }
+        }
+    },
+    {
+        "dexNr": 193,
+        "spawnRate": 0.42,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1020,
+                "max": 1260
+            }
+        }
+    },
+    {
         "dexNr": 513,
-        "spawnRate": 0.45,
+        "spawnRate": 0.41,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -309,7 +309,7 @@
     },
     {
         "dexNr": 631,
-        "spawnRate": 0.45,
+        "spawnRate": 0.41,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -320,7 +320,7 @@
     },
     {
         "dexNr": 81,
-        "spawnRate": 0.45,
+        "spawnRate": 0.41,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -331,7 +331,7 @@
     },
     {
         "dexNr": 102,
-        "spawnRate": 0.44,
+        "spawnRate": 0.41,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -341,19 +341,8 @@
         }
     },
     {
-        "dexNr": 177,
-        "spawnRate": 0.44,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 741,
-                "max": 945
-            }
-        }
-    },
-    {
         "dexNr": 309,
-        "spawnRate": 0.44,
+        "spawnRate": 0.4,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -363,8 +352,19 @@
         }
     },
     {
+        "dexNr": 177,
+        "spawnRate": 0.4,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 741,
+                "max": 945
+            }
+        }
+    },
+    {
         "dexNr": 915,
-        "spawnRate": 0.44,
+        "spawnRate": 0.4,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -374,30 +374,8 @@
         }
     },
     {
-        "dexNr": 60,
-        "spawnRate": 0.43,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 536,
-                "max": 710
-            }
-        }
-    },
-    {
-        "dexNr": 736,
-        "spawnRate": 0.43,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 652,
-                "max": 843
-            }
-        }
-    },
-    {
         "dexNr": 16,
-        "spawnRate": 0.43,
+        "spawnRate": 0.4,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -407,8 +385,30 @@
         }
     },
     {
+        "dexNr": 736,
+        "spawnRate": 0.4,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 652,
+                "max": 843
+            }
+        }
+    },
+    {
+        "dexNr": 60,
+        "spawnRate": 0.4,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 536,
+                "max": 710
+            }
+        }
+    },
+    {
         "dexNr": 322,
-        "spawnRate": 0.43,
+        "spawnRate": 0.39,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -419,7 +419,7 @@
     },
     {
         "dexNr": 10,
-        "spawnRate": 0.42,
+        "spawnRate": 0.39,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -430,7 +430,7 @@
     },
     {
         "dexNr": 316,
-        "spawnRate": 0.42,
+        "spawnRate": 0.38,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -440,19 +440,8 @@
         }
     },
     {
-        "dexNr": 572,
-        "spawnRate": 0.41,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 567,
-                "max": 748
-            }
-        }
-    },
-    {
         "dexNr": 43,
-        "spawnRate": 0.41,
+        "spawnRate": 0.38,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -462,8 +451,19 @@
         }
     },
     {
+        "dexNr": 572,
+        "spawnRate": 0.38,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 567,
+                "max": 748
+            }
+        }
+    },
+    {
         "dexNr": 667,
-        "spawnRate": 0.41,
+        "spawnRate": 0.38,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -474,7 +474,7 @@
     },
     {
         "dexNr": 32,
-        "spawnRate": 0.4,
+        "spawnRate": 0.37,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -485,7 +485,7 @@
     },
     {
         "dexNr": 283,
-        "spawnRate": 0.4,
+        "spawnRate": 0.36,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -496,7 +496,7 @@
     },
     {
         "dexNr": 29,
-        "spawnRate": 0.39,
+        "spawnRate": 0.36,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -507,7 +507,7 @@
     },
     {
         "dexNr": 96,
-        "spawnRate": 0.39,
+        "spawnRate": 0.36,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -517,19 +517,8 @@
         }
     },
     {
-        "dexNr": 522,
-        "spawnRate": 0.39,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 571,
-                "max": 756
-            }
-        }
-    },
-    {
         "dexNr": 529,
-        "spawnRate": 0.39,
+        "spawnRate": 0.36,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -539,19 +528,19 @@
         }
     },
     {
-        "dexNr": 276,
-        "spawnRate": 0.39,
+        "dexNr": 522,
+        "spawnRate": 0.36,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 485,
-                "max": 656
+                "min": 571,
+                "max": 756
             }
         }
     },
     {
         "dexNr": 66,
-        "spawnRate": 0.39,
+        "spawnRate": 0.35,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -561,8 +550,19 @@
         }
     },
     {
+        "dexNr": 276,
+        "spawnRate": 0.35,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 485,
+                "max": 656
+            }
+        }
+    },
+    {
         "dexNr": 769,
-        "spawnRate": 0.37,
+        "spawnRate": 0.34,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -573,7 +573,7 @@
     },
     {
         "dexNr": 399,
-        "spawnRate": 0.37,
+        "spawnRate": 0.34,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -584,7 +584,7 @@
     },
     {
         "dexNr": 669,
-        "spawnRate": 0.37,
+        "spawnRate": 0.34,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -595,7 +595,7 @@
     },
     {
         "dexNr": 133,
-        "spawnRate": 0.36,
+        "spawnRate": 0.33,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -606,7 +606,7 @@
     },
     {
         "dexNr": 325,
-        "spawnRate": 0.36,
+        "spawnRate": 0.33,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -617,7 +617,7 @@
     },
     {
         "dexNr": 54,
-        "spawnRate": 0.36,
+        "spawnRate": 0.33,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -628,7 +628,7 @@
     },
     {
         "dexNr": 813,
-        "spawnRate": 0.36,
+        "spawnRate": 0.33,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -638,19 +638,8 @@
         }
     },
     {
-        "dexNr": 63,
-        "spawnRate": 0.36,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 911,
-                "max": 1150
-            }
-        }
-    },
-    {
         "dexNr": 228,
-        "spawnRate": 0.36,
+        "spawnRate": 0.33,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -660,8 +649,19 @@
         }
     },
     {
+        "dexNr": 63,
+        "spawnRate": 0.33,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 911,
+                "max": 1150
+            }
+        }
+    },
+    {
         "dexNr": 587,
-        "spawnRate": 0.35,
+        "spawnRate": 0.32,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -672,7 +672,7 @@
     },
     {
         "dexNr": 209,
-        "spawnRate": 0.35,
+        "spawnRate": 0.32,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -683,7 +683,7 @@
     },
     {
         "dexNr": 206,
-        "spawnRate": 0.34,
+        "spawnRate": 0.31,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -694,7 +694,7 @@
     },
     {
         "dexNr": 415,
-        "spawnRate": 0.34,
+        "spawnRate": 0.31,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -705,7 +705,7 @@
     },
     {
         "dexNr": 498,
-        "spawnRate": 0.34,
+        "spawnRate": 0.31,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -716,7 +716,7 @@
     },
     {
         "dexNr": 816,
-        "spawnRate": 0.34,
+        "spawnRate": 0.31,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -727,7 +727,7 @@
     },
     {
         "dexNr": 831,
-        "spawnRate": 0.34,
+        "spawnRate": 0.31,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -738,7 +738,7 @@
     },
     {
         "dexNr": 200,
-        "spawnRate": 0.33,
+        "spawnRate": 0.31,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -749,7 +749,7 @@
     },
     {
         "dexNr": 35,
-        "spawnRate": 0.33,
+        "spawnRate": 0.31,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -760,7 +760,7 @@
     },
     {
         "dexNr": 741,
-        "spawnRate": 0.31,
+        "spawnRate": 0.28,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -771,7 +771,7 @@
     },
     {
         "dexNr": 535,
-        "spawnRate": 0.31,
+        "spawnRate": 0.28,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -782,7 +782,7 @@
     },
     {
         "dexNr": 821,
-        "spawnRate": 0.29,
+        "spawnRate": 0.27,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -793,7 +793,7 @@
     },
     {
         "dexNr": 427,
-        "spawnRate": 0.29,
+        "spawnRate": 0.27,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -804,7 +804,7 @@
     },
     {
         "dexNr": 179,
-        "spawnRate": 0.29,
+        "spawnRate": 0.26,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -815,7 +815,7 @@
     },
     {
         "dexNr": 335,
-        "spawnRate": 0.28,
+        "spawnRate": 0.26,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -826,7 +826,7 @@
     },
     {
         "dexNr": 912,
-        "spawnRate": 0.26,
+        "spawnRate": 0.24,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -837,7 +837,7 @@
     },
     {
         "dexNr": 835,
-        "spawnRate": 0.26,
+        "spawnRate": 0.23,
         "canBeShiny": false,
         "combatPower": {
             "normal": {
@@ -848,7 +848,7 @@
     },
     {
         "dexNr": 616,
-        "spawnRate": 0.25,
+        "spawnRate": 0.23,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -859,7 +859,7 @@
     },
     {
         "dexNr": 928,
-        "spawnRate": 0.25,
+        "spawnRate": 0.23,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -870,7 +870,7 @@
     },
     {
         "dexNr": 519,
-        "spawnRate": 0.25,
+        "spawnRate": 0.23,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -881,7 +881,7 @@
     },
     {
         "dexNr": 504,
-        "spawnRate": 0.25,
+        "spawnRate": 0.23,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -892,7 +892,7 @@
     },
     {
         "dexNr": 263,
-        "spawnRate": 0.25,
+        "spawnRate": 0.23,
         "canBeShiny": true,
         "name": "Galarian Zigzagoon",
         "types": [
@@ -909,7 +909,7 @@
     },
     {
         "dexNr": 495,
-        "spawnRate": 0.25,
+        "spawnRate": 0.23,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -920,7 +920,7 @@
     },
     {
         "dexNr": 263,
-        "spawnRate": 0.25,
+        "spawnRate": 0.23,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -931,7 +931,7 @@
     },
     {
         "dexNr": 906,
-        "spawnRate": 0.24,
+        "spawnRate": 0.22,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -942,7 +942,7 @@
     },
     {
         "dexNr": 152,
-        "spawnRate": 0.24,
+        "spawnRate": 0.22,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -953,7 +953,7 @@
     },
     {
         "dexNr": 659,
-        "spawnRate": 0.24,
+        "spawnRate": 0.22,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -964,7 +964,7 @@
     },
     {
         "dexNr": 909,
-        "spawnRate": 0.24,
+        "spawnRate": 0.22,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -975,7 +975,7 @@
     },
     {
         "dexNr": 731,
-        "spawnRate": 0.24,
+        "spawnRate": 0.22,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -986,7 +986,7 @@
     },
     {
         "dexNr": 387,
-        "spawnRate": 0.24,
+        "spawnRate": 0.22,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -997,7 +997,7 @@
     },
     {
         "dexNr": 155,
-        "spawnRate": 0.23,
+        "spawnRate": 0.21,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1008,7 +1008,7 @@
     },
     {
         "dexNr": 418,
-        "spawnRate": 0.23,
+        "spawnRate": 0.21,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1019,7 +1019,7 @@
     },
     {
         "dexNr": 829,
-        "spawnRate": 0.22,
+        "spawnRate": 0.2,
         "canBeShiny": false,
         "combatPower": {
             "normal": {
@@ -1030,7 +1030,7 @@
     },
     {
         "dexNr": 198,
-        "spawnRate": 0.21,
+        "spawnRate": 0.2,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1041,7 +1041,7 @@
     },
     {
         "dexNr": 456,
-        "spawnRate": 0.21,
+        "spawnRate": 0.19,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1052,7 +1052,7 @@
     },
     {
         "dexNr": 258,
-        "spawnRate": 0.21,
+        "spawnRate": 0.19,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1063,7 +1063,7 @@
     },
     {
         "dexNr": 742,
-        "spawnRate": 0.21,
+        "spawnRate": 0.19,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1074,7 +1074,7 @@
     },
     {
         "dexNr": 158,
-        "spawnRate": 0.21,
+        "spawnRate": 0.19,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1085,7 +1085,7 @@
     },
     {
         "dexNr": 580,
-        "spawnRate": 0.2,
+        "spawnRate": 0.18,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1096,7 +1096,7 @@
     },
     {
         "dexNr": 161,
-        "spawnRate": 0.19,
+        "spawnRate": 0.18,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1106,19 +1106,8 @@
         }
     },
     {
-        "dexNr": 819,
-        "spawnRate": 0.19,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 618,
-                "max": 809
-            }
-        }
-    },
-    {
         "dexNr": 7,
-        "spawnRate": 0.19,
+        "spawnRate": 0.17,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1128,8 +1117,19 @@
         }
     },
     {
+        "dexNr": 819,
+        "spawnRate": 0.17,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 618,
+                "max": 809
+            }
+        }
+    },
+    {
         "dexNr": 313,
-        "spawnRate": 0.19,
+        "spawnRate": 0.17,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1139,19 +1139,8 @@
         }
     },
     {
-        "dexNr": 661,
-        "spawnRate": 0.19,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 514,
-                "max": 686
-            }
-        }
-    },
-    {
         "dexNr": 684,
-        "spawnRate": 0.19,
+        "spawnRate": 0.17,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1161,19 +1150,19 @@
         }
     },
     {
-        "dexNr": 122,
-        "spawnRate": 0.19,
+        "dexNr": 661,
+        "spawnRate": 0.17,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1612,
-                "max": 1909
+                "min": 514,
+                "max": 686
             }
         }
     },
     {
         "dexNr": 921,
-        "spawnRate": 0.18,
+        "spawnRate": 0.17,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1183,8 +1172,19 @@
         }
     },
     {
+        "dexNr": 122,
+        "spawnRate": 0.17,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1612,
+                "max": 1909
+            }
+        }
+    },
+    {
         "dexNr": 252,
-        "spawnRate": 0.18,
+        "spawnRate": 0.17,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1195,7 +1195,7 @@
     },
     {
         "dexNr": 919,
-        "spawnRate": 0.18,
+        "spawnRate": 0.17,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1206,7 +1206,7 @@
     },
     {
         "dexNr": 710,
-        "spawnRate": 0.18,
+        "spawnRate": 0.16,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1217,7 +1217,7 @@
     },
     {
         "dexNr": 315,
-        "spawnRate": 0.17,
+        "spawnRate": 0.15,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1228,7 +1228,7 @@
     },
     {
         "dexNr": 396,
-        "spawnRate": 0.17,
+        "spawnRate": 0.15,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1239,7 +1239,7 @@
     },
     {
         "dexNr": 431,
-        "spawnRate": 0.16,
+        "spawnRate": 0.15,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1250,7 +1250,7 @@
     },
     {
         "dexNr": 574,
-        "spawnRate": 0.16,
+        "spawnRate": 0.15,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1261,7 +1261,7 @@
     },
     {
         "dexNr": 183,
-        "spawnRate": 0.16,
+        "spawnRate": 0.15,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1272,7 +1272,7 @@
     },
     {
         "dexNr": 767,
-        "spawnRate": 0.16,
+        "spawnRate": 0.14,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1282,19 +1282,8 @@
         }
     },
     {
-        "dexNr": 827,
-        "spawnRate": 0.15,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 451,
-                "max": 612
-            }
-        }
-    },
-    {
         "dexNr": 618,
-        "spawnRate": 0.15,
+        "spawnRate": 0.14,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1304,8 +1293,19 @@
         }
     },
     {
+        "dexNr": 827,
+        "spawnRate": 0.14,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 451,
+                "max": 612
+            }
+        }
+    },
+    {
         "dexNr": 453,
-        "spawnRate": 0.15,
+        "spawnRate": 0.14,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1316,7 +1316,7 @@
     },
     {
         "dexNr": 393,
-        "spawnRate": 0.15,
+        "spawnRate": 0.14,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1327,7 +1327,7 @@
     },
     {
         "dexNr": 84,
-        "spawnRate": 0.15,
+        "spawnRate": 0.14,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1338,7 +1338,7 @@
     },
     {
         "dexNr": 694,
-        "spawnRate": 0.15,
+        "spawnRate": 0.14,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1349,7 +1349,7 @@
     },
     {
         "dexNr": 926,
-        "spawnRate": 0.15,
+        "spawnRate": 0.14,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1360,7 +1360,7 @@
     },
     {
         "dexNr": 273,
-        "spawnRate": 0.15,
+        "spawnRate": 0.13,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1371,7 +1371,7 @@
     },
     {
         "dexNr": 546,
-        "spawnRate": 0.14,
+        "spawnRate": 0.13,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1381,19 +1381,8 @@
         }
     },
     {
-        "dexNr": 187,
-        "spawnRate": 0.14,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 366,
-                "max": 514
-            }
-        }
-    },
-    {
         "dexNr": 13,
-        "spawnRate": 0.14,
+        "spawnRate": 0.13,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1403,8 +1392,19 @@
         }
     },
     {
+        "dexNr": 187,
+        "spawnRate": 0.13,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 366,
+                "max": 514
+            }
+        }
+    },
+    {
         "dexNr": 588,
-        "spawnRate": 0.14,
+        "spawnRate": 0.13,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1415,7 +1415,7 @@
     },
     {
         "dexNr": 194,
-        "spawnRate": 0.14,
+        "spawnRate": 0.13,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1426,7 +1426,7 @@
     },
     {
         "dexNr": 280,
-        "spawnRate": 0.14,
+        "spawnRate": 0.13,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1437,7 +1437,7 @@
     },
     {
         "dexNr": 585,
-        "spawnRate": 0.13,
+        "spawnRate": 0.12,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1448,7 +1448,7 @@
     },
     {
         "dexNr": 557,
-        "spawnRate": 0.13,
+        "spawnRate": 0.12,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1459,7 +1459,7 @@
     },
     {
         "dexNr": 339,
-        "spawnRate": 0.13,
+        "spawnRate": 0.12,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1470,7 +1470,7 @@
     },
     {
         "dexNr": 856,
-        "spawnRate": 0.13,
+        "spawnRate": 0.12,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1480,19 +1480,8 @@
         }
     },
     {
-        "dexNr": 311,
-        "spawnRate": 0.12,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1264,
-                "max": 1524
-            }
-        }
-    },
-    {
         "dexNr": 312,
-        "spawnRate": 0.12,
+        "spawnRate": 0.11,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1502,8 +1491,19 @@
         }
     },
     {
+        "dexNr": 311,
+        "spawnRate": 0.11,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1264,
+                "max": 1524
+            }
+        }
+    },
+    {
         "dexNr": 602,
-        "spawnRate": 0.12,
+        "spawnRate": 0.11,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1514,7 +1514,7 @@
     },
     {
         "dexNr": 129,
-        "spawnRate": 0.12,
+        "spawnRate": 0.11,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1525,7 +1525,7 @@
     },
     {
         "dexNr": 21,
-        "spawnRate": 0.12,
+        "spawnRate": 0.11,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1535,19 +1535,8 @@
         }
     },
     {
-        "dexNr": 517,
-        "spawnRate": 0.12,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 771,
-                "max": 981
-            }
-        }
-    },
-    {
         "dexNr": 19,
-        "spawnRate": 0.12,
+        "spawnRate": 0.11,
         "canBeShiny": true,
         "name": "Alolan Rattata",
         "types": [
@@ -1563,8 +1552,19 @@
         }
     },
     {
+        "dexNr": 517,
+        "spawnRate": 0.11,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 771,
+                "max": 981
+            }
+        }
+    },
+    {
         "dexNr": 69,
-        "spawnRate": 0.12,
+        "spawnRate": 0.11,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1574,24 +1574,24 @@
         }
     },
     {
-        "dexNr": 191,
-        "spawnRate": 0.12,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 220,
-                "max": 339
-            }
-        }
-    },
-    {
         "dexNr": 318,
-        "spawnRate": 0.12,
+        "spawnRate": 0.11,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
                 "min": 646,
                 "max": 875
+            }
+        }
+    },
+    {
+        "dexNr": 191,
+        "spawnRate": 0.11,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 220,
+                "max": 339
             }
         }
     },
@@ -1607,19 +1607,8 @@
         }
     },
     {
-        "dexNr": 559,
-        "spawnRate": 0.11,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 950,
-                "max": 1176
-            }
-        }
-    },
-    {
         "dexNr": 672,
-        "spawnRate": 0.11,
+        "spawnRate": 0.1,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1629,8 +1618,19 @@
         }
     },
     {
+        "dexNr": 559,
+        "spawnRate": 0.1,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 950,
+                "max": 1176
+            }
+        }
+    },
+    {
         "dexNr": 850,
-        "spawnRate": 0.11,
+        "spawnRate": 0.1,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1641,7 +1641,7 @@
     },
     {
         "dexNr": 270,
-        "spawnRate": 0.11,
+        "spawnRate": 0.1,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1652,7 +1652,7 @@
     },
     {
         "dexNr": 203,
-        "spawnRate": 0.11,
+        "spawnRate": 0.1,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1663,7 +1663,7 @@
     },
     {
         "dexNr": 163,
-        "spawnRate": 0.11,
+        "spawnRate": 0.1,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1685,7 +1685,7 @@
     },
     {
         "dexNr": 165,
-        "spawnRate": 0.1,
+        "spawnRate": 0.09,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1696,7 +1696,7 @@
     },
     {
         "dexNr": 23,
-        "spawnRate": 0.1,
+        "spawnRate": 0.09,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1707,7 +1707,7 @@
     },
     {
         "dexNr": 185,
-        "spawnRate": 0.1,
+        "spawnRate": 0.09,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1718,7 +1718,7 @@
     },
     {
         "dexNr": 761,
-        "spawnRate": 0.1,
+        "spawnRate": 0.09,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1729,7 +1729,7 @@
     },
     {
         "dexNr": 810,
-        "spawnRate": 0.1,
+        "spawnRate": 0.09,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1761,19 +1761,8 @@
         }
     },
     {
-        "dexNr": 143,
-        "spawnRate": 0.09,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2402,
-                "max": 2765
-            }
-        }
-    },
-    {
         "dexNr": 722,
-        "spawnRate": 0.09,
+        "spawnRate": 0.08,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1783,8 +1772,19 @@
         }
     },
     {
+        "dexNr": 143,
+        "spawnRate": 0.08,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2402,
+                "max": 2765
+            }
+        }
+    },
+    {
         "dexNr": 56,
-        "spawnRate": 0.09,
+        "spawnRate": 0.08,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1795,7 +1795,7 @@
     },
     {
         "dexNr": 971,
-        "spawnRate": 0.09,
+        "spawnRate": 0.08,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1806,7 +1806,7 @@
     },
     {
         "dexNr": 104,
-        "spawnRate": 0.09,
+        "spawnRate": 0.08,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1816,19 +1816,8 @@
         }
     },
     {
-        "dexNr": 255,
-        "spawnRate": 0.09,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 734,
-                "max": 937
-            }
-        }
-    },
-    {
         "dexNr": 39,
-        "spawnRate": 0.09,
+        "spawnRate": 0.08,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1838,13 +1827,13 @@
         }
     },
     {
-        "dexNr": 25,
+        "dexNr": 255,
         "spawnRate": 0.08,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 618,
-                "max": 804
+                "min": 734,
+                "max": 937
             }
         }
     },
@@ -1856,6 +1845,17 @@
             "normal": {
                 "min": 815,
                 "max": 1034
+            }
+        }
+    },
+    {
+        "dexNr": 25,
+        "spawnRate": 0.08,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 618,
+                "max": 804
             }
         }
     },
@@ -1893,19 +1893,8 @@
         }
     },
     {
-        "dexNr": 285,
-        "spawnRate": 0.08,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 517,
-                "max": 694
-            }
-        }
-    },
-    {
         "dexNr": 355,
-        "spawnRate": 0.08,
+        "spawnRate": 0.07,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1915,8 +1904,19 @@
         }
     },
     {
+        "dexNr": 285,
+        "spawnRate": 0.07,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 517,
+                "max": 694
+            }
+        }
+    },
+    {
         "dexNr": 686,
-        "spawnRate": 0.08,
+        "spawnRate": 0.07,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1927,7 +1927,7 @@
     },
     {
         "dexNr": 19,
-        "spawnRate": 0.08,
+        "spawnRate": 0.07,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1938,7 +1938,7 @@
     },
     {
         "dexNr": 52,
-        "spawnRate": 0.08,
+        "spawnRate": 0.07,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1949,7 +1949,7 @@
     },
     {
         "dexNr": 595,
-        "spawnRate": 0.08,
+        "spawnRate": 0.07,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1959,30 +1959,8 @@
         }
     },
     {
-        "dexNr": 223,
-        "spawnRate": 0.08,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 595,
-                "max": 782
-            }
-        }
-    },
-    {
-        "dexNr": 509,
-        "spawnRate": 0.08,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 493,
-                "max": 661
-            }
-        }
-    },
-    {
         "dexNr": 46,
-        "spawnRate": 0.08,
+        "spawnRate": 0.07,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -1992,8 +1970,30 @@
         }
     },
     {
+        "dexNr": 509,
+        "spawnRate": 0.07,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 493,
+                "max": 661
+            }
+        }
+    },
+    {
+        "dexNr": 223,
+        "spawnRate": 0.07,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 595,
+                "max": 782
+            }
+        }
+    },
+    {
         "dexNr": 48,
-        "spawnRate": 0.08,
+        "spawnRate": 0.07,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2004,23 +2004,12 @@
     },
     {
         "dexNr": 237,
-        "spawnRate": 0.08,
+        "spawnRate": 0.07,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
                 "min": 1559,
                 "max": 1848
-            }
-        }
-    },
-    {
-        "dexNr": 725,
-        "spawnRate": 0.07,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 689,
-                "max": 887
             }
         }
     },
@@ -2032,6 +2021,17 @@
             "normal": {
                 "min": 346,
                 "max": 489
+            }
+        }
+    },
+    {
+        "dexNr": 725,
+        "spawnRate": 0.07,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 689,
+                "max": 887
             }
         }
     },
@@ -2048,7 +2048,7 @@
     },
     {
         "dexNr": 79,
-        "spawnRate": 0.07,
+        "spawnRate": 0.06,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2059,7 +2059,7 @@
     },
     {
         "dexNr": 278,
-        "spawnRate": 0.07,
+        "spawnRate": 0.06,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2070,7 +2070,7 @@
     },
     {
         "dexNr": 58,
-        "spawnRate": 0.07,
+        "spawnRate": 0.06,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2080,19 +2080,8 @@
         }
     },
     {
-        "dexNr": 107,
-        "spawnRate": 0.07,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1697,
-                "max": 1999
-            }
-        }
-    },
-    {
         "dexNr": 287,
-        "spawnRate": 0.07,
+        "spawnRate": 0.06,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2102,8 +2091,19 @@
         }
     },
     {
+        "dexNr": 107,
+        "spawnRate": 0.06,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1697,
+                "max": 1999
+            }
+        }
+    },
+    {
         "dexNr": 425,
-        "spawnRate": 0.07,
+        "spawnRate": 0.06,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2113,24 +2113,24 @@
         }
     },
     {
-        "dexNr": 216,
-        "spawnRate": 0.07,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 912,
-                "max": 1138
-            }
-        }
-    },
-    {
         "dexNr": 300,
-        "spawnRate": 0.07,
+        "spawnRate": 0.06,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
                 "min": 467,
                 "max": 633
+            }
+        }
+    },
+    {
+        "dexNr": 216,
+        "spawnRate": 0.06,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 912,
+                "max": 1138
             }
         }
     },
@@ -2191,7 +2191,7 @@
     },
     {
         "dexNr": 420,
-        "spawnRate": 0.06,
+        "spawnRate": 0.05,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2202,7 +2202,7 @@
     },
     {
         "dexNr": 938,
-        "spawnRate": 0.06,
+        "spawnRate": 0.05,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2213,7 +2213,7 @@
     },
     {
         "dexNr": 299,
-        "spawnRate": 0.06,
+        "spawnRate": 0.05,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2224,7 +2224,7 @@
     },
     {
         "dexNr": 52,
-        "spawnRate": 0.06,
+        "spawnRate": 0.05,
         "canBeShiny": true,
         "name": "Galarian Meowth",
         "types": [
@@ -2240,7 +2240,7 @@
     },
     {
         "dexNr": 123,
-        "spawnRate": 0.06,
+        "spawnRate": 0.05,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2251,23 +2251,12 @@
     },
     {
         "dexNr": 824,
-        "spawnRate": 0.06,
+        "spawnRate": 0.05,
         "canBeShiny": false,
         "combatPower": {
             "normal": {
                 "min": 194,
                 "max": 307
-            }
-        }
-    },
-    {
-        "dexNr": 307,
-        "spawnRate": 0.05,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 436,
-                "max": 594
             }
         }
     },
@@ -2279,6 +2268,17 @@
             "normal": {
                 "min": 781,
                 "max": 987
+            }
+        }
+    },
+    {
+        "dexNr": 307,
+        "spawnRate": 0.05,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 436,
+                "max": 594
             }
         }
     },
@@ -2338,6 +2338,17 @@
         }
     },
     {
+        "dexNr": 127,
+        "spawnRate": 0.05,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2194,
+                "max": 2536
+            }
+        }
+    },
+    {
         "dexNr": 100,
         "spawnRate": 0.05,
         "canBeShiny": true,
@@ -2355,13 +2366,13 @@
         }
     },
     {
-        "dexNr": 127,
+        "dexNr": 50,
         "spawnRate": 0.05,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 2194,
-                "max": 2536
+                "min": 421,
+                "max": 579
             }
         }
     },
@@ -2373,17 +2384,6 @@
             "normal": {
                 "min": 889,
                 "max": 1108
-            }
-        }
-    },
-    {
-        "dexNr": 50,
-        "spawnRate": 0.05,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 421,
-                "max": 579
             }
         }
     },
@@ -2415,19 +2415,8 @@
         }
     },
     {
-        "dexNr": 590,
-        "spawnRate": 0.05,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 645,
-                "max": 839
-            }
-        }
-    },
-    {
         "dexNr": 88,
-        "spawnRate": 0.05,
+        "spawnRate": 0.04,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2437,8 +2426,19 @@
         }
     },
     {
+        "dexNr": 590,
+        "spawnRate": 0.04,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 645,
+                "max": 839
+            }
+        }
+    },
+    {
         "dexNr": 77,
-        "spawnRate": 0.05,
+        "spawnRate": 0.04,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2449,7 +2449,7 @@
     },
     {
         "dexNr": 618,
-        "spawnRate": 0.05,
+        "spawnRate": 0.04,
         "canBeShiny": true,
         "name": "Galarian Stunfisk",
         "types": [
@@ -2466,7 +2466,7 @@
     },
     {
         "dexNr": 124,
-        "spawnRate": 0.05,
+        "spawnRate": 0.04,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2477,7 +2477,7 @@
     },
     {
         "dexNr": 37,
-        "spawnRate": 0.05,
+        "spawnRate": 0.04,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2488,7 +2488,7 @@
     },
     {
         "dexNr": 859,
-        "spawnRate": 0.05,
+        "spawnRate": 0.04,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2499,7 +2499,7 @@
     },
     {
         "dexNr": 92,
-        "spawnRate": 0.05,
+        "spawnRate": 0.04,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2581,19 +2581,8 @@
         }
     },
     {
-        "dexNr": 451,
-        "spawnRate": 0.04,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 670,
-                "max": 865
-            }
-        }
-    },
-    {
         "dexNr": 176,
-        "spawnRate": 0.04,
+        "spawnRate": 0.03,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2603,8 +2592,19 @@
         }
     },
     {
+        "dexNr": 451,
+        "spawnRate": 0.03,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 670,
+                "max": 865
+            }
+        }
+    },
+    {
         "dexNr": 131,
-        "spawnRate": 0.04,
+        "spawnRate": 0.03,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2615,7 +2615,7 @@
     },
     {
         "dexNr": 775,
-        "spawnRate": 0.04,
+        "spawnRate": 0.03,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2626,7 +2626,7 @@
     },
     {
         "dexNr": 412,
-        "spawnRate": 0.04,
+        "spawnRate": 0.03,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2637,7 +2637,7 @@
     },
     {
         "dexNr": 113,
-        "spawnRate": 0.04,
+        "spawnRate": 0.03,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2648,23 +2648,12 @@
     },
     {
         "dexNr": 358,
-        "spawnRate": 0.04,
+        "spawnRate": 0.03,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
                 "min": 1643,
                 "max": 1937
-            }
-        }
-    },
-    {
-        "dexNr": 27,
-        "spawnRate": 0.03,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 864,
-                "max": 1081
             }
         }
     },
@@ -2680,6 +2669,17 @@
         }
     },
     {
+        "dexNr": 27,
+        "spawnRate": 0.03,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 864,
+                "max": 1081
+            }
+        }
+    },
+    {
         "dexNr": 213,
         "spawnRate": 0.03,
         "canBeShiny": true,
@@ -2691,28 +2691,6 @@
         }
     },
     {
-        "dexNr": 132,
-        "spawnRate": 0.03,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 537,
-                "max": 713
-            }
-        }
-    },
-    {
-        "dexNr": 351,
-        "spawnRate": 0.03,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1150,
-                "max": 1399
-            }
-        }
-    },
-    {
         "dexNr": 948,
         "spawnRate": 0.03,
         "canBeShiny": true,
@@ -2720,6 +2698,17 @@
             "normal": {
                 "min": 694,
                 "max": 892
+            }
+        }
+    },
+    {
+        "dexNr": 132,
+        "spawnRate": 0.03,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 537,
+                "max": 713
             }
         }
     },
@@ -2763,6 +2752,17 @@
             "normal": {
                 "min": 831,
                 "max": 1051
+            }
+        }
+    },
+    {
+        "dexNr": 351,
+        "spawnRate": 0.03,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1150,
+                "max": 1399
             }
         }
     },
@@ -2816,17 +2816,6 @@
         }
     },
     {
-        "dexNr": 613,
-        "spawnRate": 0.03,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 712,
-                "max": 916
-            }
-        }
-    },
-    {
         "dexNr": 619,
         "spawnRate": 0.03,
         "canBeShiny": true,
@@ -2834,6 +2823,17 @@
             "normal": {
                 "min": 959,
                 "max": 1190
+            }
+        }
+    },
+    {
+        "dexNr": 613,
+        "spawnRate": 0.03,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 712,
+                "max": 916
             }
         }
     },
@@ -2850,7 +2850,7 @@
     },
     {
         "dexNr": 777,
-        "spawnRate": 0.03,
+        "spawnRate": 0.02,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2861,7 +2861,7 @@
     },
     {
         "dexNr": 568,
-        "spawnRate": 0.03,
+        "spawnRate": 0.02,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2872,7 +2872,7 @@
     },
     {
         "dexNr": 973,
-        "spawnRate": 0.03,
+        "spawnRate": 0.02,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2883,7 +2883,7 @@
     },
     {
         "dexNr": 702,
-        "spawnRate": 0.03,
+        "spawnRate": 0.02,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -2981,6 +2981,22 @@
         }
     },
     {
+        "dexNr": 351,
+        "spawnRate": 0.02,
+        "canBeShiny": true,
+        "name": "Castform (Rainy)",
+        "types": [
+            "water"
+        ],
+        "asset_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10014.png",
+        "combatPower": {
+            "normal": {
+                "min": 1150,
+                "max": 1399
+            }
+        }
+    },
+    {
         "dexNr": 120,
         "spawnRate": 0.02,
         "canBeShiny": true,
@@ -3003,17 +3019,6 @@
         }
     },
     {
-        "dexNr": 86,
-        "spawnRate": 0.02,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 639,
-                "max": 833
-            }
-        }
-    },
-    {
         "dexNr": 58,
         "spawnRate": 0.02,
         "canBeShiny": true,
@@ -3031,13 +3036,13 @@
         }
     },
     {
-        "dexNr": 916,
+        "dexNr": 86,
         "spawnRate": 0.02,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1916,
-                "max": 2236
+                "min": 639,
+                "max": 833
             }
         }
     },
@@ -3053,29 +3058,24 @@
         }
     },
     {
-        "dexNr": 98,
+        "dexNr": 916,
         "spawnRate": 0.02,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1916,
+                "max": 2236
+            }
+        }
+    },
+    {
+        "dexNr": 98,
+        "spawnRate": 0.01,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
                 "min": 1089,
                 "max": 1338
-            }
-        }
-    },
-    {
-        "dexNr": 351,
-        "spawnRate": 0.01,
-        "canBeShiny": true,
-        "name": "Castform (Rainy)",
-        "types": [
-            "water"
-        ],
-        "asset_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10014.png",
-        "combatPower": {
-            "normal": {
-                "min": 1150,
-                "max": 1399
             }
         }
     },
@@ -3102,17 +3102,6 @@
         }
     },
     {
-        "dexNr": 167,
-        "spawnRate": 0.01,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 526,
-                "max": 700
-            }
-        }
-    },
-    {
         "dexNr": 90,
         "spawnRate": 0.01,
         "canBeShiny": true,
@@ -3120,6 +3109,17 @@
             "normal": {
                 "min": 726,
                 "max": 926
+            }
+        }
+    },
+    {
+        "dexNr": 167,
+        "spawnRate": 0.01,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 526,
+                "max": 700
             }
         }
     },
@@ -3235,17 +3235,6 @@
         }
     },
     {
-        "dexNr": 817,
-        "spawnRate": 0.01,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1351,
-                "max": 1624
-            }
-        }
-    },
-    {
         "dexNr": 507,
         "spawnRate": 0.01,
         "canBeShiny": true,
@@ -3253,6 +3242,17 @@
             "normal": {
                 "min": 1112,
                 "max": 1357
+            }
+        }
+    },
+    {
+        "dexNr": 817,
+        "spawnRate": 0.01,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1351,
+                "max": 1624
             }
         }
     },
@@ -3268,13 +3268,13 @@
         }
     },
     {
-        "dexNr": 670,
+        "dexNr": 400,
         "spawnRate": 0.01,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1073,
-                "max": 1313
+                "min": 1297,
+                "max": 1562
             }
         }
     },
@@ -3290,13 +3290,13 @@
         }
     },
     {
-        "dexNr": 400,
+        "dexNr": 670,
         "spawnRate": 0.01,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1297,
-                "max": 1562
+                "min": 1073,
+                "max": 1313
             }
         }
     },
@@ -3345,17 +3345,6 @@
         }
     },
     {
-        "dexNr": 496,
-        "spawnRate": 0.01,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1002,
-                "max": 1235
-            }
-        }
-    },
-    {
         "dexNr": 907,
         "spawnRate": 0.01,
         "canBeShiny": true,
@@ -3363,6 +3352,17 @@
             "normal": {
                 "min": 1187,
                 "max": 1439
+            }
+        }
+    },
+    {
+        "dexNr": 496,
+        "spawnRate": 0.01,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1002,
+                "max": 1235
             }
         }
     },
@@ -3378,17 +3378,6 @@
         }
     },
     {
-        "dexNr": 910,
-        "spawnRate": 0.01,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1387,
-                "max": 1660
-            }
-        }
-    },
-    {
         "dexNr": 822,
         "spawnRate": 0.01,
         "canBeShiny": true,
@@ -3396,6 +3385,17 @@
             "normal": {
                 "min": 941,
                 "max": 1169
+            }
+        }
+    },
+    {
+        "dexNr": 910,
+        "spawnRate": 0.01,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1387,
+                "max": 1660
             }
         }
     },
@@ -3433,17 +3433,6 @@
         }
     },
     {
-        "dexNr": 262,
-        "spawnRate": 0.01,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1379,
-                "max": 1651
-            }
-        }
-    },
-    {
         "dexNr": 520,
         "spawnRate": 0.01,
         "canBeShiny": true,
@@ -3455,6 +3444,17 @@
         }
     },
     {
+        "dexNr": 262,
+        "spawnRate": 0.01,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1379,
+                "max": 1651
+            }
+        }
+    },
+    {
         "dexNr": 156,
         "spawnRate": 0.01,
         "canBeShiny": true,
@@ -3462,6 +3462,17 @@
             "normal": {
                 "min": 1166,
                 "max": 1417
+            }
+        }
+    },
+    {
+        "dexNr": 660,
+        "spawnRate": 0.01,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1050,
+                "max": 1293
             }
         }
     },
@@ -3484,17 +3495,6 @@
             "normal": {
                 "min": 1263,
                 "max": 1523
-            }
-        }
-    },
-    {
-        "dexNr": 660,
-        "spawnRate": 0.01,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1050,
-                "max": 1293
             }
         }
     },
@@ -3543,17 +3543,6 @@
         }
     },
     {
-        "dexNr": 264,
-        "spawnRate": 0.01,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1173,
-                "max": 1425
-            }
-        }
-    },
-    {
         "dexNr": 832,
         "spawnRate": 0.01,
         "canBeShiny": true,
@@ -3561,17 +3550,6 @@
             "normal": {
                 "min": 1589,
                 "max": 1878
-            }
-        }
-    },
-    {
-        "dexNr": 253,
-        "spawnRate": 0.01,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1180,
-                "max": 1434
             }
         }
     },
@@ -3587,8 +3565,30 @@
         }
     },
     {
-        "dexNr": 419,
+        "dexNr": 264,
         "spawnRate": 0.01,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1173,
+                "max": 1425
+            }
+        }
+    },
+    {
+        "dexNr": 253,
+        "spawnRate": 0.01,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1180,
+                "max": 1434
+            }
+        }
+    },
+    {
+        "dexNr": 419,
+        "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -3598,8 +3598,19 @@
         }
     },
     {
+        "dexNr": 162,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1246,
+                "max": 1506
+            }
+        }
+    },
+    {
         "dexNr": 264,
-        "spawnRate": 0.01,
+        "spawnRate": 0.0,
         "canBeShiny": true,
         "name": "Galarian Linoone",
         "types": [
@@ -3615,19 +3626,8 @@
         }
     },
     {
-        "dexNr": 162,
-        "spawnRate": 0.01,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1246,
-                "max": 1506
-            }
-        }
-    },
-    {
         "dexNr": 290,
-        "spawnRate": 0.01,
+        "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -3638,7 +3638,7 @@
     },
     {
         "dexNr": 728,
-        "spawnRate": 0.01,
+        "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
@@ -3655,6 +3655,17 @@
             "normal": {
                 "min": 644,
                 "max": 836
+            }
+        }
+    },
+    {
+        "dexNr": 293,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 406,
+                "max": 575
             }
         }
     },
@@ -3681,13 +3692,24 @@
         }
     },
     {
-        "dexNr": 293,
+        "dexNr": 836,
+        "spawnRate": 0.0,
+        "canBeShiny": false,
+        "combatPower": {
+            "normal": {
+                "min": 1573,
+                "max": 1865
+            }
+        }
+    },
+    {
+        "dexNr": 511,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 406,
-                "max": 575
+                "min": 631,
+                "max": 820
             }
         }
     },
@@ -3699,17 +3721,6 @@
             "normal": {
                 "min": 890,
                 "max": 1113
-            }
-        }
-    },
-    {
-        "dexNr": 836,
-        "spawnRate": 0.0,
-        "canBeShiny": false,
-        "combatPower": {
-            "normal": {
-                "min": 1573,
-                "max": 1865
             }
         }
     },
@@ -3736,17 +3747,6 @@
         }
     },
     {
-        "dexNr": 511,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 631,
-                "max": 820
-            }
-        }
-    },
-    {
         "dexNr": 274,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -3754,17 +3754,6 @@
             "normal": {
                 "min": 830,
                 "max": 1051
-            }
-        }
-    },
-    {
-        "dexNr": 566,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1299,
-                "max": 1579
             }
         }
     },
@@ -3780,13 +3769,13 @@
         }
     },
     {
-        "dexNr": 170,
+        "dexNr": 566,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 751,
-                "max": 959
+                "min": 1299,
+                "max": 1579
             }
         }
     },
@@ -3798,6 +3787,17 @@
             "normal": {
                 "min": 759,
                 "max": 963
+            }
+        }
+    },
+    {
+        "dexNr": 170,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 751,
+                "max": 959
             }
         }
     },
@@ -3824,28 +3824,6 @@
         }
     },
     {
-        "dexNr": 581,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1506,
-                "max": 1790
-            }
-        }
-    },
-    {
-        "dexNr": 11,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 252,
-                "max": 386
-            }
-        }
-    },
-    {
         "dexNr": 17,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -3857,24 +3835,24 @@
         }
     },
     {
-        "dexNr": 195,
+        "dexNr": 581,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1430,
-                "max": 1708
+                "min": 1506,
+                "max": 1790
             }
         }
     },
     {
-        "dexNr": 323,
+        "dexNr": 575,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1588,
-                "max": 1880
+                "min": 1129,
+                "max": 1375
             }
         }
     },
@@ -3890,6 +3868,28 @@
         }
     },
     {
+        "dexNr": 11,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 252,
+                "max": 386
+            }
+        }
+    },
+    {
+        "dexNr": 323,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1588,
+                "max": 1880
+            }
+        }
+    },
+    {
         "dexNr": 688,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -3901,13 +3901,13 @@
         }
     },
     {
-        "dexNr": 575,
+        "dexNr": 195,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1129,
-                "max": 1375
+                "min": 1430,
+                "max": 1708
             }
         }
     },
@@ -3967,28 +3967,6 @@
         }
     },
     {
-        "dexNr": 340,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1493,
-                "max": 1779
-            }
-        }
-    },
-    {
-        "dexNr": 24,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1376,
-                "max": 1646
-            }
-        }
-    },
-    {
         "dexNr": 271,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -3996,17 +3974,6 @@
             "normal": {
                 "min": 814,
                 "max": 1026
-            }
-        }
-    },
-    {
-        "dexNr": 432,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1400,
-                "max": 1674
             }
         }
     },
@@ -4022,13 +3989,35 @@
         }
     },
     {
-        "dexNr": 515,
+        "dexNr": 340,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 631,
-                "max": 820
+                "min": 1493,
+                "max": 1779
+            }
+        }
+    },
+    {
+        "dexNr": 432,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1400,
+                "max": 1674
+            }
+        }
+    },
+    {
+        "dexNr": 24,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1376,
+                "max": 1646
             }
         }
     },
@@ -4044,17 +4033,6 @@
         }
     },
     {
-        "dexNr": 180,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1062,
-                "max": 1304
-            }
-        }
-    },
-    {
         "dexNr": 632,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -4062,6 +4040,28 @@
             "normal": {
                 "min": 1957,
                 "max": 2280
+            }
+        }
+    },
+    {
+        "dexNr": 515,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 631,
+                "max": 820
+            }
+        }
+    },
+    {
+        "dexNr": 180,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1062,
+                "max": 1304
             }
         }
     },
@@ -4088,35 +4088,13 @@
         }
     },
     {
-        "dexNr": 857,
+        "dexNr": 5,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1153,
-                "max": 1401
-            }
-        }
-    },
-    {
-        "dexNr": 538,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1878,
-                "max": 2196
-            }
-        }
-    },
-    {
-        "dexNr": 2,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1203,
-                "max": 1456
+                "min": 1166,
+                "max": 1417
             }
         }
     },
@@ -4132,13 +4110,24 @@
         }
     },
     {
-        "dexNr": 337,
+        "dexNr": 343,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1695,
-                "max": 1995
+                "min": 502,
+                "max": 674
+            }
+        }
+    },
+    {
+        "dexNr": 2,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1203,
+                "max": 1456
             }
         }
     },
@@ -4154,35 +4143,35 @@
         }
     },
     {
-        "dexNr": 5,
+        "dexNr": 538,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1166,
-                "max": 1417
+                "min": 1878,
+                "max": 2196
             }
         }
     },
     {
-        "dexNr": 343,
+        "dexNr": 857,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 502,
-                "max": 674
+                "min": 1153,
+                "max": 1401
             }
         }
     },
     {
-        "dexNr": 166,
+        "dexNr": 337,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 926,
-                "max": 1154
+                "min": 1695,
+                "max": 1995
             }
         }
     },
@@ -4198,24 +4187,13 @@
         }
     },
     {
-        "dexNr": 402,
+        "dexNr": 524,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1161,
-                "max": 1417
-            }
-        }
-    },
-    {
-        "dexNr": 960,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 344,
-                "max": 492
+                "min": 820,
+                "max": 1032
             }
         }
     },
@@ -4231,24 +4209,13 @@
         }
     },
     {
-        "dexNr": 524,
+        "dexNr": 166,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 820,
-                "max": 1032
-            }
-        }
-    },
-    {
-        "dexNr": 218,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 583,
-                "max": 767
+                "min": 926,
+                "max": 1154
             }
         }
     },
@@ -4275,6 +4242,17 @@
         }
     },
     {
+        "dexNr": 960,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 344,
+                "max": 492
+            }
+        }
+    },
+    {
         "dexNr": 586,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -4282,6 +4260,39 @@
             "normal": {
                 "min": 1765,
                 "max": 2071
+            }
+        }
+    },
+    {
+        "dexNr": 218,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 583,
+                "max": 767
+            }
+        }
+    },
+    {
+        "dexNr": 402,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1161,
+                "max": 1417
+            }
+        }
+    },
+    {
+        "dexNr": 558,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1866,
+                "max": 2179
             }
         }
     },
@@ -4304,17 +4315,6 @@
             "normal": {
                 "min": 647,
                 "max": 836
-            }
-        }
-    },
-    {
-        "dexNr": 558,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1866,
-                "max": 2179
             }
         }
     },
@@ -4352,13 +4352,13 @@
         }
     },
     {
-        "dexNr": 33,
+        "dexNr": 83,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 965,
-                "max": 1194
+                "min": 845,
+                "max": 1059
             }
         }
     },
@@ -4396,6 +4396,17 @@
         }
     },
     {
+        "dexNr": 33,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 965,
+                "max": 1194
+            }
+        }
+    },
+    {
         "dexNr": 20,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -4407,6 +4418,17 @@
         }
     },
     {
+        "dexNr": 310,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1701,
+                "max": 2006
+            }
+        }
+    },
+    {
         "dexNr": 782,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -4414,6 +4436,28 @@
             "normal": {
                 "min": 642,
                 "max": 830
+            }
+        }
+    },
+    {
+        "dexNr": 30,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 899,
+                "max": 1122
+            }
+        }
+    },
+    {
+        "dexNr": 22,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1434,
+                "max": 1711
             }
         }
     },
@@ -4440,17 +4484,6 @@
         }
     },
     {
-        "dexNr": 310,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1701,
-                "max": 2006
-            }
-        }
-    },
-    {
         "dexNr": 837,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -4458,83 +4491,6 @@
             "normal": {
                 "min": 376,
                 "max": 524
-            }
-        }
-    },
-    {
-        "dexNr": 30,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 899,
-                "max": 1122
-            }
-        }
-    },
-    {
-        "dexNr": 40,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1360,
-                "max": 1651
-            }
-        }
-    },
-    {
-        "dexNr": 627,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1037,
-                "max": 1278
-            }
-        }
-    },
-    {
-        "dexNr": 14,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 241,
-                "max": 370
-            }
-        }
-    },
-    {
-        "dexNr": 119,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1565,
-                "max": 1853
-            }
-        }
-    },
-    {
-        "dexNr": 972,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1844,
-                "max": 2155
-            }
-        }
-    },
-    {
-        "dexNr": 22,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1434,
-                "max": 1711
             }
         }
     },
@@ -4550,24 +4506,57 @@
         }
     },
     {
-        "dexNr": 26,
+        "dexNr": 119,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1580,
-                "max": 1870
+                "min": 1565,
+                "max": 1853
             }
         }
     },
     {
-        "dexNr": 277,
+        "dexNr": 627,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1373,
-                "max": 1645
+                "min": 1037,
+                "max": 1278
+            }
+        }
+    },
+    {
+        "dexNr": 972,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1844,
+                "max": 2155
+            }
+        }
+    },
+    {
+        "dexNr": 14,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 241,
+                "max": 370
+            }
+        }
+    },
+    {
+        "dexNr": 40,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1360,
+                "max": 1651
             }
         }
     },
@@ -4583,35 +4572,46 @@
         }
     },
     {
-        "dexNr": 530,
+        "dexNr": 277,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 2412,
-                "max": 2780
+                "min": 1373,
+                "max": 1645
             }
         }
     },
     {
-        "dexNr": 83,
+        "dexNr": 26,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 845,
-                "max": 1059
+                "min": 1580,
+                "max": 1870
             }
         }
     },
     {
-        "dexNr": 603,
+        "dexNr": 562,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1215,
-                "max": 1470
+                "min": 650,
+                "max": 841
+            }
+        }
+    },
+    {
+        "dexNr": 369,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1853,
+                "max": 2167
             }
         }
     },
@@ -4638,262 +4638,24 @@
         }
     },
     {
-        "dexNr": 562,
+        "dexNr": 530,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 650,
-                "max": 841
+                "min": 2412,
+                "max": 2780
             }
         }
     },
     {
-        "dexNr": 741,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "name": "Oricorio (Pom-Pom Style)",
-        "types": [
-            "electric",
-            "flying"
-        ],
-        "asset_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10123.png",
-        "combatPower": {
-            "normal": {
-                "min": 1699,
-                "max": 2000
-            }
-        }
-    },
-    {
-        "dexNr": 927,
+        "dexNr": 603,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1512,
-                "max": 1797
-            }
-        }
-    },
-    {
-        "dexNr": 89,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2036,
-                "max": 2363
-            }
-        }
-    },
-    {
-        "dexNr": 369,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1853,
-                "max": 2167
-            }
-        }
-    },
-    {
-        "dexNr": 762,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 480,
-                "max": 649
-            }
-        }
-    },
-    {
-        "dexNr": 503,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2090,
-                "max": 2422
-            }
-        }
-    },
-    {
-        "dexNr": 441,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1264,
-                "max": 1535
-            }
-        }
-    },
-    {
-        "dexNr": 668,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2042,
-                "max": 2372
-            }
-        }
-    },
-    {
-        "dexNr": 279,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1538,
-                "max": 1823
-            }
-        }
-    },
-    {
-        "dexNr": 608,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1208,
-                "max": 1464
-            }
-        }
-    },
-    {
-        "dexNr": 50,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "name": "Alolan Diglett",
-        "types": [
-            "ground",
-            "steel"
-        ],
-        "asset_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10105.png",
-        "combatPower": {
-            "normal": {
-                "min": 425,
-                "max": 584
-            }
-        }
-    },
-    {
-        "dexNr": 347,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1066,
-                "max": 1311
-            }
-        }
-    },
-    {
-        "dexNr": 408,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1270,
-                "max": 1560
-            }
-        }
-    },
-    {
-        "dexNr": 562,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "name": "Galarian Yamask",
-        "types": [
-            "ground",
-            "ghost"
-        ],
-        "asset_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10179.png",
-        "combatPower": {
-            "normal": {
-                "min": 650,
-                "max": 841
-            }
-        }
-    },
-    {
-        "dexNr": 673,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2064,
-                "max": 2398
-            }
-        }
-    },
-    {
-        "dexNr": 301,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1044,
-                "max": 1282
-            }
-        }
-    },
-    {
-        "dexNr": 555,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2294,
-                "max": 2662
-            }
-        }
-    },
-    {
-        "dexNr": 138,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1081,
-                "max": 1324
-            }
-        }
-    },
-    {
-        "dexNr": 317,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1417,
-                "max": 1695
-            }
-        }
-    },
-    {
-        "dexNr": 281,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 640,
-                "max": 828
-            }
-        }
-    },
-    {
-        "dexNr": 345,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 884,
-                "max": 1107
+                "min": 1215,
+                "max": 1470
             }
         }
     },
@@ -4915,13 +4677,207 @@
         }
     },
     {
-        "dexNr": 523,
+        "dexNr": 441,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1772,
-                "max": 2081
+                "min": 1264,
+                "max": 1535
+            }
+        }
+    },
+    {
+        "dexNr": 741,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "name": "Oricorio (Pom-Pom Style)",
+        "types": [
+            "electric",
+            "flying"
+        ],
+        "asset_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10123.png",
+        "combatPower": {
+            "normal": {
+                "min": 1699,
+                "max": 2000
+            }
+        }
+    },
+    {
+        "dexNr": 762,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 480,
+                "max": 649
+            }
+        }
+    },
+    {
+        "dexNr": 927,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1512,
+                "max": 1797
+            }
+        }
+    },
+    {
+        "dexNr": 279,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1538,
+                "max": 1823
+            }
+        }
+    },
+    {
+        "dexNr": 408,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1270,
+                "max": 1560
+            }
+        }
+    },
+    {
+        "dexNr": 50,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "name": "Alolan Diglett",
+        "types": [
+            "ground",
+            "steel"
+        ],
+        "asset_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10105.png",
+        "combatPower": {
+            "normal": {
+                "min": 425,
+                "max": 584
+            }
+        }
+    },
+    {
+        "dexNr": 89,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2036,
+                "max": 2363
+            }
+        }
+    },
+    {
+        "dexNr": 608,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1208,
+                "max": 1464
+            }
+        }
+    },
+    {
+        "dexNr": 668,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2042,
+                "max": 2372
+            }
+        }
+    },
+    {
+        "dexNr": 562,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "name": "Galarian Yamask",
+        "types": [
+            "ground",
+            "ghost"
+        ],
+        "asset_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10179.png",
+        "combatPower": {
+            "normal": {
+                "min": 650,
+                "max": 841
+            }
+        }
+    },
+    {
+        "dexNr": 281,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 640,
+                "max": 828
+            }
+        }
+    },
+    {
+        "dexNr": 347,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1066,
+                "max": 1311
+            }
+        }
+    },
+    {
+        "dexNr": 503,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2090,
+                "max": 2422
+            }
+        }
+    },
+    {
+        "dexNr": 317,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1417,
+                "max": 1695
+            }
+        }
+    },
+    {
+        "dexNr": 673,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2064,
+                "max": 2398
+            }
+        }
+    },
+    {
+        "dexNr": 345,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 884,
+                "max": 1107
             }
         }
     },
@@ -4937,6 +4893,50 @@
         }
     },
     {
+        "dexNr": 555,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2294,
+                "max": 2662
+            }
+        }
+    },
+    {
+        "dexNr": 301,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1044,
+                "max": 1282
+            }
+        }
+    },
+    {
+        "dexNr": 523,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1772,
+                "max": 2081
+            }
+        }
+    },
+    {
+        "dexNr": 138,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1081,
+                "max": 1324
+            }
+        }
+    },
+    {
         "dexNr": 103,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -4948,13 +4948,24 @@
         }
     },
     {
-        "dexNr": 320,
+        "dexNr": 61,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 999,
-                "max": 1258
+                "min": 985,
+                "max": 1216
+            }
+        }
+    },
+    {
+        "dexNr": 178,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1585,
+                "max": 1876
             }
         }
     },
@@ -4970,13 +4981,13 @@
         }
     },
     {
-        "dexNr": 61,
+        "dexNr": 320,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 985,
-                "max": 1216
+                "min": 999,
+                "max": 1258
             }
         }
     },
@@ -4997,50 +5008,6 @@
         }
     },
     {
-        "dexNr": 232,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2242,
-                "max": 2583
-            }
-        }
-    },
-    {
-        "dexNr": 178,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1585,
-                "max": 1876
-            }
-        }
-    },
-    {
-        "dexNr": 939,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1960,
-                "max": 2282
-            }
-        }
-    },
-    {
-        "dexNr": 815,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2242,
-                "max": 2587
-            }
-        }
-    },
-    {
         "dexNr": 202,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -5048,6 +5015,17 @@
             "normal": {
                 "min": 646,
                 "max": 880
+            }
+        }
+    },
+    {
+        "dexNr": 232,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2242,
+                "max": 2583
             }
         }
     },
@@ -5063,30 +5041,13 @@
         }
     },
     {
-        "dexNr": 860,
+        "dexNr": 939,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1000,
-                "max": 1236
-            }
-        }
-    },
-    {
-        "dexNr": 20,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "name": "Alolan Raticate",
-        "types": [
-            "dark",
-            "normal"
-        ],
-        "asset_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10092.png",
-        "combatPower": {
-            "normal": {
-                "min": 1206,
-                "max": 1461
+                "min": 1960,
+                "max": 2282
             }
         }
     },
@@ -5113,13 +5074,41 @@
         }
     },
     {
-        "dexNr": 594,
+        "dexNr": 20,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "name": "Alolan Raticate",
+        "types": [
+            "dark",
+            "normal"
+        ],
+        "asset_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10092.png",
+        "combatPower": {
+            "normal": {
+                "min": 1206,
+                "max": 1461
+            }
+        }
+    },
+    {
+        "dexNr": 815,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1554,
-                "max": 1859
+                "min": 2242,
+                "max": 2587
+            }
+        }
+    },
+    {
+        "dexNr": 860,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1000,
+                "max": 1236
             }
         }
     },
@@ -5131,28 +5120,6 @@
             "normal": {
                 "min": 1719,
                 "max": 2042
-            }
-        }
-    },
-    {
-        "dexNr": 72,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 694,
-                "max": 892
-            }
-        }
-    },
-    {
-        "dexNr": 110,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1669,
-                "max": 1965
             }
         }
     },
@@ -5179,63 +5146,13 @@
         }
     },
     {
-        "dexNr": 500,
+        "dexNr": 110,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 2205,
-                "max": 2556
-            }
-        }
-    },
-    {
-        "dexNr": 596,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1596,
-                "max": 1891
-            }
-        }
-    },
-    {
-        "dexNr": 38,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "name": "Alolan Ninetales",
-        "types": [
-            "ice",
-            "fairy"
-        ],
-        "asset_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10104.png",
-        "combatPower": {
-            "normal": {
-                "min": 1682,
-                "max": 1979
-            }
-        }
-    },
-    {
-        "dexNr": 38,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1659,
-                "max": 1954
-            }
-        }
-    },
-    {
-        "dexNr": 606,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2032,
-                "max": 2360
+                "min": 1669,
+                "max": 1965
             }
         }
     },
@@ -5257,24 +5174,79 @@
         }
     },
     {
-        "dexNr": 189,
+        "dexNr": 594,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1149,
-                "max": 1402
+                "min": 1554,
+                "max": 1859
             }
         }
     },
     {
-        "dexNr": 308,
+        "dexNr": 500,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 994,
-                "max": 1226
+                "min": 2205,
+                "max": 2556
+            }
+        }
+    },
+    {
+        "dexNr": 38,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1659,
+                "max": 1954
+            }
+        }
+    },
+    {
+        "dexNr": 596,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1596,
+                "max": 1891
+            }
+        }
+    },
+    {
+        "dexNr": 169,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1949,
+                "max": 2268
+            }
+        }
+    },
+    {
+        "dexNr": 72,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 694,
+                "max": 892
+            }
+        }
+    },
+    {
+        "dexNr": 606,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2032,
+                "max": 2360
             }
         }
     },
@@ -5286,28 +5258,6 @@
             "normal": {
                 "min": 1936,
                 "max": 2258
-            }
-        }
-    },
-    {
-        "dexNr": 779,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1743,
-                "max": 2048
-            }
-        }
-    },
-    {
-        "dexNr": 752,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1297,
-                "max": 1566
             }
         }
     },
@@ -5340,6 +5290,78 @@
         }
     },
     {
+        "dexNr": 308,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 994,
+                "max": 1226
+            }
+        }
+    },
+    {
+        "dexNr": 38,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "name": "Alolan Ninetales",
+        "types": [
+            "ice",
+            "fairy"
+        ],
+        "asset_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10104.png",
+        "combatPower": {
+            "normal": {
+                "min": 1682,
+                "max": 1979
+            }
+        }
+    },
+    {
+        "dexNr": 189,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1149,
+                "max": 1402
+            }
+        }
+    },
+    {
+        "dexNr": 75,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1358,
+                "max": 1626
+            }
+        }
+    },
+    {
+        "dexNr": 779,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1743,
+                "max": 2048
+            }
+        }
+    },
+    {
+        "dexNr": 356,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1112,
+                "max": 1364
+            }
+        }
+    },
+    {
         "dexNr": 481,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -5347,6 +5369,50 @@
             "normal": {
                 "min": 2277,
                 "max": 2621
+            }
+        }
+    },
+    {
+        "dexNr": 752,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1297,
+                "max": 1566
+            }
+        }
+    },
+    {
+        "dexNr": 622,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 806,
+                "max": 1019
+            }
+        }
+    },
+    {
+        "dexNr": 823,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1797,
+                "max": 2106
+            }
+        }
+    },
+    {
+        "dexNr": 341,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 839,
+                "max": 1055
             }
         }
     },
@@ -5373,101 +5439,13 @@
         }
     },
     {
-        "dexNr": 169,
+        "dexNr": 268,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1949,
-                "max": 2268
-            }
-        }
-    },
-    {
-        "dexNr": 622,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 806,
-                "max": 1019
-            }
-        }
-    },
-    {
-        "dexNr": 961,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1348,
-                "max": 1624
-            }
-        }
-    },
-    {
-        "dexNr": 75,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1358,
-                "max": 1626
-            }
-        }
-    },
-    {
-        "dexNr": 341,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 839,
-                "max": 1055
-            }
-        }
-    },
-    {
-        "dexNr": 823,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1797,
-                "max": 2106
-            }
-        }
-    },
-    {
-        "dexNr": 154,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1762,
-                "max": 2066
-            }
-        }
-    },
-    {
-        "dexNr": 356,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1112,
-                "max": 1364
-            }
-        }
-    },
-    {
-        "dexNr": 80,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1868,
-                "max": 2181
+                "min": 329,
+                "max": 474
             }
         }
     },
@@ -5494,24 +5472,13 @@
         }
     },
     {
-        "dexNr": 95,
+        "dexNr": 80,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 730,
-                "max": 944
-            }
-        }
-    },
-    {
-        "dexNr": 268,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 329,
-                "max": 474
+                "min": 1868,
+                "max": 2181
             }
         }
     },
@@ -5523,6 +5490,94 @@
             "normal": {
                 "min": 1816,
                 "max": 2130
+            }
+        }
+    },
+    {
+        "dexNr": 961,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1348,
+                "max": 1624
+            }
+        }
+    },
+    {
+        "dexNr": 911,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2252,
+                "max": 2595
+            }
+        }
+    },
+    {
+        "dexNr": 508,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2093,
+                "max": 2423
+            }
+        }
+    },
+    {
+        "dexNr": 154,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1762,
+                "max": 2066
+            }
+        }
+    },
+    {
+        "dexNr": 354,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1667,
+                "max": 1970
+            }
+        }
+    },
+    {
+        "dexNr": 852,
+        "spawnRate": 0.0,
+        "canBeShiny": false,
+        "combatPower": {
+            "normal": {
+                "min": 769,
+                "max": 975
+            }
+        }
+    },
+    {
+        "dexNr": 266,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 329,
+                "max": 474
+            }
+        }
+    },
+    {
+        "dexNr": 105,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1309,
+                "max": 1573
             }
         }
     },
@@ -5544,50 +5599,6 @@
         }
     },
     {
-        "dexNr": 914,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2241,
-                "max": 2587
-            }
-        }
-    },
-    {
-        "dexNr": 354,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1667,
-                "max": 1970
-            }
-        }
-    },
-    {
-        "dexNr": 266,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 329,
-                "max": 474
-            }
-        }
-    },
-    {
-        "dexNr": 911,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2252,
-                "max": 2595
-            }
-        }
-    },
-    {
         "dexNr": 497,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -5599,68 +5610,13 @@
         }
     },
     {
-        "dexNr": 724,
+        "dexNr": 95,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 2051,
-                "max": 2378
-            }
-        }
-    },
-    {
-        "dexNr": 211,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1477,
-                "max": 1758
-            }
-        }
-    },
-    {
-        "dexNr": 105,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1309,
-                "max": 1573
-            }
-        }
-    },
-    {
-        "dexNr": 389,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2179,
-                "max": 2515
-            }
-        }
-    },
-    {
-        "dexNr": 508,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2093,
-                "max": 2423
-            }
-        }
-    },
-    {
-        "dexNr": 852,
-        "spawnRate": 0.0,
-        "canBeShiny": false,
-        "combatPower": {
-            "normal": {
-                "min": 769,
-                "max": 975
+                "min": 730,
+                "max": 944
             }
         }
     },
@@ -5687,24 +5643,13 @@
         }
     },
     {
-        "dexNr": 70,
+        "dexNr": 914,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1127,
-                "max": 1381
-            }
-        }
-    },
-    {
-        "dexNr": 370,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 548,
-                "max": 727
+                "min": 2241,
+                "max": 2587
             }
         }
     },
@@ -5720,6 +5665,28 @@
         }
     },
     {
+        "dexNr": 389,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2179,
+                "max": 2515
+            }
+        }
+    },
+    {
+        "dexNr": 370,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 548,
+                "max": 727
+            }
+        }
+    },
+    {
         "dexNr": 908,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -5727,6 +5694,50 @@
             "normal": {
                 "min": 2087,
                 "max": 2421
+            }
+        }
+    },
+    {
+        "dexNr": 724,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2051,
+                "max": 2378
+            }
+        }
+    },
+    {
+        "dexNr": 211,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1477,
+                "max": 1758
+            }
+        }
+    },
+    {
+        "dexNr": 157,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2141,
+                "max": 2476
+            }
+        }
+    },
+    {
+        "dexNr": 70,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1127,
+                "max": 1381
             }
         }
     },
@@ -5748,50 +5759,6 @@
         }
     },
     {
-        "dexNr": 160,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2117,
-                "max": 2449
-            }
-        }
-    },
-    {
-        "dexNr": 157,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2141,
-                "max": 2476
-            }
-        }
-    },
-    {
-        "dexNr": 563,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1650,
-                "max": 1949
-            }
-        }
-    },
-    {
-        "dexNr": 980,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1390,
-                "max": 1673
-            }
-        }
-    },
-    {
         "dexNr": 224,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -5799,28 +5766,6 @@
             "normal": {
                 "min": 1684,
                 "max": 1984
-            }
-        }
-    },
-    {
-        "dexNr": 851,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2220,
-                "max": 2563
-            }
-        }
-    },
-    {
-        "dexNr": 260,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2209,
-                "max": 2549
             }
         }
     },
@@ -5836,13 +5781,35 @@
         }
     },
     {
-        "dexNr": 703,
+        "dexNr": 851,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1005,
-                "max": 1257
+                "min": 2220,
+                "max": 2563
+            }
+        }
+    },
+    {
+        "dexNr": 563,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1650,
+                "max": 1949
+            }
+        }
+    },
+    {
+        "dexNr": 160,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2117,
+                "max": 2449
             }
         }
     },
@@ -5858,13 +5825,35 @@
         }
     },
     {
-        "dexNr": 537,
+        "dexNr": 260,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1881,
-                "max": 2198
+                "min": 2209,
+                "max": 2549
+            }
+        }
+    },
+    {
+        "dexNr": 703,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1005,
+                "max": 1257
+            }
+        }
+    },
+    {
+        "dexNr": 663,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1599,
+                "max": 1890
             }
         }
     },
@@ -5876,6 +5865,28 @@
             "normal": {
                 "min": 1796,
                 "max": 2103
+            }
+        }
+    },
+    {
+        "dexNr": 980,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1390,
+                "max": 1673
+            }
+        }
+    },
+    {
+        "dexNr": 53,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1195,
+                "max": 1448
             }
         }
     },
@@ -5902,6 +5913,28 @@
         }
     },
     {
+        "dexNr": 390,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 632,
+                "max": 820
+            }
+        }
+    },
+    {
+        "dexNr": 537,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1881,
+                "max": 2198
+            }
+        }
+    },
+    {
         "dexNr": 59,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -5913,17 +5946,6 @@
         }
     },
     {
-        "dexNr": 663,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1599,
-                "max": 1890
-            }
-        }
-    },
-    {
         "dexNr": 210,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -5931,17 +5953,6 @@
             "normal": {
                 "min": 1869,
                 "max": 2187
-            }
-        }
-    },
-    {
-        "dexNr": 390,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 632,
-                "max": 820
             }
         }
     },
@@ -5974,17 +5985,6 @@
         }
     },
     {
-        "dexNr": 275,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1694,
-                "max": 2000
-            }
-        }
-    },
-    {
         "dexNr": 555,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -6001,17 +6001,6 @@
         }
     },
     {
-        "dexNr": 53,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1195,
-                "max": 1448
-            }
-        }
-    },
-    {
         "dexNr": 116,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -6019,6 +6008,17 @@
             "normal": {
                 "min": 707,
                 "max": 905
+            }
+        }
+    },
+    {
+        "dexNr": 275,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1694,
+                "max": 2000
             }
         }
     },
@@ -6056,39 +6056,6 @@
         }
     },
     {
-        "dexNr": 564,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1040,
-                "max": 1276
-            }
-        }
-    },
-    {
-        "dexNr": 583,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1119,
-                "max": 1364
-            }
-        }
-    },
-    {
-        "dexNr": 569,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1710,
-                "max": 2010
-            }
-        }
-    },
-    {
         "dexNr": 576,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -6100,13 +6067,13 @@
         }
     },
     {
-        "dexNr": 272,
+        "dexNr": 564,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1693,
-                "max": 1991
+                "min": 1040,
+                "max": 1276
             }
         }
     },
@@ -6122,13 +6089,35 @@
         }
     },
     {
-        "dexNr": 542,
+        "dexNr": 272,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1896,
-                "max": 2212
+                "min": 1693,
+                "max": 1991
+            }
+        }
+    },
+    {
+        "dexNr": 569,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1710,
+                "max": 2010
+            }
+        }
+    },
+    {
+        "dexNr": 583,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1119,
+                "max": 1364
             }
         }
     },
@@ -6144,24 +6133,13 @@
         }
     },
     {
-        "dexNr": 591,
+        "dexNr": 542,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1543,
-                "max": 1835
-            }
-        }
-    },
-    {
-        "dexNr": 395,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2152,
-                "max": 2486
+                "min": 1896,
+                "max": 2212
             }
         }
     },
@@ -6177,13 +6155,13 @@
         }
     },
     {
-        "dexNr": 359,
+        "dexNr": 591,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1841,
-                "max": 2166
+                "min": 1543,
+                "max": 1835
             }
         }
     },
@@ -6210,13 +6188,13 @@
         }
     },
     {
-        "dexNr": 923,
+        "dexNr": 395,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1934,
-                "max": 2258
+                "min": 2152,
+                "max": 2486
             }
         }
     },
@@ -6232,13 +6210,24 @@
         }
     },
     {
-        "dexNr": 614,
+        "dexNr": 359,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 2260,
-                "max": 2607
+                "min": 1841,
+                "max": 2166
+            }
+        }
+    },
+    {
+        "dexNr": 923,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1934,
+                "max": 2258
             }
         }
     },
@@ -6254,6 +6243,28 @@
         }
     },
     {
+        "dexNr": 614,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2260,
+                "max": 2607
+            }
+        }
+    },
+    {
+        "dexNr": 31,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1823,
+                "max": 2132
+            }
+        }
+    },
+    {
         "dexNr": 15,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -6261,17 +6272,6 @@
             "normal": {
                 "min": 1317,
                 "max": 1582
-            }
-        }
-    },
-    {
-        "dexNr": 141,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1999,
-                "max": 2325
             }
         }
     },
@@ -6298,13 +6298,13 @@
         }
     },
     {
-        "dexNr": 31,
+        "dexNr": 141,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1823,
-                "max": 2132
+                "min": 1999,
+                "max": 2325
             }
         }
     },
@@ -6331,6 +6331,17 @@
         }
     },
     {
+        "dexNr": 168,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1258,
+                "max": 1519
+            }
+        }
+    },
+    {
         "dexNr": 398,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -6342,24 +6353,35 @@
         }
     },
     {
-        "dexNr": 349,
+        "dexNr": 257,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 131,
-                "max": 235
+                "min": 2103,
+                "max": 2441
             }
         }
     },
     {
-        "dexNr": 168,
+        "dexNr": 826,
+        "spawnRate": 0.0,
+        "canBeShiny": false,
+        "combatPower": {
+            "normal": {
+                "min": 1610,
+                "max": 1906
+            }
+        }
+    },
+    {
+        "dexNr": 34,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1258,
-                "max": 1519
+                "min": 1885,
+                "max": 2200
             }
         }
     },
@@ -6381,6 +6403,28 @@
         }
     },
     {
+        "dexNr": 6,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2141,
+                "max": 2476
+            }
+        }
+    },
+    {
+        "dexNr": 349,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 131,
+                "max": 235
+            }
+        }
+    },
+    {
         "dexNr": 18,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -6388,50 +6432,6 @@
             "normal": {
                 "min": 1540,
                 "max": 1825
-            }
-        }
-    },
-    {
-        "dexNr": 34,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1885,
-                "max": 2200
-            }
-        }
-    },
-    {
-        "dexNr": 826,
-        "spawnRate": 0.0,
-        "canBeShiny": false,
-        "combatPower": {
-            "normal": {
-                "min": 1610,
-                "max": 1906
-            }
-        }
-    },
-    {
-        "dexNr": 257,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2103,
-                "max": 2441
-            }
-        }
-    },
-    {
-        "dexNr": 51,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1090,
-                "max": 1335
             }
         }
     },
@@ -6447,6 +6447,17 @@
         }
     },
     {
+        "dexNr": 51,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1090,
+                "max": 1335
+            }
+        }
+    },
+    {
         "dexNr": 148,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -6454,61 +6465,6 @@
             "normal": {
                 "min": 1266,
                 "max": 1526
-            }
-        }
-    },
-    {
-        "dexNr": 6,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2141,
-                "max": 2476
-            }
-        }
-    },
-    {
-        "dexNr": 365,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2010,
-                "max": 2336
-            }
-        }
-    },
-    {
-        "dexNr": 62,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1901,
-                "max": 2216
-            }
-        }
-    },
-    {
-        "dexNr": 620,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1987,
-                "max": 2323
-            }
-        }
-    },
-    {
-        "dexNr": 305,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1481,
-                "max": 1762
             }
         }
     },
@@ -6524,13 +6480,35 @@
         }
     },
     {
-        "dexNr": 435,
+        "dexNr": 365,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1716,
-                "max": 2021
+                "min": 2010,
+                "max": 2336
+            }
+        }
+    },
+    {
+        "dexNr": 305,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1481,
+                "max": 1762
+            }
+        }
+    },
+    {
+        "dexNr": 620,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1987,
+                "max": 2323
             }
         }
     },
@@ -6546,13 +6524,24 @@
         }
     },
     {
-        "dexNr": 697,
+        "dexNr": 62,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 2333,
-                "max": 2681
+                "min": 1901,
+                "max": 2216
+            }
+        }
+    },
+    {
+        "dexNr": 435,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1716,
+                "max": 2021
             }
         }
     },
@@ -6590,6 +6579,17 @@
         }
     },
     {
+        "dexNr": 697,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2333,
+                "max": 2681
+            }
+        }
+    },
+    {
         "dexNr": 328,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -6623,17 +6623,6 @@
         }
     },
     {
-        "dexNr": 294,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 906,
-                "max": 1138
-            }
-        }
-    },
-    {
         "dexNr": 409,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -6641,6 +6630,17 @@
             "normal": {
                 "min": 2440,
                 "max": 2827
+            }
+        }
+    },
+    {
+        "dexNr": 294,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 906,
+                "max": 1138
             }
         }
     },
@@ -6667,13 +6667,24 @@
         }
     },
     {
-        "dexNr": 886,
+        "dexNr": 411,
         "spawnRate": 0.0,
-        "canBeShiny": false,
+        "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1162,
-                "max": 1416
+                "min": 1059,
+                "max": 1320
+            }
+        }
+    },
+    {
+        "dexNr": 739,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 940,
+                "max": 1168
             }
         }
     },
@@ -6700,6 +6711,17 @@
         }
     },
     {
+        "dexNr": 886,
+        "spawnRate": 0.0,
+        "canBeShiny": false,
+        "combatPower": {
+            "normal": {
+                "min": 1162,
+                "max": 1416
+            }
+        }
+    },
+    {
         "dexNr": 246,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -6711,13 +6733,13 @@
         }
     },
     {
-        "dexNr": 411,
+        "dexNr": 371,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1059,
-                "max": 1320
+                "min": 782,
+                "max": 991
             }
         }
     },
@@ -6744,90 +6766,13 @@
         }
     },
     {
-        "dexNr": 371,
+        "dexNr": 706,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 782,
-                "max": 991
-            }
-        }
-    },
-    {
-        "dexNr": 739,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 940,
-                "max": 1168
-            }
-        }
-    },
-    {
-        "dexNr": 997,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1507,
-                "max": 1793
-            }
-        }
-    },
-    {
-        "dexNr": 57,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1662,
-                "max": 1961
-            }
-        }
-    },
-    {
-        "dexNr": 754,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1752,
-                "max": 2055
-            }
-        }
-    },
-    {
-        "dexNr": 525,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1460,
-                "max": 1739
-            }
-        }
-    },
-    {
-        "dexNr": 291,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1408,
-                "max": 1688
-            }
-        }
-    },
-    {
-        "dexNr": 611,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1616,
-                "max": 1915
+                "min": 2636,
+                "max": 3005
             }
         }
     },
@@ -6843,13 +6788,68 @@
         }
     },
     {
-        "dexNr": 838,
+        "dexNr": 611,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1054,
-                "max": 1296
+                "min": 1616,
+                "max": 1915
+            }
+        }
+    },
+    {
+        "dexNr": 57,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1662,
+                "max": 1961
+            }
+        }
+    },
+    {
+        "dexNr": 525,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1460,
+                "max": 1739
+            }
+        }
+    },
+    {
+        "dexNr": 754,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1752,
+                "max": 2055
+            }
+        }
+    },
+    {
+        "dexNr": 997,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1507,
+                "max": 1793
+            }
+        }
+    },
+    {
+        "dexNr": 291,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1408,
+                "max": 1688
             }
         }
     },
@@ -6865,41 +6865,13 @@
         }
     },
     {
-        "dexNr": 706,
+        "dexNr": 838,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 2636,
-                "max": 3005
-            }
-        }
-    },
-    {
-        "dexNr": 770,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1789,
-                "max": 2095
-            }
-        }
-    },
-    {
-        "dexNr": 51,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "name": "Alolan Dugtrio",
-        "types": [
-            "ground",
-            "steel"
-        ],
-        "asset_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10106.png",
-        "combatPower": {
-            "normal": {
-                "min": 1351,
-                "max": 1626
+                "min": 1054,
+                "max": 1296
             }
         }
     },
@@ -6926,6 +6898,45 @@
         }
     },
     {
+        "dexNr": 49,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1502,
+                "max": 1785
+            }
+        }
+    },
+    {
+        "dexNr": 51,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "name": "Alolan Dugtrio",
+        "types": [
+            "ground",
+            "steel"
+        ],
+        "asset_url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10106.png",
+        "combatPower": {
+            "normal": {
+                "min": 1351,
+                "max": 1626
+            }
+        }
+    },
+    {
+        "dexNr": 770,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1789,
+                "max": 2095
+            }
+        }
+    },
+    {
         "dexNr": 689,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -6933,17 +6944,6 @@
             "normal": {
                 "min": 1972,
                 "max": 2293
-            }
-        }
-    },
-    {
-        "dexNr": 219,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1203,
-                "max": 1458
             }
         }
     },
@@ -6959,24 +6959,13 @@
         }
     },
     {
-        "dexNr": 49,
+        "dexNr": 219,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1502,
-                "max": 1785
-            }
-        }
-    },
-    {
-        "dexNr": 171,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1497,
-                "max": 1787
+                "min": 1203,
+                "max": 1458
             }
         }
     },
@@ -6988,6 +6977,17 @@
             "normal": {
                 "min": 1412,
                 "max": 1690
+            }
+        }
+    },
+    {
+        "dexNr": 289,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 3371,
+                "max": 3798
             }
         }
     },
@@ -7005,39 +7005,6 @@
             "normal": {
                 "min": 2344,
                 "max": 2696
-            }
-        }
-    },
-    {
-        "dexNr": 99,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2088,
-                "max": 2425
-            }
-        }
-    },
-    {
-        "dexNr": 289,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 3371,
-                "max": 3798
-            }
-        }
-    },
-    {
-        "dexNr": 733,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1979,
-                "max": 2305
             }
         }
     },
@@ -7069,6 +7036,94 @@
         }
     },
     {
+        "dexNr": 733,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1979,
+                "max": 2305
+            }
+        }
+    },
+    {
+        "dexNr": 47,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1328,
+                "max": 1594
+            }
+        }
+    },
+    {
+        "dexNr": 171,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1497,
+                "max": 1787
+            }
+        }
+    },
+    {
+        "dexNr": 748,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1180,
+                "max": 1445
+            }
+        }
+    },
+    {
+        "dexNr": 567,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2479,
+                "max": 2855
+            }
+        }
+    },
+    {
+        "dexNr": 812,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2487,
+                "max": 2849
+            }
+        }
+    },
+    {
+        "dexNr": 99,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2088,
+                "max": 2425
+            }
+        }
+    },
+    {
+        "dexNr": 593,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1703,
+                "max": 2004
+            }
+        }
+    },
+    {
         "dexNr": 342,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -7091,35 +7146,13 @@
         }
     },
     {
-        "dexNr": 567,
+        "dexNr": 727,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 2479,
-                "max": 2855
-            }
-        }
-    },
-    {
-        "dexNr": 47,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1328,
-                "max": 1594
-            }
-        }
-    },
-    {
-        "dexNr": 593,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1703,
-                "max": 2004
+                "min": 2227,
+                "max": 2568
             }
         }
     },
@@ -7135,39 +7168,6 @@
         }
     },
     {
-        "dexNr": 853,
-        "spawnRate": 0.0,
-        "canBeShiny": false,
-        "combatPower": {
-            "normal": {
-                "min": 1963,
-                "max": 2284
-            }
-        }
-    },
-    {
-        "dexNr": 612,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2697,
-                "max": 3080
-            }
-        }
-    },
-    {
-        "dexNr": 812,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2487,
-                "max": 2849
-            }
-        }
-    },
-    {
         "dexNr": 139,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -7179,90 +7179,13 @@
         }
     },
     {
-        "dexNr": 727,
+        "dexNr": 853,
         "spawnRate": 0.0,
-        "canBeShiny": true,
+        "canBeShiny": false,
         "combatPower": {
             "normal": {
-                "min": 2227,
-                "max": 2568
-            }
-        }
-    },
-    {
-        "dexNr": 748,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1180,
-                "max": 1445
-            }
-        }
-    },
-    {
-        "dexNr": 598,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1690,
-                "max": 1990
-            }
-        }
-    },
-    {
-        "dexNr": 247,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1255,
-                "max": 1514
-            }
-        }
-    },
-    {
-        "dexNr": 444,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1338,
-                "max": 1606
-            }
-        }
-    },
-    {
-        "dexNr": 730,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2390,
-                "max": 2743
-            }
-        }
-    },
-    {
-        "dexNr": 691,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1740,
-                "max": 2043
-            }
-        }
-    },
-    {
-        "dexNr": 374,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 646,
-                "max": 837
+                "min": 1963,
+                "max": 2284
             }
         }
     },
@@ -7278,13 +7201,79 @@
         }
     },
     {
-        "dexNr": 480,
+        "dexNr": 391,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1846,
-                "max": 2163
+                "min": 1103,
+                "max": 1349
+            }
+        }
+    },
+    {
+        "dexNr": 612,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2697,
+                "max": 3080
+            }
+        }
+    },
+    {
+        "dexNr": 598,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1690,
+                "max": 1990
+            }
+        }
+    },
+    {
+        "dexNr": 374,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 646,
+                "max": 837
+            }
+        }
+    },
+    {
+        "dexNr": 444,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1338,
+                "max": 1606
+            }
+        }
+    },
+    {
+        "dexNr": 247,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1255,
+                "max": 1514
+            }
+        }
+    },
+    {
+        "dexNr": 730,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2390,
+                "max": 2743
             }
         }
     },
@@ -7300,6 +7289,17 @@
         }
     },
     {
+        "dexNr": 691,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1740,
+                "max": 2043
+            }
+        }
+    },
+    {
         "dexNr": 846,
         "spawnRate": 0.0,
         "canBeShiny": false,
@@ -7307,17 +7307,6 @@
             "normal": {
                 "min": 589,
                 "max": 774
-            }
-        }
-    },
-    {
-        "dexNr": 999,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 739,
-                "max": 946
             }
         }
     },
@@ -7333,6 +7322,50 @@
         }
     },
     {
+        "dexNr": 480,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1846,
+                "max": 2163
+            }
+        }
+    },
+    {
+        "dexNr": 332,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 1664,
+                "max": 1970
+            }
+        }
+    },
+    {
+        "dexNr": 135,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2139,
+                "max": 2476
+            }
+        }
+    },
+    {
+        "dexNr": 623,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2111,
+                "max": 2446
+            }
+        }
+    },
+    {
         "dexNr": 628,
         "spawnRate": 0.0,
         "canBeShiny": true,
@@ -7340,6 +7373,28 @@
             "normal": {
                 "min": 2297,
                 "max": 2647
+            }
+        }
+    },
+    {
+        "dexNr": 999,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 739,
+                "max": 946
+            }
+        }
+    },
+    {
+        "dexNr": 348,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 2109,
+                "max": 2442
             }
         }
     },
@@ -7366,57 +7421,13 @@
         }
     },
     {
-        "dexNr": 135,
+        "dexNr": 565,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 2139,
-                "max": 2476
-            }
-        }
-    },
-    {
-        "dexNr": 372,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1463,
-                "max": 1741
-            }
-        }
-    },
-    {
-        "dexNr": 348,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 2109,
-                "max": 2442
-            }
-        }
-    },
-    {
-        "dexNr": 346,
-        "spawnRate": 0.0,
-        "canBeShiny": false,
-        "combatPower": {
-            "normal": {
-                "min": 1602,
-                "max": 1895
-            }
-        }
-    },
-    {
-        "dexNr": 332,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 1664,
-                "max": 1970
+                "min": 1930,
+                "max": 2247
             }
         }
     },
@@ -7432,46 +7443,35 @@
         }
     },
     {
-        "dexNr": 391,
+        "dexNr": 445,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1103,
-                "max": 1349
+                "min": 3001,
+                "max": 3396
             }
         }
     },
     {
-        "dexNr": 623,
+        "dexNr": 346,
         "spawnRate": 0.0,
-        "canBeShiny": true,
+        "canBeShiny": false,
         "combatPower": {
             "normal": {
-                "min": 2111,
-                "max": 2446
+                "min": 1602,
+                "max": 1895
             }
         }
     },
     {
-        "dexNr": 326,
+        "dexNr": 372,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 1730,
-                "max": 2031
-            }
-        }
-    },
-    {
-        "dexNr": 329,
-        "spawnRate": 0.0,
-        "canBeShiny": true,
-        "combatPower": {
-            "normal": {
-                "min": 835,
-                "max": 1050
+                "min": 1463,
+                "max": 1741
             }
         }
     },
@@ -7487,13 +7487,24 @@
         }
     },
     {
-        "dexNr": 445,
+        "dexNr": 326,
         "spawnRate": 0.0,
         "canBeShiny": true,
         "combatPower": {
             "normal": {
-                "min": 3001,
-                "max": 3396
+                "min": 1730,
+                "max": 2031
+            }
+        }
+    },
+    {
+        "dexNr": 656,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 658,
+                "max": 851
             }
         }
     },
@@ -7505,6 +7516,17 @@
             "normal": {
                 "min": 2299,
                 "max": 2645
+            }
+        }
+    },
+    {
+        "dexNr": 329,
+        "spawnRate": 0.0,
+        "canBeShiny": true,
+        "combatPower": {
+            "normal": {
+                "min": 835,
+                "max": 1050
             }
         }
     }
