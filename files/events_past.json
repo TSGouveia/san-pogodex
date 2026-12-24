@@ -1271,9 +1271,8 @@
         "title": "Lugia Raid Hour",
         "image": "https://cdn.leekduck.com/assets/img/events/raidhour.jpg",
         "link": "https://leekduck.com/events/raidhour20261223/",
-        "start": "2026-12-23T18:00:00.000",
-        "end": "2026-12-23T19:00:00.000",
-        "eventType": "raid-hour",
+        "start": "2026-12-23T18:00:00",
+        "end": "2026-12-23T19:00:00",
         "category": "current",
         "extraData": {
             "raids": [
