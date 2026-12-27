@@ -628,15 +628,6 @@
             },
             {
                 "type": "resource",
-                "label": "Absol Mega Energy ×20",
-                "image": "https://cdn.leekduck.com/assets/img/mega_energy/Absol Mega Energy.png",
-                "shiny": false,
-                "min_cp": null,
-                "max_cp": null,
-                "combatPower": null
-            },
-            {
-                "type": "resource",
                 "label": "Pinsir Mega Energy ×20",
                 "image": "https://cdn.leekduck.com/assets/img/mega_energy/Pinsir Mega Energy.png",
                 "shiny": false,
@@ -648,6 +639,15 @@
                 "type": "resource",
                 "label": "Sableye Mega Energy ×20",
                 "image": "https://cdn.leekduck.com/assets/img/mega_energy/Sableye Mega Energy.png",
+                "shiny": false,
+                "min_cp": null,
+                "max_cp": null,
+                "combatPower": null
+            },
+            {
+                "type": "resource",
+                "label": "Absol Mega Energy ×20",
+                "image": "https://cdn.leekduck.com/assets/img/mega_energy/Absol Mega Energy.png",
                 "shiny": false,
                 "min_cp": null,
                 "max_cp": null,
