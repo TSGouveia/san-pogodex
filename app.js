@@ -1918,6 +1918,12 @@ async function loadPokedex() {
         renderActiveRotations();
         window.sandexReady = true;
         igNative('ready');
+        // ?poster=week / ?poster=month opens the events infographic straight away (SanHub links here)
+        const posterMode = new URLSearchParams(window.location.search).get('poster');
+        if (posterMode === 'week' || posterMode === 'month') {
+            history.replaceState(null, '', window.location.pathname);
+            window.openEventsInfographic(posterMode, 0);
+        }
         
         // Double requestAnimationFrame (standard technique to guarantee DOM is rendered & painted)
         requestAnimationFrame(() => {
