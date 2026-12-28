@@ -32,6 +32,9 @@
   .wev .weak { --s:29px; } .wev .weak em { font-size:11px; } .wev .pl { gap:4px; } .wev .pl span { width:33px; height:29px; font-size:16px; border-radius:6px; }
   .mb { display:flex; flex-direction:column; gap:8px; margin-top:12px; } .mbr { display:grid; grid-template-columns:78px minmax(0, 1fr) 112px 126px 146px; align-items:center; gap:12px; border-radius:10px; background:rgba(255,255,255,.07); padding:5px 10px 6px 6px; } .mbr > img { width:78px; height:78px; object-fit:contain; filter:drop-shadow(0 4px 4px rgba(0,0,0,.4)); }
   .mbn b { display:block; font-size:22px; font-weight:900; line-height:1.1; margin-bottom:4px; } .mbn .tys { --s:25px; } .wev .mbr .num b { font-size:27px; } .wev .mbr .num b i { font-size:16px; }
+  /* trainers needed: second line of the row, or its own column when the row is wide enough */
+  .mbr .tn { grid-column:2 / -1; display:flex; align-items:center; gap:10px; } .mbr:has(.tn) > img { grid-row:1 / span 2; } .wev .mbr .tn small { margin:0; min-height:0; } .wev .mbr .pl span { width:30px; height:26px; font-size:15px; }
+  @container (min-width:1100px) and (max-width:1329.98px) { .mb.wp .mbr { grid-template-columns:78px minmax(0, 1fr) 112px 126px 146px 200px; } .mb.wp .mbr > img { grid-row:auto; } .mbr .tn { grid-column:auto; display:block; } .wev .mbr .tn small { min-height:20px; margin-bottom:2px; } }
   .wev .art { display:grid; grid-template-columns:repeat(var(--n, 1), 1fr); gap:0; align-items:center; } .wev .art img { width:100%; height:var(--ah, 200px); object-fit:contain; margin:-14px 0; filter:drop-shadow(0 8px 9px rgba(0,0,0,.42)); }
   .wev .bon2 { margin-top:10px; font-size:30px; font-weight:900; font-style:italic; color:var(--ac); }
 
@@ -51,7 +54,7 @@
   .fit .wk { flex:1; } .fit .wday { flex:1 1 auto; } .fit .wev { flex:1; }
   @container (min-width:1330px) {
     .mb { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); } .mbr { grid-template-columns:60px minmax(0, 1fr) 74px 98px 112px; gap:9px; } .mbr > img { width:60px; height:60px; } .mbn b { font-size:20px; } .wev .mbr .num b { font-size:23px; } .wev .mbr .num b i { font-size:13px; margin-right:3px; } .wev .mbr .num small { font-size:13px; gap:4px; } .wev .mbr .num small img { height:16px; } .wev .mbr .weak { --s:22px; gap:6px; }
-    .rb { grid-template-columns:repeat(3, minmax(0, 1fr)) !important; } .rmg { grid-template-columns:repeat(5, minmax(0, 1fr)) !important; }
+    .rb { grid-template-columns:repeat(3, minmax(0, 1fr)) !important; } .rb > :last-child:nth-child(odd):not(:nth-child(3n+1)) { grid-column:auto !important; } .rb > :last-child:nth-child(3n+1) { grid-column:1 / -1; } .rmg { grid-template-columns:repeat(5, minmax(0, 1fr)) !important; }
   }
 
   /* ---------- Raid bosses ---------- */
@@ -65,6 +68,7 @@
   .rm { margin-top:12px; } .rm .rib { font-size:17px; } .rmg { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; margin-top:8px; }
   .rmc { --t:#888; display:flex; align-items:center; gap:10px; min-width:0; border-radius:11px; padding:6px 10px 7px 6px; background:linear-gradient(90deg, color-mix(in srgb, var(--t) 48%, rgba(8,14,26,.35)), rgba(8,14,26,.42)); box-shadow:inset 0 0 0 1.5px var(--line); } .rmc > img { width:86px; height:86px; object-fit:contain; flex-shrink:0; filter:drop-shadow(0 4px 5px rgba(0,0,0,.4)); } .rmc > div { min-width:0; flex:1; }
   .rmc b { display:block; font-size:21px; font-weight:900; font-style:italic; line-height:1.08; } .rmc span { display:block; font-size:16px; font-weight:700; color:rgba(255,255,255,.85); margin:2px 0 1px; } .rmc em { font-size:20px; font-weight:900; font-style:normal; } .rmc em i { font-style:normal; color:#9be1ff; margin-left:6px; }
+  .rmc .pl { gap:3px; margin-top:4px; } .rmc .pl span { display:flex; flex:1 1 0; width:auto; max-width:28px; height:22px; margin:0; font-size:14px; font-weight:900; color:#fff; border-radius:5px; }
   .rtag { font-size:15px; font-style:italic; font-weight:400; color:rgba(255,255,255,.7); }
   .none { padding:26px 30px; font-size:25px; font-style:italic; color:rgba(255,255,255,.8); }
 </style>
@@ -330,11 +334,12 @@ function spansHTML(spans, p){
 
 const num2 = (label, v, cls = '') => v ? num(label, v, cls) : '';
 const many = it => CATCH_KIND.test(it.kind + ' ' + it.title) && it.pokemon.length > 1 && it.pokemon.length <= 8 && it.pokemon.every(x => x.cp);
-function eventInfo(it){
+function eventInfo(it, players){
   const out = [];
   if (it.bonus) out.push(`<div class="bon2">${esc(it.bonus.replace(/(\d)\s*x\b/gi, '$1×'))}</div>`);
   const ps = it.pokemon;
-  if (many(it)) out.push(`<div class="mb">${ps.map(x => `<div class="mbr"><img src="${x.data}" alt=""><div class="mbn"><b>${esc(nice(x.name))}</b>${tys(x.types)}</div>${num2('100% IV', x.cp)}${num2(`${wx(x.types)} Boosted`, x.cpB, 'bst')}<div class="num"><small>Weak to</small><span class="weak">${weakHTML(x.types, 4)}</span></div></div>`).join('')}</div>`);
+  const wp = players && ps.some(x => x.est);
+  if (many(it)) out.push(`<div class="mb${wp ? ' wp' : ''}">${ps.map(x => `<div class="mbr"><img src="${x.data}" alt=""><div class="mbn"><b>${esc(nice(x.name))}</b>${tys(x.types)}</div>${num2('100% IV', x.cp)}${num2(`${wx(x.types)} Boosted`, x.cpB, 'bst')}<div class="num"><small>Weak to</small><span class="weak">${weakHTML(x.types, 4)}</span></div>${wp && x.est ? `<div class="num tn"><small>Trainers needed</small>${playersHTML(x.est)}</div>` : ''}</div>`).join('')}</div>`);
   else if (CATCH_KIND.test(it.kind + ' ' + it.title) && ps.length === 1) { const x = ps[0]; out.push(`<div class="nums">${num2('100% IV catch', x.cp)}${num2(`${wx(x.types)} Boosted`, x.cpB, 'bst')}<div class="num"><small>Weak to</small><span class="weak">${weakHTML(x.types, 6)}</span></div>${x.est ? `<div class="num"><small>Trainers needed</small>${playersHTML(x.est)}</div>` : ''}</div>`); }
   return out.join('');
 }
@@ -344,7 +349,7 @@ function artHTML(it){
   const cols = n === 1 ? 1 : n <= 4 ? 2 : 3, rows = Math.ceil(n / cols);
   return `<div class="art" style="--n:${cols}; --ah:${n === 1 ? 210 : rows === 1 ? 150 : rows === 2 ? 128 : 92}px">${it.pokemon.map(x => `<img src="${x.data}" alt="">`).join('')}</div>`;
 }
-function weekHTML(items, p){
+function weekHTML(items, p, players){
   const rows = [];
   for (let k = 0; k < 7; k++) {
     const d = addDays(p.from, k), its = items.filter(it => sameDay(it.date, d));
@@ -352,7 +357,7 @@ function weekHTML(items, p){
     rows.push(`<div class="wday${isToday(d) ? ' now' : ''}"><div class="wdate"><small>${wd(d)}</small><b>${d.getDate()}</b></div><div class="wevs">${its.map(it => { const names = many(it) ? nice(it.names).replace(/ \([^)]*\)/g, '') : nice(it.names); return `
       <div class="wev" style="--t:${it.glow}; --aw:${many(it) ? 0 : it.pokemon.length > 1 ? 300 : 250}px"><div><span class="cap">${esc(it.kind)}${it.loc ? ` · ${esc(it.loc)}` : ''} ${rumor(it.rumorTag)}</span>
         <div class="wn${names.length > (many(it) ? 34 : 22) ? ' long' : ''}"><span>${esc(names)}</span>${it.pokemon.length && !many(it) ? tys(it.pokemon.flatMap(x => x.types || []).slice(0, 8)) : ''}</div>
-        <span class="rib">${esc(it.time)}</span>${eventInfo(it)}</div>${many(it) ? '' : artHTML(it)}</div>`; }).join('')}</div></div>`);
+        <span class="rib">${esc(it.time)}</span>${eventInfo(it, players)}</div>${many(it) ? '' : artHTML(it)}</div>`; }).join('')}</div></div>`);
   }
   return rows.length ? `<div class="wk">${rows.join('')}</div>` : '<div class="pn none">No one-day events this week.</div>';
 }
@@ -373,7 +378,7 @@ function monthHTML(items, spans, p){
   return `<div class="mon"><div class="mw">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(x => `<div class="mh">${x}</div>`).join('')}</div>${out.join('')}</div>`;
 }
 
-function raidsHTML(raids, p){
+function raidsHTML(raids, p, { full, players }){
   // month: the bosses at a glance; one that leaves on the 1st belongs to the month before
   const month = mode === 'month';
   if (month) raids = raids.map(t => ({ ...t, bosses: t.bosses.filter(b => b.ranges[b.ranges.length - 1][1] - p.from > 1.5 * DAY) })).filter(t => t.bosses.length);
@@ -383,14 +388,17 @@ function raidsHTML(raids, p){
     if (a >= p.from) return ['in', `${md(a)} – ${md(z)}`];
     return z < p.to ? ['out', `Until ${md(z)}`] : ['on', `Until ${md(z)}`];
   };
-  const compact = month || raids.reduce((n, t) => n + t.bosses.length, 0) > 7;
-  if (compact) return `<div class="pn sec"><span class="cap">Raid bosses <small>100% IV catch CP, in blue when boosted by weather</small></span>${raids.map(t => `<div class="rm"><span class="rib" style="background:${t.c}">${esc(t.label)}</span><div class="rmg">${t.bosses.map(b => { const [k, d] = label(b); return `
-    <div class="rmc" style="--t:${typeColor(b.poke)}">${b.poke && b.poke.data ? `<img src="${b.poke.data}" alt="">` : ''}<div><b>${esc(nice(b.name))}</b><span>${d}</span>${b.cp ? `<em>${b.cp}${b.boosted ? ` <i>${b.boosted}</i>` : ''}</em>` : ''}</div></div>`; }).join('')}</div></div>`).join('')}</div>`;
+  if (!full) return `<div class="pn sec"><span class="cap">Raid bosses <small>100% IV catch CP, in blue when boosted by weather</small></span>${raids.map(t => `<div class="rm"><span class="rib" style="background:${t.c}">${esc(t.label)}</span><div class="rmg">${t.bosses.map(b => { const [k, d] = label(b); return `
+    <div class="rmc" style="--t:${typeColor(b.poke)}">${b.poke && b.poke.data ? `<img src="${b.poke.data}" alt="">` : ''}<div><b>${esc(nice(b.name))}</b><span>${d}</span>${b.cp ? `<em>${b.cp}${b.boosted ? ` <i>${b.boosted}</i>` : ''}</em>` : ''}${players && b.est ? playersHTML(b.est) : ''}</div></div>`; }).join('')}</div></div>`).join('')}</div>`;
   return `<div class="pn sec"><span class="cap">Raid bosses</span><div class="rb">${raids.flatMap(t => t.bosses.map(b => { const [k, d] = label(b), ts = (b.poke && b.poke.types) || []; return `
     <div class="rc" style="--t:${typeColor(b.poke)}">${b.poke && b.poke.data ? `<img src="${b.poke.data}" alt="">` : ''}<div class="rt"><div class="rh"><span class="cap">${esc(t.label)}</span><span class="rib ${k}">${d}</span></div>
       <div class="rn"><span>${esc(nice(b.name))}</span>${tys(ts)} ${rumor(b.rumorTag)}</div>
       <div class="nums">${num2('100% IV', b.cp)}${num2(`${wx(ts)} Boosted`, b.boosted, 'bst')}${ts.length ? `<div class="num"><small>Weak to</small><span class="weak">${weakHTML(ts, 5)}</span></div>` : ''}</div>${b.est ? playersHTML(b.est) : ''}</div></div>`; })).join('')}</div></div>`;
 }
+
+// Week: how much raid detail fits. The first one that keeps the poster at most MAX_W wide is used (wider = smaller text)
+const MAX_W = 1700;
+const DETAIL = [{ full: true, players: true }, { full: false, players: true }, { full: false, players: false }];
 
 // events where you catch the Pokémon at raid / Max Battle level -> show its catch CP
 const CATCH_KIND = /raid hour|raid day|max monday|max battle/i;
@@ -412,11 +420,16 @@ async function render(){
   await loadImages(dayItems, raids, spans);
   const last = addDays(p.to, -1), n = dayItems.length + spans.length, count = `${n} event${n === 1 ? '' : 's'}`;
   const m = d => d.toLocaleDateString('en-GB', { month:'long' }), month = mode === 'month';
-  await paint($('poster'), MONTHS[(month ? p.from : addDays(p.from, 3)).getMonth()], {
+  const draw = body => paint($('poster'), MONTHS[(month ? p.from : addDays(p.from, 3)).getMonth()], {
     title: month ? `${m(p.from)} ${p.from.getFullYear()}` : p.from.getMonth() === last.getMonth() ? `${p.from.getDate()} – ${last.getDate()} ${m(last)}` : `${p.from.getDate()} ${m(p.from)} – ${last.getDate()} ${m(last)}`,
     sub: `Pokémon GO events of the ${month ? 'month' : 'week'}`, when: `${count} · local time`,
-    glyph: '📅', label: month ? 'Month' : 'Week',
-    body: month ? monthHTML(dayItems, spans, p) + raidsHTML(raids, p) : spansHTML(spans, p) + weekHTML(dayItems, p) + raidsHTML(raids, p) });
+    glyph: '📅', label: month ? 'Month' : 'Week', body });
+  if (month) await draw(monthHTML(dayItems, spans, p) + raidsHTML(raids, p, {}));
+  else for (const d of DETAIL) {
+    await draw(spansHTML(spans, p) + weekHTML(dayItems, p, d.players) + raidsHTML(raids, p, d));
+    await document.fonts.ready;
+    if (fitFrame($('poster')) <= MAX_W) break;
+  }
   return p;
 }
 function fitText(root){ fitTitle(root); shrink(root, '.bar7 b, .mev .n'); }
