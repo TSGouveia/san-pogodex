@@ -1,5 +1,62 @@
 [
     {
+        "category": "New Year's 2027 Tasks",
+        "task": "Make 5 Curveball Throws",
+        "rewards": [
+            {
+                "name": "Abra",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm63.icon.png",
+                "shiny": true,
+                "min_cp": "534",
+                "max_cp": "575",
+                "combatPower": {
+                    "normal": {
+                        "min": 534,
+                        "max": 575
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "category": "New Year's 2027 Tasks",
+        "task": "Spin 5 PokéStops or Gyms",
+        "rewards": [
+            {
+                "name": "Aipom",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm190.icon.png",
+                "shiny": true,
+                "min_cp": "539",
+                "max_cp": "578",
+                "combatPower": {
+                    "normal": {
+                        "min": 539,
+                        "max": 578
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "category": "New Year's 2027 Tasks",
+        "task": "Use 5 Berries to help catch Pokémon",
+        "rewards": [
+            {
+                "name": "Popplio",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm728.icon.png",
+                "shiny": true,
+                "min_cp": "448",
+                "max_cp": "483",
+                "combatPower": {
+                    "normal": {
+                        "min": 448,
+                        "max": 483
+                    }
+                }
+            }
+        ]
+    },
+    {
         "category": "Winter Holiday 2026 Tasks",
         "task": "Catch 10 Ice-type Pokémon",
         "rewards": [

@@ -760,8 +760,13 @@
             ],
             "shinies": [
                 "Abra",
+                "Kadabra",
+                "Alakazam",
                 "Aipom",
-                "Popplio"
+                "Ambipom",
+                "Popplio",
+                "Brionne",
+                "Primarina"
             ],
             "research": [
                 {
@@ -769,15 +774,15 @@
                     "price": ""
                 },
                 {
-                    "title": "Throw Curveballs",
+                    "title": "Choose Abra Throw Curveballs",
                     "price": ""
                 },
                 {
-                    "title": "Spin PokéStops",
+                    "title": "Choose Aipom Spin PokéStops",
                     "price": ""
                 },
                 {
-                    "title": "Use Berries to Catch Pokémon",
+                    "title": "Choose Popplio Use Berries to Catch Pokémon",
                     "price": ""
                 },
                 {

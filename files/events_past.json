@@ -36,15 +36,6 @@
         "category": "current"
     },
     {
-        "eventID": "fall-marathon-buddy-trek-2026",
-        "title": "Fall Marathon: Buddy Trek",
-        "image": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-10-13-fall-marathon-buddy-trek-2026/fall-marathon-buddy-trek-2026.jpg",
-        "link": "https://leekduck.com/events/fall-marathon-buddy-trek-2026/",
-        "start": "2026-10-13T10:00:00",
-        "end": "2026-10-19T20:00:00",
-        "category": "current"
-    },
-    {
         "eventID": "dialga-in-5-star-raid-battles-october-2026",
         "title": "Dialga in 5-star Raid Battles",
         "image": "https://cdn.leekduck.com/assets/img/events/dialgaraids.jpg",
@@ -60,15 +51,6 @@
         "link": "https://leekduck.com/events/mega-dragonite-in-mega-raids-october-2026/",
         "start": "2026-10-14T06:00:00",
         "end": "2026-10-20T22:00:00",
-        "category": "current"
-    },
-    {
-        "eventID": "max-mondays-2026-10-19",
-        "title": "Dynamax Sneasel during Max Monday",
-        "image": "https://cdn.leekduck.com/assets/img/events/max-battles-kanto.jpg",
-        "link": "https://leekduck.com/events/max-mondays-2026-10-19/",
-        "start": "2026-10-19T06:00:00",
-        "end": "2026-10-19T21:00:00",
         "category": "current"
     },
     {
@@ -1249,6 +1231,133 @@
         }
     },
     {
+        "eventID": "winter-holiday-2026",
+        "title": "Winter Holiday 2026",
+        "image": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-22-winter-holiday-2026/winter-holiday-2026.jpg",
+        "link": "https://leekduck.com/events/winter-holiday-2026/",
+        "start": "2026-12-22T10:00:00.000",
+        "end": "2026-12-28T20:00:00.000",
+        "eventType": "event",
+        "category": "current",
+        "extraData": {
+            "spawns": [
+                {
+                    "name": "Holiday Delibird",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm225.fWINTER_2020.icon.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": false
+                },
+                {
+                    "name": "Snorunt",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_361_00.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": false
+                },
+                {
+                    "name": "Snover",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_459_00.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": false
+                },
+                {
+                    "name": "Galarian Darumaka",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_554_31.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": false
+                },
+                {
+                    "name": "Vanillite",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_582_00.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": false
+                },
+                {
+                    "name": "Cryogonal",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_615_00.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": false
+                },
+                {
+                    "name": "Bergmite",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm712.icon.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": false
+                },
+                {
+                    "name": "Winter Attire Tangela",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm114.fWINTER_2026_01.icon.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": true
+                },
+                {
+                    "name": "Winter Attire Paldean Wooper",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm194.fPALDEA_WINTER_2026_01.icon.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": true
+                }
+            ],
+            "raids": [
+                {
+                    "name": "Holiday Attire Dedenne",
+                    "tier": "1",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm702.cWINTER_2024.icon.png",
+                    "shiny_available": false
+                },
+                {
+                    "name": "Holiday Wooloo",
+                    "tier": "1",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm831.cHOLIDAY_2024.icon.png",
+                    "shiny_available": false
+                },
+                {
+                    "name": "Rolycoly",
+                    "tier": "1",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm837.icon.png",
+                    "shiny_available": false
+                },
+                {
+                    "name": "Winter Attire Sudowoodo",
+                    "tier": "3",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm185.fWINTER_2025.icon.png",
+                    "shiny_available": false
+                },
+                {
+                    "name": "Winter Attire Tangrowth",
+                    "tier": "3",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm465.fWINTER_2026_01.icon.png",
+                    "shiny_available": false
+                },
+                {
+                    "name": "Winter Attire Charjabug",
+                    "tier": "3",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm737.fWINTER_2025.icon.png",
+                    "shiny_available": false
+                },
+                {
+                    "name": "Winter Attire Clodsire",
+                    "tier": "3",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm980.fWINTER_2026_01.icon.png",
+                    "shiny_available": false
+                },
+                {
+                    "name": "Mega Glalie",
+                    "tier": "Mega",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm362.fMEGA.icon.png",
+                    "shiny_available": false
+                }
+            ]
+        }
+    },
+    {
         "eventID": "raidhour20261223",
         "title": "Lugia Raid Hour",
         "image": "https://cdn.leekduck.com/assets/img/events/raidhour.jpg",
@@ -1289,6 +1398,16 @@
         }
     },
     {
+        "eventID": "holiday-gift-timed-research",
+        "title": "Holiday Gift Timed Research",
+        "image": "https://cdn.leekduck.com/assets/img/events/winter-timed-research.jpg",
+        "link": "https://leekduck.com/events/holiday-gift-timed-research/",
+        "start": "2026-12-25T00:00:00.000",
+        "end": "2026-12-28T20:00:00.000",
+        "eventType": "timed-research",
+        "category": "current"
+    },
+    {
         "eventID": "chingling-hatch-day-2026",
         "title": "Chingling Hatch Day",
         "image": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-26-chingling-hatch-day-2026/chingling-hatch-day-2026.jpg",
@@ -1301,6 +1420,27 @@
                 {
                     "name": "Chingling",
                     "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_433_00.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": false
+                }
+            ]
+        }
+    },
+    {
+        "eventID": "max-mondays-2026-12-28",
+        "title": "Dynamax Magikarp during Max Monday",
+        "image": "https://cdn.leekduck.com/assets/img/events/max-battles-kanto.jpg",
+        "link": "https://leekduck.com/events/max-mondays-2026-12-28/",
+        "start": "2026-12-28T06:00:00.000",
+        "end": "2026-12-28T21:00:00.000",
+        "eventType": "max-mondays",
+        "category": "current",
+        "extraData": {
+            "spawns": [
+                {
+                    "name": "Magikarp",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop_dmax/pokemon_icon_129_00.png",
                     "shiny_available": true,
                     "day": 0,
                     "rare": false
