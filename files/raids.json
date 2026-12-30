@@ -1267,18 +1267,7 @@
             "tier": "RAID_LEVEL_5",
             "start": "2026-12-23T06:00:00.000",
             "end": "2026-12-29T22:00:00.000",
-            "shiny": true,
-            "estimator": 3.14,
-            "estimators": {
-                "000": 3.14,
-                "001": 2.53,
-                "010": 2.94,
-                "011": 2.53,
-                "100": 2.42,
-                "101": 2.42,
-                "110": 2.42,
-                "111": 2.41
-            }
+            "shiny": true
         },
         {
             "pokemonId": "GLALIE_MEGA",
@@ -1286,18 +1275,7 @@
             "tier": "RAID_LEVEL_MEGA",
             "start": "2026-12-23T06:00:00.000",
             "end": "2026-12-29T22:00:00.000",
-            "shiny": true,
-            "estimator": 0.97,
-            "estimators": {
-                "000": 0.97,
-                "001": 0.74,
-                "010": 0.88,
-                "011": 0.74,
-                "100": 0.73,
-                "101": 0.64,
-                "110": 0.73,
-                "111": 0.64
-            }
+            "shiny": true
         },
         {
             "pokemonId": "PIKACHU",
@@ -1602,6 +1580,14 @@
                 "110": 2.89,
                 "111": 2.73
             }
+        },
+        {
+            "pokemonId": "INTELEON_GIGANTAMAX",
+            "name": "Inteleon Gigantamax",
+            "tier": "RAID_LEVEL_6_MAX",
+            "start": "2027-01-17T00:00:00.000Z",
+            "end": "2027-01-17T09:00:00.000Z",
+            "shiny": true
         },
         {
             "pokemonId": "LATIAS_MEGA",

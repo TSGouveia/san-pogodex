@@ -1565,35 +1565,6 @@
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/831.png"
     },
     {
-        "name": "Gigantamax Inteleon",
-        "tier": "Max Battles (6 Max)",
-        "canBeShiny": false,
-        "pokebattlerUrl": "https://www.pokebattler.com/max/INTELEON_GIGANTAMAX",
-        "types": [
-            {
-                "name": "water",
-                "image": "https://leekduck.com/assets/img/types/water.png"
-            }
-        ],
-        "combatPower": {
-            "normal": {
-                "min": 1614,
-                "max": 1693
-            },
-            "boosted": {
-                "min": 2018,
-                "max": 2117
-            }
-        },
-        "boostedWeather": [
-            {
-                "name": "rainy",
-                "image": "https://leekduck.com/assets/img/weather/rainy.png"
-            }
-        ],
-        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/818.png"
-    },
-    {
         "name": "Dynamax Toxtricity",
         "tier": "Max Battles (4 Max)",
         "canBeShiny": false,

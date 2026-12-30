@@ -54,15 +54,6 @@
         "category": "current"
     },
     {
-        "eventID": "raidhour20261021",
-        "title": "Palkia Raid Hour",
-        "image": "https://cdn.leekduck.com/assets/img/events/raidhour.jpg",
-        "link": "https://leekduck.com/events/raidhour20261021/",
-        "start": "2026-10-21T18:00:00",
-        "end": "2026-10-21T19:00:00",
-        "category": "current"
-    },
-    {
         "eventID": "pokemonspotlighthour2026-10-22",
         "title": "Morelull Spotlight Hour",
         "image": "https://cdn.leekduck.com/assets/img/events/pokemonspotlighthour.jpg",
@@ -1464,6 +1455,38 @@
                     "shiny_available": true,
                     "day": 0,
                     "rare": false
+                }
+            ]
+        }
+    },
+    {
+        "eventID": "raidhour20261230",
+        "title": "Tornadus (Therian Forme), Thundurus (Therian Forme), and Landorus (Therian Forme) Raid Hour",
+        "image": "https://cdn.leekduck.com/assets/img/events/raidhour.jpg",
+        "link": "https://leekduck.com/events/raidhour20261230/",
+        "start": "2026-12-30T18:00:00.000",
+        "end": "2026-12-30T19:00:00.000",
+        "eventType": "raid-hour",
+        "category": "current",
+        "extraData": {
+            "raids": [
+                {
+                    "name": "Tornadus (Therian Forme)",
+                    "tier": "5",
+                    "asset_url": "",
+                    "shiny_available": false
+                },
+                {
+                    "name": "Thundurus (Therian Forme)",
+                    "tier": "5",
+                    "asset_url": "",
+                    "shiny_available": false
+                },
+                {
+                    "name": "Landorus (Therian Forme)",
+                    "tier": "5",
+                    "asset_url": "",
+                    "shiny_available": false
                 }
             ]
         }
