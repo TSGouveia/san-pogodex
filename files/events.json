@@ -249,9 +249,8 @@
         "category": "current",
         "image": "https://cdn.leekduck.com/assets/img/events/gobattleleague-master-key.jpg",
         "link": "https://leekduck.com/events/gbl-daydream-destinations_master-league-mega-edition_holiday-cup-great-league-edition/",
-        "start": "2026-12-22T13:00:00.000-0800",
-        "end": "2026-12-29T13:00:00.000-0800",
-        "eventType": "go-battle-league",
+        "start": "",
+        "end": "2026-12-29T21:00:00+00:00",
         "extraData": {
             "bonuses": [
                 "4× Stardust from win rewards"
