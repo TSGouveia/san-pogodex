@@ -54,15 +54,6 @@
         "category": "current"
     },
     {
-        "eventID": "pokemonspotlighthour2026-10-22",
-        "title": "Morelull Spotlight Hour",
-        "image": "https://cdn.leekduck.com/assets/img/events/pokemonspotlighthour.jpg",
-        "link": "https://leekduck.com/events/pokemonspotlighthour2026-10-22/",
-        "start": "2026-10-22T18:00:00",
-        "end": "2026-10-22T19:00:00",
-        "category": "current"
-    },
-    {
         "eventID": "pokemon-go-city-safari-boston-2026-rescheduled",
         "title": "Pokémon GO City Safari: Boston (Rescheduled)",
         "image": "https://cdn.leekduck.com/assets/img/events/city-safari-boston-2026.jpg",
@@ -1464,9 +1455,8 @@
         "title": "Tornadus (Therian Forme), Thundurus (Therian Forme), and Landorus (Therian Forme) Raid Hour",
         "image": "https://cdn.leekduck.com/assets/img/events/raidhour.jpg",
         "link": "https://leekduck.com/events/raidhour20261230/",
-        "start": "2026-12-30T18:00:00.000",
-        "end": "2026-12-30T19:00:00.000",
-        "eventType": "raid-hour",
+        "start": "2026-12-30T18:00:00",
+        "end": "2026-12-30T19:00:00",
         "category": "current",
         "extraData": {
             "raids": [
@@ -1487,6 +1477,35 @@
                     "tier": "5",
                     "asset_url": "",
                     "shiny_available": false
+                }
+            ]
+        }
+    },
+    {
+        "eventID": "pokemonspotlighthour2026-12-31",
+        "title": "Plusle and Minun Spotlight Hour",
+        "image": "https://cdn.leekduck.com/assets/img/events/pokemonspotlighthour.jpg",
+        "link": "https://leekduck.com/events/pokemonspotlighthour2026-12-31/",
+        "start": "2026-12-31T18:00:00.000",
+        "end": "2026-12-31T19:00:00.000",
+        "eventType": "pokemon-spotlight-hour",
+        "category": "current",
+        "bonus": "2× Catch Candy",
+        "extraData": {
+            "spawns": [
+                {
+                    "name": "Plusle",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_311_00.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": false
+                },
+                {
+                    "name": "Minun",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_312_00.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": false
                 }
             ]
         }
