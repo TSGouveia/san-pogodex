@@ -57,6 +57,63 @@
         ]
     },
     {
+        "category": "Treecko Community Day Classic Tasks",
+        "task": "Catch 3 Treecko",
+        "rewards": [
+            {
+                "name": "Treecko",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm252.icon.png",
+                "shiny": true,
+                "min_cp": "417",
+                "max_cp": "451",
+                "combatPower": {
+                    "normal": {
+                        "min": 417,
+                        "max": 451
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "category": "Treecko Community Day Classic - Special backgrounds Tasks",
+        "task": "Catch 5 Pokémon while in a Party",
+        "rewards": [
+            {
+                "name": "Treecko",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm252.icon.png",
+                "shiny": true,
+                "min_cp": "417",
+                "max_cp": "451",
+                "combatPower": {
+                    "normal": {
+                        "min": 417,
+                        "max": 451
+                    }
+                }
+            }
+        ]
+    },
+    {
+        "category": "Treecko Community Day Classic - Special backgrounds Tasks",
+        "task": "Catch 50 Pokémon",
+        "rewards": [
+            {
+                "name": "Treecko",
+                "image": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm252.icon.png",
+                "shiny": true,
+                "min_cp": "417",
+                "max_cp": "451",
+                "combatPower": {
+                    "normal": {
+                        "min": 417,
+                        "max": 451
+                    }
+                }
+            }
+        ]
+    },
+    {
         "category": "Catching Tasks",
         "task": "Catch 7 Pokémon",
         "rewards": [
