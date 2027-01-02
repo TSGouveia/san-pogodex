@@ -1258,6 +1258,93 @@
                     "ratio": 0.72
                 }
             ]
+        },
+        {
+            "name": "Super Mega Froslass",
+            "tier": "Super Mega Raids",
+            "canBeShiny": true,
+            "types": [
+                {
+                    "name": "ice",
+                    "image": "https://leekduck.com/assets/img/types/ice.png"
+                },
+                {
+                    "name": "ghost",
+                    "image": "https://leekduck.com/assets/img/types/ghost.png"
+                }
+            ],
+            "combatPower": {
+                "normal": {
+                    "min": 1102,
+                    "max": 1166
+                },
+                "boosted": {
+                    "min": 1377,
+                    "max": 1457
+                }
+            },
+            "boostedWeather": [
+                {
+                    "name": "snow",
+                    "image": "https://leekduck.com/assets/img/weather/snow.png"
+                },
+                {
+                    "name": "fog",
+                    "image": "https://leekduck.com/assets/img/weather/fog.png"
+                }
+            ],
+            "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/478.png",
+            "pokebattlerUrl": "https://www.pokebattler.com/raids/FROSLASS_MEGA",
+            "pokebattlerSlug": "FROSLASS_MEGA",
+            "startDate": "2027-01-09T14:00:00.000",
+            "endDate": "2027-01-09T17:00:00.000",
+            "guideUrl": null,
+            "estimator": 5.29,
+            "estimators": {
+                "000": 5.29,
+                "001": 4.2,
+                "010": 4.73,
+                "011": 4.2,
+                "100": 3.69,
+                "101": 3.69,
+                "110": 3.69,
+                "111": 3.69
+            },
+            "estimatedPlayers": 5.29,
+            "verdict": "EXTREME",
+            "trainersNeeded": 8,
+            "trainerBoxes": [
+                {
+                    "trainers": "1",
+                    "status": "EXTREME",
+                    "ratio": 5.29
+                },
+                {
+                    "trainers": "2",
+                    "status": "EXTREME",
+                    "ratio": 2.65
+                },
+                {
+                    "trainers": "3",
+                    "status": "EXTREME",
+                    "ratio": 1.76
+                },
+                {
+                    "trainers": "4",
+                    "status": "HARD",
+                    "ratio": 1.32
+                },
+                {
+                    "trainers": "5",
+                    "status": "HARD",
+                    "ratio": 1.06
+                },
+                {
+                    "trainers": "6+",
+                    "status": "TIGHT",
+                    "ratio": 0.88
+                }
+            ]
         }
     ],
     "calendar": [
