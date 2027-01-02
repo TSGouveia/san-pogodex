@@ -63,15 +63,6 @@
         "category": "current"
     },
     {
-        "eventID": "dynamax-uxie-mesprit-azelf-max-battle-day-2026",
-        "title": "Dynamax Uxie, Mesprit, and Azelf Max Battle Day",
-        "image": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-10-24-dynamax-uxie-mesprit-azelf-max-battle-day-2026/dynamax-uxie-mesprit-azelf-max-battle-day.jpg",
-        "link": "https://leekduck.com/events/dynamax-uxie-mesprit-azelf-max-battle-day-2026/",
-        "start": "2026-10-24T14:00:00",
-        "end": "2026-10-24T17:00:00",
-        "category": "current"
-    },
-    {
         "eventID": "max-mondays-2026-10-26",
         "title": "Dynamax Sableye during Max Monday",
         "image": "https://cdn.leekduck.com/assets/img/events/max-battles-kanto.jpg",
@@ -1515,6 +1506,27 @@
                     "shiny_available": true,
                     "day": 0,
                     "rare": false
+                }
+            ]
+        }
+    },
+    {
+        "eventID": "january-communitydayclassic2027",
+        "title": "Treecko Community Day Classic",
+        "image": "https://cdn.leekduck.com/assets/img/events/article-images/2027/2027-01-02-january-communitydayclassic2027/treecko-community-day-classic.jpg",
+        "link": "https://leekduck.com/events/january-communitydayclassic2027/",
+        "start": "2027-01-02T14:00:00.000",
+        "end": "2027-01-02T17:00:00.000",
+        "eventType": "community-day",
+        "category": "current",
+        "extraData": {
+            "spawns": [
+                {
+                    "name": "Treecko",
+                    "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_252_00.png",
+                    "shiny_available": true,
+                    "day": 0,
+                    "rare": true
                 }
             ]
         }
